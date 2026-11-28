@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - docs(status): record the v0.1.1 release [8609bf8](https://github.com/homelab-alpha/kairos/commit/8609bf88515660306d5201c752825a0f03a0bc8a) by [@homelab-alpha](https://github.com/homelab-alpha)
+- chore(renovate): ignore bot and owner commits [b56a1f8](https://github.com/homelab-alpha/kairos/commit/b56a1f8b6b2d54a794fe16b9d7dd49216912257e) by [@homelab-alpha](https://github.com/homelab-alpha)
+- ci(release): tag version commit, fix mentions [9ffb942](https://github.com/homelab-alpha/kairos/commit/9ffb9422cd85218c8021a18bf19adcce74673588) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(policy): fix timeout-minutes indentation [6a74b34](https://github.com/homelab-alpha/kairos/commit/6a74b3446da3032eef17b7bdcaa186b69ea930c8) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ## [0.1.1] - 2026-11-27
 
