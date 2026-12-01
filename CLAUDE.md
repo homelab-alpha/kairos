@@ -114,7 +114,9 @@ These come from the repository blueprint and are mandatory.
   number: `<major>.<minor>.<patch>.<build>`, starting at `.0` (for example
   `0.2.5.0`). Every update on the branch raises the build number (`0.2.5.1`,
   `0.2.5.2`). Before the pull request is merged, set `KAIROS_VERSION` to the
-  final version (`0.2.5`) and say so in the pull request.
+  final version (`0.2.5`) and say so in the pull request. The Release Manager
+  also sets `KAIROS_VERSION` to the release version in the release commit, so
+  the tag, the changelog, `package.json`, and the card have the same version.
 - After a finished change in a cloud session, send the complete card file to the
   user with `SendUserFile`.
 - Keep the card a single dependency-free file. Do not add a build step.
