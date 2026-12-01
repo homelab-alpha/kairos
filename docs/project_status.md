@@ -103,10 +103,14 @@ Done:
   real devices. Devices: desktop, laptop, tablet, smartphone, and the ultrawide
   monitor (kiosk). Browsers: Brave, Safari, and Firefox.
 
+- Names, roles, and states of version 0.1.2 with VoiceOver on macOS (2026-12-01,
+  reported by the maintainer): work as expected.
+
 ## Not verified
 
 - Version 0.1.1 was not tested with a screen reader or voice control.
-- Version 0.1.2 was not tested with a screen reader or voice control.
+- Version 0.1.2 was not tested with voice control or with screen readers other
+  than VoiceOver on macOS.
 - The cleanup made after the Home Assistant check (dead VAT switch code removed,
   seven long lines split, `kairos-card` named in the architecture notes) was
   checked with the smoke test and a comparison of the rendered HTML for 12
