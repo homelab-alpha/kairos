@@ -57,7 +57,7 @@
  *     zoom_buttons_touch       Show the reset button while zoomed on iPhone and iPad (true by default).
  *
  *   Summary sections
- *     show_stats, show_legend  Tiles, and the cheapest summary (total time, average, next window, other windows).
+ *     show_stats, show_legend  Tiles; the breakdown legend and the cheapest summary (total time, average, windows).
  *
  *   Controls
  *     show_controls, show_day_button, show_period_button, show_chart_type_button, show_price_button,
@@ -98,7 +98,7 @@ const PERIOD_KEYS = {
   week: ["t_w", "n_w"],
   month: ["t_m", "n_m"],
 };
-const KAIROS_VERSION = "0.1.1";
+const KAIROS_VERSION = "0.1.2.0";
 /** A Home Assistant entity id: domain and object id, lowercase letters, digits, and underscores. */
 const KAIROS_ENTITY_ID = /^[a-z0-9_]+\.[a-z0-9_]+$/;
 
@@ -588,6 +588,8 @@ const KAIROS_I18N = {
     col_price: "Price",
     col_level: "Level",
     data_cap: "All prices for {day}",
+    tiles: "Summary",
+    legend: "Legend",
     chart_name: "Electricity prices {day}, {vat}",
     summary:
       "Electricity prices {day}, {vat}. Cheapest {slot} {lo} at {lot}. Most expensive {slot} {hi} at {hit}. " +
@@ -733,6 +735,8 @@ const KAIROS_I18N = {
     col_price: "Prijs",
     col_level: "Niveau",
     data_cap: "Alle prijzen voor {day}",
+    tiles: "Samenvatting",
+    legend: "Legenda",
     chart_name: "Elektriciteitsprijzen {day}, {vat}",
     summary:
       "Elektriciteitsprijzen {day}, {vat}. Goedkoopste {slot} {lo} om {lot}. Duurste {slot} {hi} om {hit}. " +
@@ -970,6 +974,47 @@ function kairosSameHour(a, b) {
 
 const kairosClamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
+/**
+ * Arrow keys, Home, and End move to and choose the next radio in a radio group, as in the ARIA radio group pattern.
+ * Disabled radios are skipped. Returns true when the key was handled.
+ */
+function kairosRadioKey(e) {
+  const btn = e.target.closest && e.target.closest('[role="radio"]');
+  const group = btn && btn.closest('[role="radiogroup"]');
+  if (!group || e.altKey || e.ctrlKey || e.metaKey) return false;
+  const rtl = getComputedStyle(group).direction === "rtl";
+  const step = {
+    ArrowDown: 1,
+    ArrowUp: -1,
+    ArrowRight: rtl ? -1 : 1,
+    ArrowLeft: rtl ? 1 : -1,
+  }[e.key];
+  const all = [...group.querySelectorAll('[role="radio"]')];
+  const on = all.filter((b) => !b.disabled && b.getAttribute("aria-disabled") !== "true");
+  if (!on.length || (!step && e.key !== "Home" && e.key !== "End")) return false;
+  let next;
+  if (e.key === "Home") next = on[0];
+  else if (e.key === "End") next = on[on.length - 1];
+  else next = on[(on.indexOf(btn) + step + on.length) % on.length] || on[0];
+  e.preventDefault();
+  if (next !== btn) {
+    const v = next.dataset.v;
+    next.click();
+    // A click can build the group again; focus the radio with the same value.
+    const now = group.isConnected ? next : null;
+    const root = btn.getRootNode();
+    const target = now && now.isConnected ? now : root.querySelector(`[role="radio"][data-v="${CSS.escape(v)}"]`);
+    if (target) target.focus();
+  }
+  return true;
+}
+
+/** Keeps one tab stop per radio group: the checked radio, or the first one when none is checked. */
+function kairosRadioTabs(btns, idx) {
+  const stop = idx >= 0 ? idx : 0;
+  btns.forEach((b, i) => (b.tabIndex = i === stop ? 0 : -1));
+}
+
 /** Shared control styles (segmented control, switch, stepper); used by the card and its editor. */
 const KAIROS_CSS_CTL = `
 .seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:2px;border-radius:10px;
@@ -1089,7 +1134,7 @@ ha-card{display:block;background:var(--surface);color:var(--label);border:0;bord
 .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
 .badge{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 10px;border-radius:14px;
   font-size:var(--t-foot);font-weight:600;color:var(--c);background:var(--fill);
-  background:color-mix(in srgb,var(--c) 14%,transparent)}
+  background:color-mix(in srgb,var(--c) 12%,transparent)}
 .badge .ic{width:16px;height:16px}
 .band-low{--c:var(--green)}.band-mid{--c:var(--orange)}.band-high{--c:var(--red)}
 .trend{display:inline-flex;align-items:center;gap:4px;font-size:var(--t-foot);color:var(--label2);
@@ -1249,6 +1294,11 @@ ha-card{display:block;background:var(--surface);color:var(--label);border:0;bord
 .cl-b{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:var(--t-c1);font-weight:600;
   color:var(--c)}
 .cl-b .ic{width:14px;height:14px}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;padding:0;list-style:none;font-size:var(--t-c1);
+  color:var(--label2)}
+.lgd li{display:inline-flex;align-items:center;gap:6px}
+.lgd i{width:10px;height:10px;border-radius:2px;flex:none}
+@media (forced-colors:active){.lgd i{border:1px solid CanvasText}}
 .cl-l{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:var(--t-c1);color:var(--label2)}
 .cl-l i{width:8px;height:8px;border-radius:2px;flex:none}.cl-l b{margin-inline-start:auto;color:var(--label)}
 .grp{background:var(--group);border-radius:var(--r-card);overflow:hidden}
@@ -1394,6 +1444,11 @@ class KairosCard extends HTMLElement {
       err: null,
       pending: 0,
       earliest: null,
+    };
+    // Escape hides the callout of a hovered slot, also when the focus is outside the card (WCAG 1.4.13).
+    this._onDocKey = (e) => {
+      if (e.key !== "Escape" || e.defaultPrevented || this._hover === null || this._hover === undefined) return;
+      this._clearSelection();
     };
     this._onDocDown = (e) => {
       if (!e.composedPath().includes(this)) this._closeCal(false);
@@ -1652,6 +1707,7 @@ class KairosCard extends HTMLElement {
   }
 
   connectedCallback() {
+    document.addEventListener("keydown", this._onDocKey);
     if (typeof ResizeObserver !== "undefined") {
       // Only a width change matters; the layout depends on the width alone. Reacting to height changes would make the
       // card re-render after every one of its own re-renders, which fights the page scroll.
@@ -1683,6 +1739,7 @@ class KairosCard extends HTMLElement {
     this._ro = null;
     window.removeEventListener("resize", this._onResize);
     document.removeEventListener("pointerdown", this._onDocDown, true);
+    document.removeEventListener("keydown", this._onDocKey);
     this._calOpen = false;
     if (this._mql && this._mql.removeEventListener) this._mql.removeEventListener("change", this._onScheme);
     this._mql = null;
@@ -2479,6 +2536,7 @@ class KairosCard extends HTMLElement {
       const v = cur[seg.dataset.g];
       let idx = btns.findIndex((b) => b.dataset.v === v);
       btns.forEach((b, i) => b.setAttribute("aria-checked", String(i === idx)));
+      kairosRadioTabs(btns, idx);
       if (idx < 0) idx = 0;
       seg.style.setProperty("--i", idx);
       seg.classList.toggle("none", btns.findIndex((b) => b.dataset.v === v) < 0);
@@ -3819,6 +3877,7 @@ class KairosCard extends HTMLElement {
     this._syncControls();
     const chartHtml =
       chart.html +
+      this._legendHtml(m) +
       `<div class="sr" id="sumdesc">${this._esc(this._summaryText(m))}</div>` +
       `<div class="sr" id="live" role="status" aria-live="polite"></div>`;
     this._setRegions({
@@ -3905,6 +3964,18 @@ class KairosCard extends HTMLElement {
     );
   }
 
+  /** Legend of the breakdown layers under the chart, so a layer is not identified by its color alone. */
+  _legendHtml(m) {
+    const cfg = this._config;
+    if (!m.stacked || !m.meta || cfg.show_legend === false || !m.brk.length) return "";
+    const items = m.brk
+      .slice()
+      .reverse()
+      .map((b) => `<li><i style="background:${b.c}"></i>${this._esc(b.label)}</li>`)
+      .join("");
+    return `<ul class="lgd" aria-label="${this._esc(this._t("legend"))}">${items}</ul>`;
+  }
+
   _statsHtml(m) {
     const cfg = this._config;
     if (cfg.show_stats === false || cfg.show_legend === false) return "";
@@ -3935,7 +4006,7 @@ class KairosCard extends HTMLElement {
     const cols = big || (this._mode === "compact" && tiles.length > 3) ? 2 : tiles.length;
     return (
       `<div class="sgrid" data-c="${cols}" style="--cols:${cols}" role="group" ` +
-      `aria-label="${this._esc(this._t("average"))}">${tiles.join("")}</div>`
+      `aria-label="${this._esc(this._t("tiles"))}">${tiles.join("")}</div>`
     );
   }
 
@@ -5121,6 +5192,25 @@ class KairosCard extends HTMLElement {
     this._applyZoom(z.a + focus * w - focus * nw, nw);
   }
 
+  /**
+   * Zooms by a factor from a button or a key. With a selected slot, the new window is centred on that slot, so a
+   * zoomed chart can move to any part of the day without dragging: select a slot, then zoom.
+   */
+  _zoomStep(factor) {
+    const m = this._m;
+    const i = this._pinned;
+    if (!m || i === null || i === undefined || i < 0 || i >= m.count) {
+      this._zoomBy(factor);
+      return;
+    }
+    const z = this._zoom || { a: 0, b: 1 };
+    const nw = kairosClamp((z.b - z.a) * factor, this._minZoom(), 1);
+    const t0 = m.slots[0].ms0;
+    const span = m.slots[m.count - 1].ms1 - t0;
+    const f = (m.slots[i].ms0 + m.slots[i].ms1 - 2 * t0) / (2 * span);
+    this._applyZoom(f - nw / 2, nw);
+  }
+
   /** Brings a slot into the zoom window. */
   _reveal(i) {
     const m = this._m;
@@ -5191,6 +5281,7 @@ class KairosCard extends HTMLElement {
   }
 
   _onKey(e) {
+    if (kairosRadioKey(e)) return;
     if (e.key === "Escape" && this._calOpen) {
       e.preventDefault();
       this._closeCal(true);
@@ -5211,12 +5302,12 @@ class KairosCard extends HTMLElement {
     if (!e.ctrlKey && !e.metaKey && !e.altKey && m.meta && m.meta.hasChart && this._zoomOn()) {
       if (e.key === "+" || e.key === "=") {
         e.preventDefault();
-        this._zoomBy(0.5);
+        this._zoomStep(0.5);
         return;
       }
       if (e.key === "-" || e.key === "_") {
         e.preventDefault();
-        this._zoomBy(2);
+        this._zoomStep(2);
         return;
       }
       if (e.key === "0") {
@@ -5253,7 +5344,7 @@ class KairosCard extends HTMLElement {
     const zb = e.target.closest && e.target.closest("button[data-z]");
     if (zb && !zb.disabled) {
       if (zb.dataset.z === "reset") this._applyZoom(0, 1);
-      else this._zoomBy(zb.dataset.z === "in" ? 0.5 : 2);
+      else this._zoomStep(zb.dataset.z === "in" ? 0.5 : 2);
       return;
     }
     const dd = e.target.closest && e.target.closest("button[data-d]");
@@ -6255,6 +6346,7 @@ class KairosCardEditor extends HTMLElement {
   /** Attaches the event handlers of the editor once; they work on the rows, which are built again on a new language. */
   _wire(root) {
     this._wired = true;
+    root.addEventListener("keydown", (e) => kairosRadioKey(e));
     root.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
@@ -6524,6 +6616,7 @@ class KairosCardEditor extends HTMLElement {
       const btns = [...seg.querySelectorAll("button")];
       const idx = btns.findIndex((b) => b.dataset.v === v);
       btns.forEach((b, i) => b.setAttribute("aria-checked", String(i === idx)));
+      kairosRadioTabs(btns, idx);
       seg.style.setProperty("--i", Math.max(0, idx));
       seg.classList.toggle("none", idx < 0);
     });

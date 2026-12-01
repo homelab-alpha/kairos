@@ -92,7 +92,7 @@ cheapest, then dark green, yellow, orange, and dark red.
 and VAT off each have one fixed color per scheme.
 
 **Meaning never relies on color alone.** Pair color with a label, an icon, or
-position.
+position. The breakdown view shows a legend of its layers under the chart.
 
 ## Layout
 
@@ -184,7 +184,9 @@ default of that range. Days older than `history_quarter_days` are hourly.
 Off by default; four separate options. Desktop: wheel, drag, and keys `+`, `-`,
 `0`. Touch: double tap to zoom in and out, two fingers to pan. The buttons sit
 inside the chart at the top right: reset, minus, and plus on desktop; only reset
-on touch, and only while zoomed. Buttons have no backdrop blur.
+on touch, and only while zoomed. Buttons have no backdrop blur. With a selected
+slot, the buttons and keys zoom around that slot, so a zoomed chart moves
+without dragging (WCAG 2.5.7).
 
 ## Interaction
 
@@ -193,7 +195,9 @@ on touch, and only while zoomed. Buttons have no backdrop blur.
   and next; a popover calendar for date choice.
 - **Calendar:** two taps pick a period, also across months. The selection is
   tinted. Arrows step the whole period.
-- **Keyboard:** every control is reachable and visibly focused.
+- **Keyboard:** every control is reachable and visibly focused. A segmented
+  control is one tab stop; the arrow keys, Home, and End choose an option.
+  Escape hides the callout of a hovered slot, wherever the focus is.
 - **Motion** is short, with the ease `cubic-bezier(.22, 1, .36, 1)`, and is
   removed under `prefers-reduced-motion`.
 - **Selecting** a bar or slot shows a callout with its time and price.

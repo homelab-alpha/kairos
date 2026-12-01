@@ -1,6 +1,7 @@
 # Project Status
 
-Last updated: 2026-11-28. Card version: 0.1.1.
+Last updated: 2026-12-01. Card version: 0.1.2.0 (branch
+`dev/v0.1.2/fix-accessibility-audit`).
 
 ## State
 
@@ -93,9 +94,17 @@ Done:
   summary test uses a fixed clock. It had failed in the evening, when every
   cheap window of the mock had ended. Checked in Chromium, 165 checks pass.
 
+- The accessibility fixes of 0.1.2.0 (2026-12-01) in Chromium with the mock:
+  keyboard order and focus in the card, the date picker, and the editor; arrow
+  keys in the radio groups; zoom around the selected slot; Escape and the hover
+  callout; the breakdown legend; text contrast in light and dark; an axe-core
+  scan of 38 states with no new findings. The smoke test passes.
+
 ## Not verified
 
 - Version 0.1.1 was not tested with a screen reader or voice control.
+- Version 0.1.2.0 was not tested with a screen reader, voice control, or in Home
+  Assistant on real devices.
 - The cleanup made after the Home Assistant check (dead VAT switch code removed,
   seven long lines split, `kairos-card` named in the architecture notes) was
   checked with the smoke test and a comparison of the rendered HTML for 12
