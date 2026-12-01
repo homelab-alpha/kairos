@@ -13,6 +13,23 @@ code. The sections under "Foundations" describe how the project works today.
   from the `release_manager.yml` of the blueprint. The run stops when the file
   does not have exactly one `KAIROS_VERSION` line.
 
+## 2026-12-01: Accessibility audit of the card (WCAG 2.2 AA)
+
+- A check with the keyboard, focus, target sizes, contrast, color use, and the
+  accessibility tree in Chromium led to these changes in 0.1.2: arrow keys in
+  every radio group (one tab stop per group, in the card and the editor), zoom
+  around the selected slot (a single-pointer way to move a zoomed chart), Escape
+  hides a hover callout wherever the focus is, a legend for the breakdown
+  layers, the tile group is named "Summary", and the badge background is 12%
+  instead of 14% so its text reaches 4.5:1.
+- The chart design stays: the veil over past slots and the default bar opacity
+  of 75% keep past bars, and yellow and orange in the light heatmap, below 3:1
+  (WCAG 1.4.11). The maintainer chose this after comparing three variants. The
+  prices are also in the data table. `ACCESSIBILITY.md` lists it as a known
+  limitation.
+- The names of the day buttons in the date picker and of the `15 min` and `1 h`
+  buttons contain the visible text in the same order, so they are kept.
+
 ## 2026-11-28: The release is tagged on the version commit
 
 - The workflows are synced with the repository blueprint. For release type
