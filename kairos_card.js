@@ -98,7 +98,7 @@ const PERIOD_KEYS = {
   week: ["t_w", "n_w"],
   month: ["t_m", "n_m"],
 };
-const KAIROS_VERSION = "0.1.2.0";
+const KAIROS_VERSION = "0.1.2";
 /** A Home Assistant entity id: domain and object id, lowercase letters, digits, and underscores. */
 const KAIROS_ENTITY_ID = /^[a-z0-9_]+\.[a-z0-9_]+$/;
 

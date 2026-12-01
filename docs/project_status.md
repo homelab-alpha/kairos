@@ -1,7 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-01. Card version: 0.1.2.0 (branch
-`dev/v0.1.2/fix-accessibility-audit`).
+Last updated: 2026-12-01. Card version: 0.1.2.
 
 ## State
 
@@ -100,11 +99,14 @@ Done:
   callout; the breakdown legend; text contrast in light and dark; an axe-core
   scan of 38 states with no new findings. The smoke test passes.
 
+- Version 0.1.2.0 (2026-12-01, reported by the maintainer): works as expected on
+  real devices. Devices: desktop, laptop, tablet, smartphone, and the ultrawide
+  monitor (kiosk). Browsers: Brave, Safari, and Firefox.
+
 ## Not verified
 
 - Version 0.1.1 was not tested with a screen reader or voice control.
-- Version 0.1.2.0 was not tested with a screen reader, voice control, or in Home
-  Assistant on real devices.
+- Version 0.1.2 was not tested with a screen reader or voice control.
 - The cleanup made after the Home Assistant check (dead VAT switch code removed,
   seven long lines split, `kairos-card` named in the architecture notes) was
   checked with the smoke test and a comparison of the rendered HTML for 12
