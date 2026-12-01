@@ -3,6 +3,16 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-01: The Release Manager sets the card version
+
+- For release type `release`, the Release Manager also sets `KAIROS_VERSION` in
+  `kairos_card.js` to the release version, in the same commit as the changelog
+  and the package version. The tag, `CHANGELOG.md`, `package.json`, and the card
+  then always have the same version. A prerelease changes no file.
+- This step exists only in this repository, so it is a deliberate difference
+  from the `release_manager.yml` of the blueprint. The run stops when the file
+  does not have exactly one `KAIROS_VERSION` line.
+
 ## 2026-12-01: Accessibility audit of the card (WCAG 2.2 AA)
 
 - A check with the keyboard, focus, target sizes, contrast, color use, and the
