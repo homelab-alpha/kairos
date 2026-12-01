@@ -13,6 +13,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore(renovate): ignore bot and owner commits [b56a1f8](https://github.com/homelab-alpha/kairos/commit/b56a1f8b6b2d54a794fe16b9d7dd49216912257e) by [@homelab-alpha](https://github.com/homelab-alpha)
 - ci(release): tag version commit, fix mentions [9ffb942](https://github.com/homelab-alpha/kairos/commit/9ffb9422cd85218c8021a18bf19adcce74673588) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs(policy): fix timeout-minutes indentation [6a74b34](https://github.com/homelab-alpha/kairos/commit/6a74b3446da3032eef17b7bdcaa186b69ea930c8) by [@homelab-alpha](https://github.com/homelab-alpha)
+- ci(release): set the card version on release [202cd75](https://github.com/homelab-alpha/kairos/commit/202cd757e5972360950b06596ef2888ec94e4b92) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: record the Kairos card checks [1b74df6](https://github.com/homelab-alpha/kairos/commit/1b74df634e807601ec9d0751f13d81044088ad4d) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(status): record the VoiceOver check [ae68930](https://github.com/homelab-alpha/kairos/commit/ae6893006726e6fe8b80ed195bb4960fa3602f62) by [@homelab-alpha](https://github.com/homelab-alpha)
+
+### Fixed
+
+- fix(card): fix accessibility audit findings [5781e2e](https://github.com/homelab-alpha/kairos/commit/5781e2ebbf6b071dfb91e18de889f23d66c8db4d) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ## [0.1.1] - 2026-11-27
 
