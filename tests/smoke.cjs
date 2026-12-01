@@ -1107,6 +1107,63 @@ async function testEntityConfig() {
   await browser.close();
 }
 
+/** Accessibility behavior: radio groups by arrow keys, zoom around the selection, Escape on a hover callout, legend. */
+async function testAccessibility() {
+  const { browser, page, errors } = await launch({ width: 900, height: 1000 }, { reducedMotion: "reduce" });
+  await installMock(page, { zoom_desktop: true }, { tomorrow: true, now: "2026-12-01T13:05:00+01:00" });
+  await page.waitForTimeout(300);
+  const active = () =>
+    page.evaluate(() => {
+      const a = window.card.shadowRoot.activeElement;
+      return a ? `${a.dataset.v}:${a.getAttribute("aria-checked")}:${a.tabIndex}` : "";
+    });
+  const stops = await page.evaluate(
+    () => [...window.card.shadowRoot.querySelectorAll('[role="radio"]')].filter((b) => b.tabIndex === 0).length,
+  );
+  check("each radio group is one tab stop", stops === 3, String(stops));
+  await page.evaluate(() => window.card.shadowRoot.querySelector('[data-g="view"] [data-v="price"]').focus());
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(300);
+  check("ArrowRight chooses the next view and keeps focus", (await active()) === "heatmap:true:0", await active());
+  await page.keyboard.press("End");
+  await page.waitForTimeout(300);
+  check("End chooses the last view", (await active()) === "breakdown:true:0", await active());
+  const legend = await page.evaluate(() => window.card.shadowRoot.querySelectorAll(".lgd li").length);
+  check("the breakdown view shows a legend of its layers", legend >= 2, String(legend));
+  await page.keyboard.press("Home");
+  await page.waitForTimeout(300);
+  check("Home chooses the first view", (await active()) === "price:true:0", await active());
+
+  // Select the last slot, then zoom in: the window moves to that slot without dragging.
+  await page.evaluate(() => window.card.shadowRoot.querySelector(".plot").focus());
+  await page.keyboard.press("End");
+  await page.evaluate(() => window.card.shadowRoot.querySelector('button[data-z="in"]').click());
+  await page.waitForTimeout(200);
+  const z = await page.evaluate(() => window.card._zoom);
+  check("zoom in centres on the selected slot", !!z && z.b === 1 && z.a === 0.5, JSON.stringify(z));
+  await page.evaluate(() => window.card.shadowRoot.querySelector('button[data-z="reset"]').click());
+
+  // A hover callout hides on Escape while the focus is outside the card.
+  await page.evaluate(() => {
+    window.card._clearSelection();
+    window.card.shadowRoot.activeElement?.blur();
+  });
+  const box = await page.evaluate(() => {
+    const r = window.card.shadowRoot.querySelector("svg.c").getBoundingClientRect();
+    return { x: r.x + r.width * 0.3, y: r.y + r.height * 0.6 };
+  });
+  await page.mouse.move(box.x - 20, box.y);
+  await page.mouse.move(box.x, box.y, { steps: 5 });
+  await page.waitForTimeout(200);
+  const shown = () => page.evaluate(() => window.card.shadowRoot.getElementById("callout").classList.contains("on"));
+  const before = await shown();
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(100);
+  check("Escape hides a hover callout", before && !(await shown()), `before ${before}`);
+  check("accessibility checks have no page errors", errors.length === 0, errors.join(" | "));
+  await browser.close();
+}
+
 (async () => {
   await testCard();
   await testDisplayMode();
@@ -1127,6 +1184,7 @@ async function testEntityConfig() {
   await testSourceFields();
   await testTranslations();
   await testUpdateResource();
+  await testAccessibility();
   if (failed) {
     console.error(`\n${failed} check(s) failed`);
     process.exit(1);

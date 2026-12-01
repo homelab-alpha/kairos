@@ -483,7 +483,7 @@ is planned.
 | Option                   | Default | Description                                                                  |
 | :----------------------- | :------ | :--------------------------------------------------------------------------- |
 | `show_stats`             | `true`  | Show the tiles.                                                              |
-| `show_legend`            | `true`  | Show the legend and the cheapest summary.                                    |
+| `show_legend`            | `true`  | Show the breakdown legend and the cheapest summary.                          |
 | `show_controls`          | `true`  | Show the controls. The buttons below need this.                              |
 | `show_day_button`        | `true`  | Day control.                                                                 |
 | `show_period_button`     | `true`  | Period control.                                                              |
