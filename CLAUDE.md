@@ -92,6 +92,9 @@ These come from the repository blueprint and are mandatory.
   its title. It runs every 8 hours, not on every merge. Write the title as a
   conventional commit (`feat(app): add export command`), and do not add the
   entry by hand.
+- The Update Copyright Year workflow (`copyright_year.yml`) sets the copyright
+  year of the owner (NOTICE, LICENSE, README) to the current year on 1 January.
+  Do not update that year by hand.
 - Versions below 1.0.0 may change options and behavior without a migration path.
   Releases are made with the Release Manager workflow (`release_manager.yml`);
   the first is `v0.1.0` (bump `minor`, release type `release`). Never tag or
