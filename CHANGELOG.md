@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- fix(ci): align setup-node pin with v7.2.0 in smoke_test [5c19599](https://github.com/homelab-alpha/kairos/commit/5c1959915908e5c523b1054345a46055dd3aaa93) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [0.2.0] - 2026-12-01
 
 ### Changed
