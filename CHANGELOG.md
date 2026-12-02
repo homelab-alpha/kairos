@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- feat(ci): add yearly copyright year update [92cfaea](https://github.com/homelab-alpha/kairos/commit/92cfaea62893061a701c8cb82837ffbd9df114c8) by [@homelab-alpha](https://github.com/homelab-alpha)
+
+### Changed
+
+- docs(status): record the v0.2.0 release [31a7805](https://github.com/homelab-alpha/kairos/commit/31a7805561b4587e3ddaaf36817955f273f9c433) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ### Fixed
 
 - fix(ci): align setup-node pin with v7.2.0 in smoke_test [5c19599](https://github.com/homelab-alpha/kairos/commit/5c1959915908e5c523b1054345a46055dd3aaa93) by [@homelab-alpha](https://github.com/homelab-alpha)
