@@ -1,14 +1,14 @@
 # Project Status
 
-Last updated: 2026-12-01. Card version: 0.1.2.
+Last updated: 2026-12-02. Card version: 0.2.0.
 
 ## State
 
 The card is feature complete for the Nord Pool Netherlands source. Versions
 below 1.0.0 may change options and behavior without a migration path. This
 repository starts with a clean history. The first release, `v0.1.0`, was
-published on 2026-10-27 with the Release Manager. The latest release, `v0.1.1`
-(accessibility fixes), was published on 2026-11-27.
+published on 2026-10-27 with the Release Manager. The latest release, `v0.2.0`
+(the accessibility fixes of 0.1.2), was published on 2026-12-01.
 
 Done:
 
@@ -78,6 +78,12 @@ Done:
   release, with an announcement in GitHub Discussions. The changelog pull
   request was merged.
 
+- The release of `v0.2.0` (2026-12-01): a dry run passed, then the real run
+  (bump `minor`, release type `release`) published `v0.2.0` as the latest
+  release, with an announcement in GitHub Discussions. The tag points to the
+  verified release commit, which sets `KAIROS_VERSION` to `0.2.0`. The release
+  pull request was merged.
+
 - The repository settings after the clean start (2026-10-27, checked by the
   maintainer and through the GitHub API): the `main` ruleset is active; squash
   merge is the only merge method; the Actions allow list, pinning to a full
@@ -118,8 +124,8 @@ Done:
 - The failure paths of the Release Manager (an existing tag, an open changelog
   pull request, a leftover branch, a failing pull request step) were tested with
   a stubbed `gh` only.
-- The Release Manager that tags the release commit, and the escaping of
-  `@mentions` (2026-11-28), were not run on GitHub in this repository.
+- The escaping of `@mentions` (2026-11-28) was not run on GitHub with a pull
+  request title that has a mention.
 
 ## Open items
 
