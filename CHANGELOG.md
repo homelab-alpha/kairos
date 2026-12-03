@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - feat(ci): add yearly copyright year update [92cfaea](https://github.com/homelab-alpha/kairos/commit/92cfaea62893061a701c8cb82837ffbd9df114c8) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(release): add hotfix, coldfix and breaking [caeadbc](https://github.com/homelab-alpha/kairos/commit/caeadbc5e3567f3ebc0a7745e87162cb3bd158e6) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Changed
 
