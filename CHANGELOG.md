@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-04
+
 ### Added
 
 - feat(ci): add yearly copyright year update [92cfaea](https://github.com/homelab-alpha/kairos/commit/92cfaea62893061a701c8cb82837ffbd9df114c8) by [@homelab-alpha](https://github.com/homelab-alpha)
