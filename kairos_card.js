@@ -152,8 +152,9 @@ const KAIROS_EXIT_EDIT_KEY = "kairos_exit_edit";
 
 /**
  * Experimental: right after a Reload from the dashboard edit mode, Home Assistant can bring the edit mode back
- * (the browser history still holds the `?edit=1` entry from before). While the flag set by the Reload is fresh, this
- * presses Done again for a few seconds, so the dashboard ends outside the edit mode.
+ * (the browser history still holds the `?edit=1` entry from before). While the flag set by the Reload is at most 20
+ * seconds old, this checks the address every 250 ms for up to `ms` (10 seconds) and presses Done again while it still
+ * has `edit`, at most once every 1.5 seconds, so the dashboard ends outside the edit mode.
  */
 function kairosGuardEditMode(flag, getHref, ms = 10000) {
   if (!flag || Date.now() - flag > 20000) return;
@@ -205,7 +206,10 @@ async function kairosUpdateResource(hass) {
   await hass.callWS({ type: "lovelace/resources/update", resource_id: found.id, res_type: found.type, url });
   return { key: "resource_set", version };
 }
-/** Closed bar outline with rounded outer corners; `yv` is the value end, `yz` the baseline. */
+/**
+ * Closed bar outline with rounded outer corners; `yv` is the value end, `yz` the baseline. A bar is at least 2 px
+ * long, so a price close to zero stays visible; a negative price draws the bar below the baseline.
+ */
 function kairosBarPath(x, w, yv, yz, k) {
   let top = yv;
   if (Math.abs(yz - yv) < 2) top = yv <= yz ? yz - 2 : yz + 2;
@@ -217,7 +221,11 @@ function kairosBarPath(x, w, yv, yz, k) {
     : `M${x},${yz}V${top - r}Q${x},${top} ${x + r},${top}H${x + w - r}Q${x + w},${top} ${x + w},${top - r}V${yz}Z`;
 }
 
-/** Smooth monotone cubic path through the points; `move = false` continues an existing path. */
+/**
+ * Smooth monotone cubic path through the points; `move = false` continues an existing path. The tangent at a point is
+ * the harmonic mean of the slopes on both sides, and 0 at a peak or dip (Fritsch-Butland), so the curve never
+ * overshoots a price between two points.
+ */
 function kairosCurve(pts, move = true) {
   const n = pts.length;
   let d = move ? `M${pts[0][0]},${pts[0][1]}` : "";
@@ -266,15 +274,17 @@ function kairosPeriodsFor(day) {
 /**
  * The data sources the header can brand. `title` is the default title; the logo is the mark in KAIROS_MARKS for the
  * source key (see BRAND MARKS), or the `mdi` icon of the source when it has no mark. `custom` shows the Kairos
- * title and logo unless the configuration sets `title` or `icon`. Credentials
- * for a source that needs them (username, password, API key) will be listed here as `fields`, and the editor will
- * show them for the selected source.
+ * title and logo unless the configuration sets `title` or `icon`. Credentials for a source that needs them
+ * (username, password, API key) will be listed here as `fields`, and the editor will show them for the selected
+ * source.
  */
 const KAIROS_SOURCES = {
   custom: { title: "Kairos" },
   nord_pool: { title: "Nord Pool \u00B7 Day-Ahead Market" },
   entsoe: { title: "ENTSO-E \u00B7 Day-Ahead Market" },
 };
+
+/** Default configuration, in the order of the visual editor; the header comment describes every option. */
 const KAIROS_DEFAULTS = {
   // Entity
   entity: "sensor.nord_pool_the_netherlands_prices",
@@ -976,7 +986,8 @@ const kairosClamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 /**
  * Arrow keys, Home, and End move to and choose the next radio in a radio group, as in the ARIA radio group pattern.
- * Disabled radios are skipped. Returns true when the key was handled.
+ * The arrows wrap at the ends, and Left and Right follow the text direction (RTL). Disabled radios are skipped.
+ * Returns true when the key was handled.
  */
 function kairosRadioKey(e) {
   const btn = e.target.closest && e.target.closest('[role="radio"]');
@@ -1646,7 +1657,8 @@ class KairosCard extends HTMLElement {
   }
 
   /**
-   * Path of this card in the dashboard, exposed by the edit-mode wrapper of Home Assistant (null outside edit mode).
+   * Path of this card in the dashboard, exposed by the edit-mode wrapper of Home Assistant (null outside the edit
+   * mode).
    */
   _cardPath() {
     for (let n = this; n; n = n.parentNode || n.host) {
@@ -1657,8 +1669,8 @@ class KairosCard extends HTMLElement {
 
   /**
    * Experimental: opens the Home Assistant card editor. Home Assistant has no public API for this. The card path is
-   * only
-   * known in the dashboard edit mode, and the card cannot be clicked there. So the first press turns the edit mode on
+   * only known in the dashboard edit mode, and the card cannot be clicked there. So the first press turns the edit
+   * mode on
    * (`?edit=1`) and then waits, also in a card that is created again, until the path shows up; the internal
    * `ll-edit-card` event is then fired with it.
    */
@@ -1793,7 +1805,10 @@ class KairosCard extends HTMLElement {
     return `${this._t("now")} ${this._hhmm(new Date())}`;
   }
 
-  /** Burn-in protection for wall panels: a small shift of the content every few minutes. */
+  /**
+   * Burn-in protection for wall panels: every five minutes the content moves by up to 4 px in each direction. It only
+   * moves with `pixel_shift` in the large and kiosk display modes; otherwise it returns to its place.
+   */
   _scheduleShift() {
     clearTimeout(this._shift);
     this._shift = setTimeout(() => {
@@ -2132,7 +2147,10 @@ class KairosCard extends HTMLElement {
     return Math.max(0, Math.min(100, v)) / 100;
   }
 
-  /** VAT multiplier: 1 when VAT is excluded; otherwise vat_rate (1.21 or 21 = 21%), default 1.21. */
+  /**
+   * VAT multiplier: 1 when VAT is excluded; otherwise vat_rate, default 1.21. A value of 2 or more is a percentage
+   * (21 means 21%), a smaller one is the multiplier itself (1.21).
+   */
   _vatMul() {
     if (!this._eff().vat) return 1;
     let r = this._n(this._config.vat_rate, 1.21);
@@ -2225,8 +2243,7 @@ class KairosCard extends HTMLElement {
 
   /**
    * Freezes the card height (it can only grow) and remembers the scroll position of the page and of every scrolling
-   * ancestor.
-   * The returned function restores both, so a re-render never makes the page jump.
+   * ancestor. The returned function restores both, so a re-render never makes the page jump.
    */
   _scrollGuard(hold) {
     const spots = [];
@@ -2802,8 +2819,8 @@ class KairosCard extends HTMLElement {
   }
 
   /**
-   * Year of quarter q (1-4): the current year once that quarter has started, otherwise the previous year.
-   * Null when no data exists.
+   * Year of quarter q (1-4): the current year once that quarter has started and has data, otherwise the previous
+   * year. Null when neither year has data for the quarter.
    */
   _quarterYear(q) {
     const t = this._ymd(new Date());
@@ -4366,7 +4383,8 @@ class KairosCard extends HTMLElement {
 
     // Adaptive tick density: the smallest step in hours whose labels do not overlap.
     const pxPerHour = pw / Math.max(1, tspan / 3600000);
-    // Labels every 2 hours (wider steps only when they would overlap); a small tick marks every other hour.
+    // Labels every 2 hours, or every hour on a zoomed chart; a wider step only when the labels would overlap. A short
+    // tick marks every full hour without a label.
     const every = (z ? [1, 2, 3, 4, 6, 8, 12] : [2, 3, 4, 6, 8, 12]).find((n) => n * pxPerHour >= labW + 10 * k) || 12;
     const cur = m.cur;
     const solid = cfg.heat_gradient === "vertical";
@@ -5193,7 +5211,7 @@ class KairosCard extends HTMLElement {
   }
 
   /**
-   * Zooms by a factor from a button or a key. With a selected slot, the new window is centred on that slot, so a
+   * Zooms by a factor from a button or a key. With a selected slot, the new window is centered on that slot, so a
    * zoomed chart can move to any part of the day without dragging: select a slot, then zoom.
    */
   _zoomStep(factor) {
