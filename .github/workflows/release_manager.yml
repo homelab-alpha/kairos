@@ -266,18 +266,16 @@ jobs:
           old_tag = os.environ["OLD_TAG"]
           new_tag = os.environ["NEW_TAG"]
 
-          # An entry reads like an entry of CHANGELOG.md: the title of the pull request, the
-          # commit on main, and the author, each with a link. The notes follow Keep a Changelog,
-          # in the order of the style guide. feat is
-          # Added, fix is Fixed (Security for fix(security)), and refactor, perf, and
-          # revert are Changed. Every other type (docs, chore, ci, build, test, style,
-          # or one that is not in the list) and a title without a type are Changed too,
-          # but only when a person made the pull request: the pull requests of a bot
-          # (the release, the contributors list, dependency updates) are left out.
-          # A breaking change ("!" before the colon, or a "BREAKING CHANGE:" footer in
-          # the pull request or the commit) goes to Breaking Changes, with the text of
-          # the footer below it. Any other pull request from a hotfix/ branch goes to
-          # Hotfixes.
+          # An entry reads like an entry of CHANGELOG.md: the title of the pull request, the commit
+          # on main, and the author, each with a link. The notes follow Keep a Changelog, in the
+          # order of the style guide. feat is Added, fix is Fixed (Security for fix(security)), and
+          # refactor, perf, and revert are Changed. Every other type (docs, chore, ci, build, test,
+          # style, or one that is not in the list) and a title without a type are Changed too, but
+          # only when a person made the pull request: the pull requests of a bot (the release, the
+          # contributors list, dependency updates) are left out. A breaking change ("!" before the
+          # colon, or a "BREAKING CHANGE:" footer in the pull request or the commit) goes to
+          # Breaking Changes, with the text of the footer below it. Any other pull request from a
+          # hotfix/ branch goes to Hotfixes.
           CATEGORIES = (
               "Breaking Changes", "Added", "Changed", "Deprecated", "Removed", "Hotfixes", "Fixed", "Security"
           )
