@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - docs(status): record the v0.2.0 release [31a7805](https://github.com/homelab-alpha/kairos/commit/31a7805561b4587e3ddaaf36817955f273f9c433) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(tests): fix a comment in the mock [5486245](https://github.com/homelab-alpha/kairos/commit/54862450b49dacb6b18256e5da3c41dc8424db05) by [@homelab-alpha](https://github.com/homelab-alpha)
+- chore: sync code comments from blueprint [05be84b](https://github.com/homelab-alpha/kairos/commit/05be84b525f5b9c0f72f3c8eac2cfa39085a616e) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(card): review code comments [9dfcaa0](https://github.com/homelab-alpha/kairos/commit/9dfcaa0ab90ce61294d18e0d1b5e4a724377f3b9) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Fixed
 
