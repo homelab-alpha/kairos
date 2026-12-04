@@ -28,9 +28,9 @@ async function loadCard(page) {
 /**
  * Mounts the card with a mocked `hass`. `config` is merged over a working default.
  * Options: `tomorrow` (add tomorrow's slots), `user`, `now` (ISO time; fixes the browser clock),
- * `attrs` (replaces the `today` and `tomorrow` attributes), `state` (state of the price sensor), and
- * `history: false` (the recorder history is empty), and
- * `language` (language of Home Assistant, "en" by default).
+ * `attrs` (replaces the `today` and `tomorrow` attributes), `state` (state of the price sensor),
+ * `history: false` (the recorder history is empty), and `language` (language of Home Assistant, "en" by
+ * default).
  */
 async function installMock(
   page,
