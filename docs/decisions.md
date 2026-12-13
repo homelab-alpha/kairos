@@ -3,6 +3,21 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-13: Home Assistant Marketplace support on an integration branch
+
+- The work for the Home Assistant Marketplace (v0.3.0) happens on the
+  integration branch `dev/v0.3.0/marketplace-support`. Each step is a pull
+  request into that branch from a branch named `dev/v0.3.0/marketplace-<topic>`.
+  When everything is done and tested, the integration branch goes to `main` in
+  one pull request.
+- The pull request checks (lint, smoke test, CodeQL, dependency review) also run
+  for pull requests into `dev/**`, so every step is checked. The lint step
+  compares against the base branch of the pull request instead of `main`.
+- `hacs/action` is an approved exception to the GitHub Actions policy,
+  documented in `README.md`. The HACS catalog, which feeds the Marketplace,
+  requires a passing run of it. It is pinned to a commit of its `main` branch:
+  HACS recommends `main`, and its last tag (22.5.0) is from 2022.
+
 ## 2026-12-01: The Release Manager sets the card version
 
 - For release type `release`, the Release Manager also sets `KAIROS_VERSION` in
