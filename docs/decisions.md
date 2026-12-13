@@ -3,6 +3,21 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-13: Home Assistant Marketplace support on an integration branch
+
+- The work for the Home Assistant Marketplace (v0.3.0) happens on the
+  integration branch `dev/v0.3.0/marketplace-support`. Each step is a pull
+  request into that branch from a branch named `dev/v0.3.0/marketplace-<topic>`.
+  When everything is done and tested, the integration branch goes to `main` in
+  one pull request.
+- The pull request checks (lint, smoke test, CodeQL, dependency review) also run
+  for pull requests into `dev/**`, so every step is checked. The lint step
+  compares against the base branch of the pull request instead of `main`.
+- `hacs/action` is an approved exception to the GitHub Actions policy,
+  documented in `README.md`. The HACS catalog, which feeds the Marketplace,
+  requires a passing run of it. It is pinned to a commit of its `main` branch:
+  HACS recommends `main`, and its last tag (22.5.0) is from 2022.
+
 ## 2026-12-01: The Release Manager sets the card version
 
 - For release type `release`, the Release Manager also sets `KAIROS_VERSION` in
@@ -296,9 +311,9 @@ code. The sections under "Foundations" describe how the project works today.
   pushes, no deletion; repository admins, Renovate, and Dependabot may bypass
   it. "Require branches to be up to date" is off. Actions use an allow list
   (`actions/*`, `github/codeql-action/*`, `super-linter/super-linter@*`,
-  `super-linter/super-linter/*`, `eps1lon/actions-label-merge-conflict@*`) with
-  pinning to a full-length commit SHA, read-only workflow permissions, and only
-  squash merging.
+  `super-linter/super-linter/*`, `eps1lon/actions-label-merge-conflict@*`,
+  `hacs/action@*`) with pinning to a full-length commit SHA, read-only workflow
+  permissions, and only squash merging.
 - Workflows run on `ubuntu-26.04` instead of `ubuntu-latest`, and the pre-commit
   hooks are pinned to a commit SHA with a `# frozen:` comment. Renovate groups
   updates by kind, with all non-major npm updates in one pull request, and never

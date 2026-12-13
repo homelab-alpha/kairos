@@ -695,6 +695,7 @@ automatically on push, pull request, and scheduled triggers.
 | `contributors.yml`                   | Push to `main`, manual       | Auto-generates `CONTRIBUTORS.md`                              |
 | `copyright_year.yml`                 | Yearly (1 January), manual   | Sets the copyright year of the owner to the current year      |
 | `dependency_review.yml`              | PR, manual                   | Reviews dependency changes for known vulnerabilities          |
+| `hacs_validation.yml`                | Push, PR, daily, manual      | Checks the HACS and Home Assistant Marketplace requirements   |
 | `issues.yml`                         | Issue events, manual         | Automates issue labeling and triage                           |
 | `lint_pull_request.yml`              | PR, manual                   | Runs `npm run lint` on the changed files                      |
 | `lint_repository.yml`                | Push to `main`, manual       | Runs Super Linter across the codebase                         |
@@ -712,6 +713,18 @@ All workflows follow the standards documented in
 [`.github/policies/github_actions.md`](./.github/policies/github_actions.md),
 including pinned action versions, concurrency controls, timeout limits, and
 structured job summaries.
+
+#### Approved Exceptions
+
+The policy allows an external action that is not on its list only with the
+written approval of the owner, documented here. Each exception is pinned to a
+full commit SHA, like every other action.
+
+| Action        | Workflow              | Approved                  | Reason                                                            |
+| :------------ | :-------------------- | :------------------------ | :---------------------------------------------------------------- |
+| `hacs/action` | `hacs_validation.yml` | Homelab-Alpha, 2026-12-13 | Required by the HACS catalog (`hacs/default`) for the Marketplace |
+
+The repository setting **Actions permissions** must also allow `hacs/action@*`.
 
 The README badges are not fetched from a third-party service. `badges.yml`
 renders them with `.github/scripts/generate_badges.py` (Python standard library
