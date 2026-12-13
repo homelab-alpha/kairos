@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-13. Card version: 0.3.0.0.
+Last updated: 2026-12-13. Card version: 0.3.0.
 
 ## State
 
