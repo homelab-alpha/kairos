@@ -35,6 +35,8 @@ code. The sections under "Foundations" describe how the project works today.
   of 2026-12-10. The Marketplace does not offer the card to an older version.
   The update is not about the card itself; the card asks for a safe version of
   Home Assistant.
+- `render_readme` is `true` for HACS installs that still read it. The
+  Marketplace ignores keys it does not know, so it changes nothing there.
 - `content_in_root` is not set. The Marketplace then uses a release asset named
   `kairos_card.js` when a release has one, and the file in the root otherwise.
 
