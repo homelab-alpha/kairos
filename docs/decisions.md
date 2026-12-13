@@ -3,6 +3,18 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-13: `hacs.json` and the minimum Home Assistant version
+
+- `hacs.json` sets `filename` to `kairos_card.js`. Without it, the Marketplace
+  and HACS look for `kairos.js`, named after the repository, and the validation
+  fails on the repository structure.
+- The minimum Home Assistant version is 2026.12.2, the critical security update
+  of 2026-12-10. The Marketplace does not offer the card to an older version.
+  The update is not about the card itself; the card asks for a safe version of
+  Home Assistant.
+- `content_in_root` is not set. The Marketplace then uses a release asset named
+  `kairos_card.js` when a release has one, and the file in the root otherwise.
+
 ## 2026-12-13: Home Assistant Marketplace support on an integration branch
 
 - The work for the Home Assistant Marketplace (v0.3.0) happens on the
