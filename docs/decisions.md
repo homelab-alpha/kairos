@@ -3,6 +3,19 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-13: The Dashboard resource button and the Marketplace
+
+- The button finds the resource by its filename, `kairos_card.js`, in any
+  folder, and reads the file at that path. A card installed by hand in another
+  folder than `/local/` now works as well.
+- A resource under `/local/community/` or `/hacsfiles/` belongs to the
+  Marketplace (or HACS), which installs the card there and updates the resource
+  itself. The button is then off and says so; the file is not fetched and the
+  resource is not changed.
+- The path comes from the resource list, not from `import.meta.url`: the smoke
+  test loads the card as a classic script, where `import.meta` is a syntax
+  error.
+
 ## 2026-12-13: `hacs.json` and the minimum Home Assistant version
 
 - `hacs.json` sets `filename` to `kairos_card.js`. Without it, the Marketplace
@@ -166,8 +179,10 @@ code. The sections under "Foundations" describe how the project works today.
   (Now marker, links), purple (cheapest slots), and the green to red heat
   colors, so teal is never mistaken for a data color. Brand colors are for brand
   assets only; the card keeps its own tokens.
-- The card type is `custom:kairos-card`, the file is `kairos_card.js`, and the
-  resource path is `/local/kairos_card.js`. The code prefix is `KAIROS_`.
+- The card type is `custom:kairos-card` and the file is `kairos_card.js`. The
+  resource path is `/local/kairos_card.js` for a card installed by hand, and
+  `/local/community/kairos/kairos_card.js` for a card from the Marketplace. The
+  code prefix is `KAIROS_`.
 - The default header (`source: custom`) shows the Kairos logo on a neutral tile
   and the title `Kairos`. `title` and `icon` belong to the custom source and
   override them; the other sources show their own title and logo and ignore both
@@ -233,15 +248,16 @@ code. The sections under "Foundations" describe how the project works today.
   the card path, and fires `ll-edit-card` once. Only administrators see them.
 - Dashboard resource button (Check, Update, Reload): one smart button that shows
   the next step. Check reads the version from the file on the server (fetched
-  without cache) and compares it with the resource URL. Update sets the resource
-  to `/local/kairos_card.js?v=<version>` with the admin WebSocket commands
-  `lovelace/resources` and `lovelace/resources/update`; it does not create a
-  resource and does not work with YAML mode. Reload saves or cancels the card
-  dialog, presses Done in the dashboard toolbar, removes `?edit=1`, and reloads;
-  if the dialog does not close, the page is not reloaded, so no changes are
-  lost. A `sessionStorage` flag makes the new page press Done again while
-  `?edit=1` is in the address. The `update_menu` option (off by default) shows
-  the same row in an `Update` section at the top of the editor.
+  without cache) and compares it with the resource URL. The path comes from the
+  resource that ends with `/kairos_card.js`. Update sets the resource to
+  `<path>?v=<version>` with the admin WebSocket commands `lovelace/resources`
+  and `lovelace/resources/update`; it does not create a resource and does not
+  work with YAML mode. Reload saves or cancels the card dialog, presses Done in
+  the dashboard toolbar, removes `?edit=1`, and reloads; if the dialog does not
+  close, the page is not reloaded, so no changes are lost. A `sessionStorage`
+  flag makes the new page press Done again while `?edit=1` is in the address.
+  The `update_menu` option (off by default) shows the same row in an `Update`
+  section at the top of the editor.
 
 ### Versioning and releases
 

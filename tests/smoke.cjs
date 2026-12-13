@@ -691,11 +691,15 @@ async function testUpdateResource() {
     page.evaluate(
       async ({ resources, fileVersion, click }) => {
         const calls = [];
-        window.fetch = async () => ({
-          ok: fileVersion !== null,
-          status: fileVersion === null ? 404 : 200,
-          text: async () => `const KAIROS_VERSION = "${fileVersion}";`,
-        });
+        const fetched = [];
+        window.fetch = async (u) => {
+          fetched.push(String(u));
+          return {
+            ok: fileVersion !== null,
+            status: fileVersion === null ? 404 : 200,
+            text: async () => `const KAIROS_VERSION = "${fileVersion}";`,
+          };
+        };
         window.ed._resChecked = false;
         window.ed.hass = {
           callWS: async (msg) => {
@@ -720,7 +724,7 @@ async function testUpdateResource() {
           rows()[0].click();
           await wait();
         }
-        return { calls, before, after: state(), topFirst, count: rows().length };
+        return { calls, fetched, before, after: state(), topFirst, count: rows().length };
       },
       { resources, fileVersion, click },
     );
@@ -867,6 +871,29 @@ async function testUpdateResource() {
     "update says when no resource exists",
     none.before.disabled.every((d) => !d) && none.before.bad[0] && /No dashboard resource/.test(none.before.notes[0]),
     JSON.stringify(none),
+  );
+  for (const url of ["/local/community/kairos/kairos_card.js?v=123-0.3.0", "/hacsfiles/kairos/kairos_card.js?v=1"]) {
+    const managed = await run([{ id: "r1", type: "module", url }], "9.9.9", true);
+    check(
+      `a resource that the Marketplace manages turns the button off and is not checked (${url.split("?")[0]})`,
+      managed.before.disabled.every((d) => d) &&
+        managed.after.disabled.every((d) => d) &&
+        !managed.before.bad[0] &&
+        managed.before.notes.every((n) => /Installed through the Marketplace/.test(n)) &&
+        managed.fetched.length === 0 &&
+        !managed.calls.some((c) => c.type === "lovelace/resources/update"),
+      JSON.stringify(managed),
+    );
+  }
+  const own = await run([{ id: "r1", type: "module", url: "/local/cards/kairos_card.js?v=1.0" }], "9.9.9", true);
+  const ownCall = own.calls.find((c) => c.type === "lovelace/resources/update");
+  check(
+    "update follows the path of the resource when the card is installed by hand in another folder",
+    own.fetched[0] &&
+      own.fetched[0].startsWith("/local/cards/kairos_card.js?t=") &&
+      ownCall &&
+      ownCall.url === "/local/cards/kairos_card.js?v=9.9.9",
+    JSON.stringify(own),
   );
   const missing = await run(old(), null);
   check(
