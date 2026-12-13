@@ -7,8 +7,9 @@ Last updated: 2026-12-13. Card version: 0.3.0.
 The card is feature complete for the Nord Pool Netherlands source. Versions
 below 1.0.0 may change options and behavior without a migration path. This
 repository starts with a clean history. The first release, `v0.1.0`, was
-published on 2026-10-27 with the Release Manager. The latest release, `v0.2.1`,
-was published on 2026-12-04.
+published on 2026-10-27 with the Release Manager. The latest release, `v0.3.0`,
+was published on 2026-12-13 and is the first that installs through the Home
+Assistant Marketplace.
 
 Done:
 
@@ -25,10 +26,10 @@ Done:
   card configuration dialog.
 - Kairos brand: name, slogan, logo, icons, favicon, and brand guide in
   `.github/branding/`.
-- Home Assistant Marketplace support on `dev/v0.3.0/marketplace-support`:
-  `hacs.json` (minimum Home Assistant 2026.12.2), the HACS Validation workflow,
-  the Dashboard resource button that turns off for a Marketplace install, and
-  the installation through the Marketplace in `README.md`.
+- Home Assistant Marketplace support (v0.3.0): `hacs.json` (minimum Home
+  Assistant 2026.12.2), the HACS Validation workflow, the Dashboard resource
+  button that turns off for a Marketplace install, and the installation through
+  the Marketplace in `README.md`.
 
 ## Verified
 
@@ -116,11 +117,17 @@ Done:
 - Names, roles, and states of version 0.1.2 with VoiceOver on macOS (2026-12-01,
   reported by the maintainer): work as expected.
 
+- Version 0.3.0 installed through the Home Assistant Marketplace (2026-12-13,
+  reported by the maintainer): the repository was added by link, the Marketplace
+  installed the card and added the dashboard resource, the card works, the
+  editor shows v0.3.0, and the Dashboard resource button is off with the
+  Marketplace note (in the Update section and under Experimental). Devices:
+  desktop, laptop, tablet, and smartphone. Browsers: Brave, Safari, and Firefox.
+
 ## Not verified
 
-- An install and an update of the card through the Home Assistant Marketplace.
-  The Marketplace support (v0.3.0) was checked with the HACS action and the
-  smoke test in Chromium, not in Home Assistant.
+- An update of the card through the Home Assistant Marketplace (from one release
+  to the next). It can be checked with the next release.
 
 - Version 0.1.1 was not tested with a screen reader or voice control.
 - Version 0.1.2 was not tested with voice control or with screen readers other
@@ -137,10 +144,10 @@ Done:
 
 ## Open items
 
-- Home Assistant Marketplace (v0.3.0), on the integration branch
-  `dev/v0.3.0/marketplace-support`: verify in Home Assistant, set
-  `KAIROS_VERSION` to `0.3.0`, merge to `main`, release, and submit to the HACS
-  catalog.
+- Submit the repository to the HACS catalog (`hacs/default`), which feeds the
+  Marketplace. The maintainer opens that pull request from a personal account.
+- The README logo is hard to read in the Marketplace: it ignores the
+  `prefers-color-scheme` source and shows the light logo on a dark background.
 - Decide later whether the Release Manager attaches `kairos_card.js` as a
   release asset (see `docs/decisions.md`, 2026-12-13).
 
@@ -153,6 +160,5 @@ Done:
 
 ## Next step
 
-Finish the Home Assistant Marketplace work (v0.3.0): test the integration branch
-in Home Assistant, then merge it to `main`. After that, continue with ENTSO-E
-and additional endpoints.
+Submit Kairos to the HACS catalog. After that, continue with ENTSO-E and
+additional endpoints.
