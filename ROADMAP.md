@@ -80,8 +80,9 @@ computer.
 - [x] Add `hacs.json` with the filename and the minimum Home Assistant version.
 - [x] Turn the Dashboard resource button off for a Marketplace install.
 - [x] Document the installation through the Marketplace.
-- [ ] Verify an install and an update through the Marketplace in Home Assistant.
-- [ ] Publish release `v0.3.0`.
+- [x] Verify an install through the Marketplace in Home Assistant.
+- [ ] Verify an update through the Marketplace in Home Assistant.
+- [x] Publish release `v0.3.0`.
 - [ ] Submit the repository to the HACS catalog (`hacs/default`).
 
 ### v0.x.0 — Sources and Stabilization
