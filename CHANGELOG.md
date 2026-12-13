@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- docs(status): record the Marketplace install [ee410ad](https://github.com/homelab-alpha/kairos/commit/ee410adf080cac3116390239471cc6cc2725ffca) by [@homelab-alpha](https://github.com/homelab-alpha)
+- chore(hacs): add render_readme [ef52594](https://github.com/homelab-alpha/kairos/commit/ef525949ebe34b8b1213f309a24ddfb031acea63) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [0.3.0] - 2026-12-13
 
 ### Added
