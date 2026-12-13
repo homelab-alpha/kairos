@@ -42,6 +42,8 @@ A Home Assistant Lovelace card for day-ahead electricity prices.
          3. [Step 3: Load the templates in `configuration.yaml`](#step-3-load-the-templates-in-configurationyaml)
          4. [Step 4: Check the sensors](#step-4-check-the-sensors)
       3. [Installation](#installation)
+         1. [Marketplace](#marketplace)
+         2. [By hand](#by-hand)
       4. [Configuration](#configuration)
          1. [Entities](#entities)
          2. [Header](#header)
@@ -223,7 +225,8 @@ and open items.
 
 ### Requirements
 
-- Home Assistant with the recorder (included in `default_config`).
+- Home Assistant 2026.12.2 or later, with the recorder (included in
+  `default_config`).
 - The
   [Nord Pool integration](https://www.home-assistant.io/integrations/nordpool/),
   set up for the Netherlands.
@@ -374,8 +377,23 @@ days before the installation stay empty.
 
 ### Installation
 
-Install the card by hand. Home Assistant is building its own marketplace, and
-the card will move there when it is ready.
+#### Marketplace
+
+Install the card through the Home Assistant Marketplace. The Marketplace adds
+the dashboard resource and offers every new release as an update.
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=homelab-alpha&repository=kairos&category=plugin)
+
+1. Select the badge above, or go to **Settings > Marketplace** and search for
+   **Kairos**. Until Kairos is in the catalog of the Marketplace, use the badge;
+   adding a repository by link needs a GitHub connection in the Marketplace.
+2. Install the card.
+3. Reload the browser.
+
+Updates arrive as an update entity. The release notes of every version are on
+the [releases page](https://github.com/homelab-alpha/kairos/releases).
+
+#### By hand
 
 1. Download `kairos_card.js` from the
    [latest release](https://github.com/homelab-alpha/kairos/releases) (source
@@ -383,6 +401,10 @@ the card will move there when it is ready.
 2. Add a dashboard resource `/local/kairos_card.js` of the type **JavaScript
    module**.
 3. Reload the browser.
+
+A card installed by hand does not update itself. The experimental Dashboard
+resource button in the editor (see [Experimental](#experimental)) helps after
+you copy a new file.
 
 ### Configuration
 
@@ -518,12 +540,12 @@ Values from 0 to 100, for each view and chart type.
 
 These can stop working after a Home Assistant update.
 
-| Option             | Default   | Description                                                                    |
-| :----------------- | :-------- | :----------------------------------------------------------------------------- |
-| `edit_button`      | `false`   | A header button that opens the card editor (administrators only).              |
-| `edit_button_icon` | `sliders` | `sliders`, `gear`, `pencil`, or `pencil_square`.                               |
-| `edit_link`        | `false`   | An `Edit` link in the footer that opens the card editor (administrators only). |
-| `update_menu`      | `false`   | Show the Dashboard resource button (Check, Update, Reload) in the editor.      |
+| Option             | Default   | Description                                                                                                    |
+| :----------------- | :-------- | :------------------------------------------------------------------------------------------------------------- |
+| `edit_button`      | `false`   | A header button that opens the card editor (administrators only).                                              |
+| `edit_button_icon` | `sliders` | `sliders`, `gear`, `pencil`, or `pencil_square`.                                                               |
+| `edit_link`        | `false`   | An `Edit` link in the footer that opens the card editor (administrators only).                                 |
+| `update_menu`      | `false`   | Show the Dashboard resource button (Check, Update, Reload) in the editor. Off for a card from the Marketplace. |
 
 ## Development
 
@@ -695,6 +717,7 @@ automatically on push, pull request, and scheduled triggers.
 | `contributors.yml`                   | Push to `main`, manual       | Auto-generates `CONTRIBUTORS.md`                              |
 | `copyright_year.yml`                 | Yearly (1 January), manual   | Sets the copyright year of the owner to the current year      |
 | `dependency_review.yml`              | PR, manual                   | Reviews dependency changes for known vulnerabilities          |
+| `hacs_validation.yml`                | Push, PR, daily, manual      | Checks the HACS and Home Assistant Marketplace requirements   |
 | `issues.yml`                         | Issue events, manual         | Automates issue labeling and triage                           |
 | `lint_pull_request.yml`              | PR, manual                   | Runs `npm run lint` on the changed files                      |
 | `lint_repository.yml`                | Push to `main`, manual       | Runs Super Linter across the codebase                         |
@@ -712,6 +735,18 @@ All workflows follow the standards documented in
 [`.github/policies/github_actions.md`](./.github/policies/github_actions.md),
 including pinned action versions, concurrency controls, timeout limits, and
 structured job summaries.
+
+#### Approved Exceptions
+
+The policy allows an external action that is not on its list only with the
+written approval of the owner, documented here. Each exception is pinned to a
+full commit SHA, like every other action.
+
+| Action        | Workflow              | Approved                  | Reason                                                            |
+| :------------ | :-------------------- | :------------------------ | :---------------------------------------------------------------- |
+| `hacs/action` | `hacs_validation.yml` | Homelab-Alpha, 2026-12-13 | Required by the HACS catalog (`hacs/default`) for the Marketplace |
+
+The repository setting **Actions permissions** must also allow `hacs/action@*`.
 
 The README badges are not fetched from a third-party service. `badges.yml`
 renders them with `.github/scripts/generate_badges.py` (Python standard library

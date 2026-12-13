@@ -3,6 +3,56 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-13: No release asset for now
+
+- The Release Manager does not attach `kairos_card.js` to a release. Without an
+  asset, the Marketplace installs the file from the repository at the tag of the
+  release, and that tag is on the release commit, which already has the right
+  `KAIROS_VERSION`.
+- An asset would make a manual download easier and would keep the Marketplace
+  working if the file moves (for example to `dist/`). This is to be looked at
+  again later; it is in the backlog of `ROADMAP.md`.
+
+## 2026-12-13: The Dashboard resource button and the Marketplace
+
+- The button finds the resource by its filename, `kairos_card.js`, in any
+  folder, and reads the file at that path. A card installed by hand in another
+  folder than `/local/` now works as well.
+- A resource under `/local/community/` or `/hacsfiles/` belongs to the
+  Marketplace (or HACS), which installs the card there and updates the resource
+  itself. The button is then off and says so; the file is not fetched and the
+  resource is not changed.
+- The path comes from the resource list, not from `import.meta.url`: the smoke
+  test loads the card as a classic script, where `import.meta` is a syntax
+  error.
+
+## 2026-12-13: `hacs.json` and the minimum Home Assistant version
+
+- `hacs.json` sets `filename` to `kairos_card.js`. Without it, the Marketplace
+  and HACS look for `kairos.js`, named after the repository, and the validation
+  fails on the repository structure.
+- The minimum Home Assistant version is 2026.12.2, the critical security update
+  of 2026-12-10. The Marketplace does not offer the card to an older version.
+  The update is not about the card itself; the card asks for a safe version of
+  Home Assistant.
+- `content_in_root` is not set. The Marketplace then uses a release asset named
+  `kairos_card.js` when a release has one, and the file in the root otherwise.
+
+## 2026-12-13: Home Assistant Marketplace support on an integration branch
+
+- The work for the Home Assistant Marketplace (v0.3.0) happens on the
+  integration branch `dev/v0.3.0/marketplace-support`. Each step is a pull
+  request into that branch from a branch named `dev/v0.3.0/marketplace-<topic>`.
+  When everything is done and tested, the integration branch goes to `main` in
+  one pull request.
+- The pull request checks (lint, smoke test, CodeQL, dependency review) also run
+  for pull requests into `dev/**`, so every step is checked. The lint step
+  compares against the base branch of the pull request instead of `main`.
+- `hacs/action` is an approved exception to the GitHub Actions policy,
+  documented in `README.md`. The HACS catalog, which feeds the Marketplace,
+  requires a passing run of it. It is pinned to a commit of its `main` branch:
+  HACS recommends `main`, and its last tag (22.5.0) is from 2022.
+
 ## 2026-12-01: The Release Manager sets the card version
 
 - For release type `release`, the Release Manager also sets `KAIROS_VERSION` in
@@ -139,8 +189,10 @@ code. The sections under "Foundations" describe how the project works today.
   (Now marker, links), purple (cheapest slots), and the green to red heat
   colors, so teal is never mistaken for a data color. Brand colors are for brand
   assets only; the card keeps its own tokens.
-- The card type is `custom:kairos-card`, the file is `kairos_card.js`, and the
-  resource path is `/local/kairos_card.js`. The code prefix is `KAIROS_`.
+- The card type is `custom:kairos-card` and the file is `kairos_card.js`. The
+  resource path is `/local/kairos_card.js` for a card installed by hand, and
+  `/local/community/kairos/kairos_card.js` for a card from the Marketplace. The
+  code prefix is `KAIROS_`.
 - The default header (`source: custom`) shows the Kairos logo on a neutral tile
   and the title `Kairos`. `title` and `icon` belong to the custom source and
   override them; the other sources show their own title and logo and ignore both
@@ -206,15 +258,16 @@ code. The sections under "Foundations" describe how the project works today.
   the card path, and fires `ll-edit-card` once. Only administrators see them.
 - Dashboard resource button (Check, Update, Reload): one smart button that shows
   the next step. Check reads the version from the file on the server (fetched
-  without cache) and compares it with the resource URL. Update sets the resource
-  to `/local/kairos_card.js?v=<version>` with the admin WebSocket commands
-  `lovelace/resources` and `lovelace/resources/update`; it does not create a
-  resource and does not work with YAML mode. Reload saves or cancels the card
-  dialog, presses Done in the dashboard toolbar, removes `?edit=1`, and reloads;
-  if the dialog does not close, the page is not reloaded, so no changes are
-  lost. A `sessionStorage` flag makes the new page press Done again while
-  `?edit=1` is in the address. The `update_menu` option (off by default) shows
-  the same row in an `Update` section at the top of the editor.
+  without cache) and compares it with the resource URL. The path comes from the
+  resource that ends with `/kairos_card.js`. Update sets the resource to
+  `<path>?v=<version>` with the admin WebSocket commands `lovelace/resources`
+  and `lovelace/resources/update`; it does not create a resource and does not
+  work with YAML mode. Reload saves or cancels the card dialog, presses Done in
+  the dashboard toolbar, removes `?edit=1`, and reloads; if the dialog does not
+  close, the page is not reloaded, so no changes are lost. A `sessionStorage`
+  flag makes the new page press Done again while `?edit=1` is in the address.
+  The `update_menu` option (off by default) shows the same row in an `Update`
+  section at the top of the editor.
 
 ### Versioning and releases
 
@@ -296,9 +349,9 @@ code. The sections under "Foundations" describe how the project works today.
   pushes, no deletion; repository admins, Renovate, and Dependabot may bypass
   it. "Require branches to be up to date" is off. Actions use an allow list
   (`actions/*`, `github/codeql-action/*`, `super-linter/super-linter@*`,
-  `super-linter/super-linter/*`, `eps1lon/actions-label-merge-conflict@*`) with
-  pinning to a full-length commit SHA, read-only workflow permissions, and only
-  squash merging.
+  `super-linter/super-linter/*`, `eps1lon/actions-label-merge-conflict@*`,
+  `hacs/action@*`) with pinning to a full-length commit SHA, read-only workflow
+  permissions, and only squash merging.
 - Workflows run on `ubuntu-26.04` instead of `ubuntu-latest`, and the pre-commit
   hooks are pinned to a commit SHA with a `# frozen:` comment. Renovate groups
   updates by kind, with all non-major npm updates in one pull request, and never

@@ -87,8 +87,9 @@
  *                              (false by default).
  *     (button) Dashboard resource  One smart button, also at the top of the editor (see update_menu): Check (is
  *                              there a newer file?), then Update when there is one (sets the Dashboard Resource to
- *                              /local/kairos_card.js?v=<version of that file>), then Reload (saves the card,
- *                              leaves the dashboard edit mode, and reloads the page).
+ *                              <path of the file>?v=<version of that file>), then Reload (saves the card, leaves
+ *                              the dashboard edit mode, and reloads the page). Off for a card that the Home
+ *                              Assistant Marketplace installed: the Marketplace updates it.
  */
 
 const PERIOD_KEYS = {
@@ -98,7 +99,7 @@ const PERIOD_KEYS = {
   week: ["t_w", "n_w"],
   month: ["t_m", "n_m"],
 };
-const KAIROS_VERSION = "0.2.1";
+const KAIROS_VERSION = "0.3.0";
 /** A Home Assistant entity id: domain and object id, lowercase letters, digits, and underscores. */
 const KAIROS_ENTITY_ID = /^[a-z0-9_]+\.[a-z0-9_]+$/;
 
@@ -120,8 +121,13 @@ const KAIROS_MODES_SMALL = ["auto", "compact", "regular"];
 /** Icons for the edit button (keys of KAIROS_ICONS). */
 const KAIROS_EDIT_ICONS = ["sliders", "gear", "pencil", "pencil_square"];
 
-/** Path of the card file in the Home Assistant `www` folder; the dashboard resource must point to it. */
-const KAIROS_RESOURCE_PATH = "/local/kairos_card.js";
+/** Filename of the card; the dashboard resource of the card points to a path that ends with it. */
+const KAIROS_FILE = "kairos_card.js";
+/**
+ * Path prefixes of a dashboard resource that the Home Assistant Marketplace (or HACS) manages. The Marketplace
+ * installs the card in `www/community/<repository>/` and updates the resource itself.
+ */
+const KAIROS_MANAGED_PATHS = ["/local/community/", "/hacsfiles/"];
 
 /** Finds the first element that matches `sel`, looking through all shadow roots below `root`. */
 function kairosDeepQuery(root, sel) {
@@ -175,24 +181,25 @@ function kairosGuardEditMode(flag, getHref, ms = 10000) {
 }
 
 /**
- * Experimental: looks up the version of the file on the server and the Dashboard Resource of this card. An update is
- * available when the resource does not point to `/local/kairos_card.js?v=<version of the file>` yet.
+ * Experimental: looks up the Dashboard Resource of this card and the version of the file it points to. An update is
+ * available when the resource does not point to `<path>?v=<version of the file>` yet. A resource that the Marketplace
+ * manages (see KAIROS_MANAGED_PATHS) returns `managed: true`: the Marketplace updates the card, so nothing is checked.
  * Home Assistant only offers the resource list through admin WebSocket commands.
  */
 async function kairosCheckResource(hass) {
   if (!hass || typeof hass.callWS !== "function") throw kairosUiError("not_connected");
-  const res = await fetch(`${KAIROS_RESOURCE_PATH}?t=${Date.now()}`, { cache: "no-store" });
-  if (!res.ok) throw kairosUiError("cannot_read", { path: KAIROS_RESOURCE_PATH, status: res.status });
-  const m = /const KAIROS_VERSION = "([^"]+)"/.exec(await res.text());
-  if (!m) throw kairosUiError("no_version", { path: KAIROS_RESOURCE_PATH });
-  const version = m[1];
   const list = await hass.callWS({ type: "lovelace/resources" });
-  const found = (list || []).find((r) => String(r.url).split("?")[0].endsWith(KAIROS_RESOURCE_PATH));
-  if (!found) {
-    throw kairosUiError("no_resource", { path: KAIROS_RESOURCE_PATH });
-  }
-  const url = `${KAIROS_RESOURCE_PATH}?v=${version}`;
-  return { version, found, url, available: found.url !== url };
+  const found = (list || []).find((r) => String(r.url).split("?")[0].endsWith(`/${KAIROS_FILE}`));
+  if (!found) throw kairosUiError("no_resource", { path: KAIROS_FILE });
+  const path = String(found.url).split("?")[0];
+  if (KAIROS_MANAGED_PATHS.some((p) => path.startsWith(p))) return { managed: true, found };
+  const res = await fetch(`${path}?t=${Date.now()}`, { cache: "no-store" });
+  if (!res.ok) throw kairosUiError("cannot_read", { path, status: res.status });
+  const m = /const KAIROS_VERSION = "([^"]+)"/.exec(await res.text());
+  if (!m) throw kairosUiError("no_version", { path });
+  const version = m[1];
+  const url = `${path}?v=${version}`;
+  return { managed: false, version, found, url, available: found.url !== url };
 }
 
 /**
@@ -201,6 +208,7 @@ async function kairosCheckResource(hass) {
  */
 async function kairosUpdateResource(hass) {
   const st = await kairosCheckResource(hass);
+  if (st.managed) return { key: "managed" };
   if (!st.available) return { key: "up_to_date", version: st.version };
   const { found, url, version } = st;
   await hass.callWS({ type: "lovelace/resources/update", resource_id: found.id, res_type: found.type, url });
@@ -5599,9 +5607,9 @@ const KAIROS_ED = {
       title: "Use {day} for the selected day. Empty uses the default title.",
       icon: "An mdi icon such as mdi:flash. Empty shows the Kairos logo.",
       update_resource_top:
-        "Experimental: the button checks for a newer file in /local/, updates the resource, and reloads.",
+        "Experimental: for a card installed by hand. Checks for a newer file, updates the resource, and reloads.",
       update_resource:
-        "Experimental: the button checks for a newer file in /local/, updates the resource, and reloads. " +
+        "Experimental: for a card installed by hand. Checks for a newer file, updates the resource, and reloads. " +
         "Needs an administrator.",
       update_menu: "Experimental: show the Dashboard resource button in a section at the top of this editor.",
       edit_link: "Experimental: an Edit text link next to Updated. Opens the card editor like the edit button.",
@@ -5699,6 +5707,7 @@ const KAIROS_ED = {
       cannot_read: "Cannot read {path} (HTTP {status}).",
       no_version: "No card version found in {path}.",
       no_resource: "No dashboard resource for {path}. Add it in Settings > Dashboards > Resources.",
+      managed: "Installed through the Marketplace, which updates this card. This button is not needed.",
       enter_bands: "Enter auto, or two numbers such as 10, 25.",
       enter_int: "Enter a whole number{range}.",
       enter_num: "Enter a number{range}.",
@@ -5793,10 +5802,11 @@ const KAIROS_ED = {
       title: "Gebruik {day} voor de gekozen dag. Leeg gebruikt de standaardtitel.",
       icon: "Een mdi-pictogram zoals mdi:flash. Leeg toont het Kairos-logo.",
       update_resource_top:
-        "Experimenteel: de knop zoekt een nieuwer bestand in /local/, werkt de resource bij en laadt opnieuw.",
+        "Experimenteel: voor een handmatig geïnstalleerde kaart. Zoekt een nieuwer bestand, werkt de resource bij " +
+        "en laadt opnieuw.",
       update_resource:
-        "Experimenteel: de knop zoekt een nieuwer bestand in /local/, werkt de resource bij en laadt opnieuw. " +
-        "Heeft een beheerder nodig.",
+        "Experimenteel: voor een handmatig geïnstalleerde kaart. Zoekt een nieuwer bestand, werkt de resource bij " +
+        "en laadt opnieuw. Heeft een beheerder nodig.",
       update_menu: "Experimenteel: toon de knop voor de dashboardresource in een sectie bovenaan deze editor.",
       edit_link: "Experimenteel: een tekstlink Bewerken naast Bijgewerkt. Opent de kaarteditor zoals de bewerkknop.",
       edit_button:
@@ -5896,6 +5906,7 @@ const KAIROS_ED = {
       cannot_read: "Kan {path} niet lezen (HTTP {status}).",
       no_version: "Geen kaartversie gevonden in {path}.",
       no_resource: "Geen dashboardresource voor {path}. Voeg die toe via Instellingen > Dashboards > Resources.",
+      managed: "Geïnstalleerd via de Marketplace, die deze kaart bijwerkt. Deze knop is niet nodig.",
       enter_bands: "Vul auto in, of twee getallen zoals 10, 25.",
       enter_int: "Vul een geheel getal in{range}.",
       enter_num: "Vul een getal in{range}.",
@@ -6563,13 +6574,28 @@ class KairosCardEditor extends HTMLElement {
   /** Tells whether the resource is behind the file on the server; the buttons stay usable either way. */
   async _checkResource() {
     this._resNote(this._u("checking"));
+    this._resManaged = false;
     try {
       const st = await kairosCheckResource(this._hass);
+      this._resManaged = st.managed;
+      this._syncManaged();
+      if (st.managed) {
+        this._setStep("check");
+        this._resNote(this._u("managed"));
+        return;
+      }
       this._setStep(st.available ? "update" : "check");
       this._resNote(this._u(st.available ? "update_available" : "up_to_date", { version: st.version }));
     } catch (err) {
       this._resNote(this._errText(err), true);
+      this._syncManaged();
     }
+  }
+
+  /** Turns the smart button off when the Marketplace manages the resource (it updates the card itself), else on. */
+  _syncManaged() {
+    const off = !!this._resManaged;
+    this.shadowRoot.querySelectorAll('[data-do="update_resource"]').forEach((b) => (b.disabled = off));
   }
 
   /** Sets the step of the smart button on every row: `check`, then `update`, then `reload` (like a revolving door). */
@@ -6600,6 +6626,7 @@ class KairosCardEditor extends HTMLElement {
       this._resNote(this._errText(err), true);
     }
     all.forEach((b) => (b.disabled = false));
+    this._syncManaged();
   }
 
   /** Shows only the periods that apply to the start day. */
