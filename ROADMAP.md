@@ -21,8 +21,9 @@ or new milestones are defined.
    3. [Milestones](#milestones)
       1. [v0.1.0 — Initial Release](#v010--initial-release)
       2. [v0.2.0 — Verification](#v020--verification)
-      3. [v0.x.0 — Sources and Stabilization](#v0x0--sources-and-stabilization)
-      4. [v1.0.0 — First Stable Release](#v100--first-stable-release)
+      3. [v0.3.0 — Home Assistant Marketplace](#v030--home-assistant-marketplace)
+      4. [v0.x.0 — Sources and Stabilization](#v0x0--sources-and-stabilization)
+      5. [v1.0.0 — First Stable Release](#v100--first-stable-release)
    4. [Backlog](#backlog)
    5. [Out of Scope](#out-of-scope)
    6. [Contributing to the Roadmap](#contributing-to-the-roadmap)
@@ -41,16 +42,17 @@ follows the Apple Human Interface Guidelines.
 
 **Phase:** Alpha. The card is usable and changes frequently.
 
-| Area                      | Status         |
-| :------------------------ | :------------- |
-| Price, heatmap, breakdown | ✅ Complete    |
-| Ranges and calendar       | ✅ Complete    |
-| Zoom (desktop and touch)  | ✅ Complete    |
-| Visual editor             | ✅ Complete    |
-| Repository and CI         | ✅ Complete    |
-| Automated tests           | 🔄 In progress |
-| More price sources        | ⏳ Planned     |
-| First stable release      | ⏳ Planned     |
+| Area                       | Status         |
+| :------------------------- | :------------- |
+| Price, heatmap, breakdown  | ✅ Complete    |
+| Ranges and calendar        | ✅ Complete    |
+| Zoom (desktop and touch)   | ✅ Complete    |
+| Visual editor              | ✅ Complete    |
+| Repository and CI          | ✅ Complete    |
+| Automated tests            | 🔄 In progress |
+| Home Assistant Marketplace | 🔄 In progress |
+| More price sources         | ⏳ Planned     |
+| First stable release       | ⏳ Planned     |
 
 ## Milestones
 
@@ -70,6 +72,18 @@ computer.
 - [x] Verify all history ranges, including weeks, in Home Assistant.
 - [x] Verify touch gestures and zoom buttons on a real iPhone and iPad.
 
+### v0.3.0 — Home Assistant Marketplace
+
+**Goal:** Install and update the card through the Home Assistant Marketplace.
+
+- [x] Validate the repository with the HACS action.
+- [x] Add `hacs.json` with the filename and the minimum Home Assistant version.
+- [x] Turn the Dashboard resource button off for a Marketplace install.
+- [x] Document the installation through the Marketplace.
+- [ ] Verify an install and an update through the Marketplace in Home Assistant.
+- [ ] Publish release `v0.3.0`.
+- [ ] Submit the repository to the HACS catalog (`hacs/default`).
+
 ### v0.x.0 — Sources and Stabilization
 
 **Goal:** More price sources and a stable option set.
@@ -77,7 +91,6 @@ computer.
 - [x] A logo per source.
 - [ ] Support more endpoints and ENTSO-E.
 - [ ] Add a changelog entry and a test for every fixed bug.
-- [ ] Publish the card in the Home Assistant marketplace when it is ready.
 
 ### v1.0.0 — First Stable Release
 
@@ -107,6 +120,9 @@ milestone. Community feedback on priority is welcome via
 - ENTSO-E as a source: reading ENTSO-E data with a username, password, or API
   key. The card only reads sensors today (see [Out of Scope](#out-of-scope)), so
   reading data needs a decision first.
+- Attach `kairos_card.js` as an asset to every release with the Release Manager.
+  The Marketplace then installs the asset instead of the file in the repository
+  at the tag. Not needed while the card is one file in the root.
 - A sturdier update button. The experimental button for the dashboard resource
   relies on the undocumented `lovelace/resources` WebSocket command, which can
   stop working after a Home Assistant update.
