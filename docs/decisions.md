@@ -311,9 +311,9 @@ code. The sections under "Foundations" describe how the project works today.
   pushes, no deletion; repository admins, Renovate, and Dependabot may bypass
   it. "Require branches to be up to date" is off. Actions use an allow list
   (`actions/*`, `github/codeql-action/*`, `super-linter/super-linter@*`,
-  `super-linter/super-linter/*`, `eps1lon/actions-label-merge-conflict@*`) with
-  pinning to a full-length commit SHA, read-only workflow permissions, and only
-  squash merging.
+  `super-linter/super-linter/*`, `eps1lon/actions-label-merge-conflict@*`,
+  `hacs/action@*`) with pinning to a full-length commit SHA, read-only workflow
+  permissions, and only squash merging.
 - Workflows run on `ubuntu-26.04` instead of `ubuntu-latest`, and the pre-commit
   hooks are pinned to a commit SHA with a `# frozen:` comment. Renovate groups
   updates by kind, with all non-major npm updates in one pull request, and never
