@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-13
+
 ### Added
 
 - feat: add Home Assistant Marketplace support [da7b01e](https://github.com/homelab-alpha/kairos/commit/da7b01ed365ebeb6dcf17f06dce7dbd4805bfeb6) by [@homelab-alpha](https://github.com/homelab-alpha)
