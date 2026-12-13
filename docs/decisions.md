@@ -3,6 +3,16 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-13: No release asset for now
+
+- The Release Manager does not attach `kairos_card.js` to a release. Without an
+  asset, the Marketplace installs the file from the repository at the tag of the
+  release, and that tag is on the release commit, which already has the right
+  `KAIROS_VERSION`.
+- An asset would make a manual download easier and would keep the Marketplace
+  working if the file moves (for example to `dist/`). This is to be looked at
+  again later; it is in the backlog of `ROADMAP.md`.
+
 ## 2026-12-13: The Dashboard resource button and the Marketplace
 
 - The button finds the resource by its filename, `kairos_card.js`, in any

@@ -1,14 +1,14 @@
 # Project Status
 
-Last updated: 2026-12-02. Card version: 0.2.0.
+Last updated: 2026-12-13. Card version: 0.3.0.0.
 
 ## State
 
 The card is feature complete for the Nord Pool Netherlands source. Versions
 below 1.0.0 may change options and behavior without a migration path. This
 repository starts with a clean history. The first release, `v0.1.0`, was
-published on 2026-10-27 with the Release Manager. The latest release, `v0.2.0`
-(the accessibility fixes of 0.1.2), was published on 2026-12-01.
+published on 2026-10-27 with the Release Manager. The latest release, `v0.2.1`,
+was published on 2026-12-04.
 
 Done:
 
@@ -25,6 +25,10 @@ Done:
   card configuration dialog.
 - Kairos brand: name, slogan, logo, icons, favicon, and brand guide in
   `.github/branding/`.
+- Home Assistant Marketplace support on `dev/v0.3.0/marketplace-support`:
+  `hacs.json` (minimum Home Assistant 2026.12.2), the HACS Validation workflow,
+  the Dashboard resource button that turns off for a Marketplace install, and
+  the installation through the Marketplace in `README.md`.
 
 ## Verified
 
@@ -114,6 +118,10 @@ Done:
 
 ## Not verified
 
+- An install and an update of the card through the Home Assistant Marketplace.
+  The Marketplace support (v0.3.0) was checked with the HACS action and the
+  smoke test in Chromium, not in Home Assistant.
+
 - Version 0.1.1 was not tested with a screen reader or voice control.
 - Version 0.1.2 was not tested with voice control or with screen readers other
   than VoiceOver on macOS.
@@ -129,6 +137,13 @@ Done:
 
 ## Open items
 
+- Home Assistant Marketplace (v0.3.0), on the integration branch
+  `dev/v0.3.0/marketplace-support`: verify in Home Assistant, set
+  `KAIROS_VERSION` to `0.3.0`, merge to `main`, release, and submit to the HACS
+  catalog.
+- Decide later whether the Release Manager attaches `kairos_card.js` as a
+  release asset (see `docs/decisions.md`, 2026-12-13).
+
 - Read ENTSO-E data (and its credentials) in the card; `source` only brands the
   header today.
 - Native Home Assistant sensor with the cheapest time blocks, for automations
@@ -138,5 +153,6 @@ Done:
 
 ## Next step
 
-Continue with ENTSO-E and additional endpoints, on a
-`dev/v<major>.<minor>.<patch>/...` branch for the next planned version.
+Finish the Home Assistant Marketplace work (v0.3.0): test the integration branch
+in Home Assistant, then merge it to `main`. After that, continue with ENTSO-E
+and additional endpoints.
