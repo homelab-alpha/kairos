@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - chore(hacs): set country and hide default branch [873e4e7](https://github.com/homelab-alpha/kairos/commit/873e4e77136b0e72b7589bdf3b842750b26e032c) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs(status): record the Marketplace update [95b9db8](https://github.com/homelab-alpha/kairos/commit/95b9db85263b799e22b29d7ddf0d8d39516846c7) by [@homelab-alpha](https://github.com/homelab-alpha)
+- build: move the card to src and build dist [8b1b5c6](https://github.com/homelab-alpha/kairos/commit/8b1b5c61b6b90fa8433723d238763b745a49fca2) by [@homelab-alpha](https://github.com/homelab-alpha)
+- refactor: split i18n and api from the card [e4280ea](https://github.com/homelab-alpha/kairos/commit/e4280ea5d9805c7931515513424c3c624a7c0cd3) by [@homelab-alpha](https://github.com/homelab-alpha)
+- refactor: split assets, styles, and form [6dacd3e](https://github.com/homelab-alpha/kairos/commit/6dacd3ea272675ea9a14365c693a28511ce267ed) by [@homelab-alpha](https://github.com/homelab-alpha)
+- refactor: split the card class into mixins [1d5c053](https://github.com/homelab-alpha/kairos/commit/1d5c053e2124daa3c297b522e11dc418b8a083c3) by [@homelab-alpha](https://github.com/homelab-alpha)
+- refactor: split the editor class into mixins [c14de04](https://github.com/homelab-alpha/kairos/commit/c14de04df7506c7238b6dac14b8cf2c3f9a7a268) by [@homelab-alpha](https://github.com/homelab-alpha)
+- ci(release): set the card version in src and build [045b39b](https://github.com/homelab-alpha/kairos/commit/045b39b489a3f6145e1827b778f62981831aa085) by [@homelab-alpha](https://github.com/homelab-alpha)
+- refactor(i18n): split the texts per language [59ec916](https://github.com/homelab-alpha/kairos/commit/59ec916cab2a34ad5f896e2d8094f17d26082a9e) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: document the source layout and build [a7481ff](https://github.com/homelab-alpha/kairos/commit/a7481ffb75197b0d6401e83417250fea7fc4ab6a) by [@homelab-alpha](https://github.com/homelab-alpha)
+- ci(release): commit the version for prereleases [dbacaef](https://github.com/homelab-alpha/kairos/commit/dbacaefd86acf4e272ec77c7583b8ba1375634e4) by [@homelab-alpha](https://github.com/homelab-alpha)
+- ci(changelog): add a base branch input [b8d0a3a](https://github.com/homelab-alpha/kairos/commit/b8d0a3a17285d79375a09d13b3b94aadff53bc76) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ## [0.3.1] - 2026-12-14
 
