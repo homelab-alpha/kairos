@@ -87,7 +87,10 @@ Manager, Run workflow). Before the first run:
   Settings, Actions, General, Workflow permissions. It is off by default, and
   without it the workflow cannot open the changelog pull request.
 - Check that `[Unreleased]` in `CHANGELOG.md` has the changes of the release.
-  Update Changelog adds them every 8 hours; start it by hand first when needed.
+  Update Changelog adds them every 8 hours. Start it by hand before every
+  release and prerelease. For a prerelease from an integration branch, set its
+  input `base` to that branch: it then reads the pull requests merged into that
+  branch and writes to its `CHANGELOG.md`.
 
 How it works:
 
