@@ -65,7 +65,7 @@ jobs:
             echo "::group::📄 Changed files"
             echo "$CHANGED"
             echo "::endgroup::"
-            PATTERN='^(kairos_card\.js|tests/|package(-lock)?\.json$|\.npmrc$|\.github/workflows/smoke_test\.yml$)'
+            PATTERN='^(src/|dist/|\.github/scripts/build\.py$|tests/|package(-lock)?\.json$|\.npmrc$|\.github/workflows/smoke_test\.yml$)'
             if ! grep -Eq "$PATTERN" <<< "$CHANGED"; then
               RUN=false
             fi

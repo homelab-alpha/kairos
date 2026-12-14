@@ -64,7 +64,8 @@
 /tests/                               @homelab-alpha
 /.claude/                             @homelab-alpha
 /CLAUDE.md                            @homelab-alpha
-/kairos_card.js                       @homelab-alpha
+/src/                                @homelab-alpha
+/dist/                               @homelab-alpha
 /.npmrc                               @homelab-alpha
 /package.json                         @homelab-alpha
 /package-lock.json                    @homelab-alpha

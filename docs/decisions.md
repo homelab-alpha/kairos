@@ -10,6 +10,23 @@ code. The sections under "Foundations" describe how the project works today.
   that are not released yet, and its `KAIROS_VERSION` does not always match a
   release.
 
+## 2026-12-14: Source in src/, one built file in dist/
+
+- The card is split into source files in `src/` to keep 6,700+ lines
+  maintainable. `.github/scripts/build.py` (Python standard library only) joins
+  them in the order of `src/build_order.txt` into `dist/kairos_card.js`, the one
+  file that Home Assistant loads. There is no bundler: no new npm dependency,
+  and the output is the source code itself, readable.
+- The source files are plain scripts without `import` or `export` and share one
+  scope. The class `KairosCard` is split with mixins
+  (`Object.assign(KairosCard.prototype, ...)`).
+- `dist/kairos_card.js` is committed. The tag of a release then holds a working
+  file, the Marketplace finds it in `dist/`, a branch can be tested without a
+  build, and a release does not depend on an upload. The lint check of a pull
+  request fails when `dist/` does not match `src/`.
+- The work for v0.4.0 happens on the integration branch
+  `dev/v0.4.0/split-source`, with one pull request per step.
+
 ## 2026-12-14: Kairos is for the Netherlands
 
 - `hacs.json` sets `country` to `NL`. Kairos stays a card for the Netherlands,
