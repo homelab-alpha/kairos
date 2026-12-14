@@ -102,8 +102,10 @@ These come from the repository blueprint and are mandatory.
   prerelease too, so the card shows it (for example `0.4.0-rc.1`).
 - Release Manager bump: the first prerelease of a version uses the bump of that
   version (`minor` for `v0.4.0-rc.1`); the next prerelease of the same version
-  uses `testing` (`v0.4.0-rc.2`). `minor` after an open prerelease counts from
-  that prerelease and gives the next version (`v0.5.0-rc.1`).
+  uses `testing` (`v0.4.0-rc.2`). To publish that version as a release after its
+  prereleases, use `testing` with release type `release` (`v0.4.0`). `minor`
+  after an open prerelease counts from that prerelease and gives the next
+  version (`v0.5.0-rc.1`, or `v0.5.0` as a release).
 - The Update Copyright Year workflow (`copyright_year.yml`) sets the copyright
   year of the owner (NOTICE, LICENSE, README) to the current year on 1 January.
   Do not update that year by hand.
