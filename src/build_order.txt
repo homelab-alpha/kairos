@@ -31,4 +31,8 @@ i18n/editor.js
 editor/form.js
 styles/editor_css.js
 editor/kairos_card_editor.js
+editor/form_build.js
+editor/form_sync.js
+editor/resource_update.js
+editor/assemble.js
 register.js
