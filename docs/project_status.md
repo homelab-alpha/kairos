@@ -165,7 +165,7 @@ Done:
   link.
 - `hacs.json` with `country` (`NL`) and `hide_default_branch` (#144) reaches
   users with the first release after `v0.3.1`.
-- Verify the README logo tile (`logo_tile.svg`) in the Marketplace after the
+- Verify the README logo (`logo_dark.svg` fallback) in the Marketplace after the
   next release.
 - `brand/` has the Home Assistant brand images. Check whether the Marketplace
   shows them for the card; it does not yet (home-assistant/core#193324).

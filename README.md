@@ -4,7 +4,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/branding/logo_dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset=".github/branding/logo_light.svg" />
-    <img src=".github/branding/logo_tile.svg" alt="Kairos" height="100" />
+    <img src=".github/branding/logo_dark.svg" alt="Kairos" height="100" />
   </picture>
 </p>
 
