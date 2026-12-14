@@ -81,7 +81,7 @@ computer.
 - [x] Turn the Dashboard resource button off for a Marketplace install.
 - [x] Document the installation through the Marketplace.
 - [x] Verify an install through the Marketplace in Home Assistant.
-- [ ] Verify an update through the Marketplace in Home Assistant.
+- [x] Verify an update through the Marketplace in Home Assistant.
 - [x] Publish release `v0.3.0`.
 - [ ] Submit the repository to the HACS catalog (`hacs/default`).
 
