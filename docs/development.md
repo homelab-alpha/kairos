@@ -101,9 +101,11 @@ How it works:
 4. For release type `release`, it makes one commit with the changelog, the
    package version, `KAIROS_VERSION` in `src/core/base.js`, and the built
    `dist/kairos_card.js` on `chore/changelog-<tag>`, and opens a pull request
-   for it.
-5. It publishes the release, tagged on that commit (a prerelease for `alpha`,
-   `beta`, and `rc` makes no commit), and posts an announcement.
+   for it. A prerelease (`alpha`, `beta`, or `rc`) makes a commit with only the
+   version files on the temporary branch `chore/prerelease-<tag>`, so the card
+   shows the version of the prerelease (for example `0.4.0-rc.1`). The changelog
+   does not change, and the branch is deleted after the release.
+5. It publishes the release, tagged on that commit, and posts an announcement.
 6. Merge the changelog pull request after the release is published.
 
 If the changelog pull request cannot be created, the release is still published.
