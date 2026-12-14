@@ -7,9 +7,9 @@ Last updated: 2026-12-14. Card version: 0.3.1.
 The card is feature complete for the Nord Pool Netherlands source. Versions
 below 1.0.0 may change options and behavior without a migration path. This
 repository starts with a clean history. The first release, `v0.1.0`, was
-published on 2026-10-27 with the Release Manager. The latest release, `v0.3.0`,
-was published on 2026-12-13 and is the first that installs through the Home
-Assistant Marketplace.
+published on 2026-10-27 with the Release Manager. Release `v0.3.0` (2026-12-13)
+is the first that installs through the Home Assistant Marketplace. The latest
+release, `v0.3.1`, was published on 2026-12-14.
 
 Done:
 
@@ -123,11 +123,12 @@ Done:
   editor shows v0.3.0, and the Dashboard resource button is off with the
   Marketplace note (in the Update section and under Experimental). Devices:
   desktop, laptop, tablet, and smartphone. Browsers: Brave, Safari, and Firefox.
+- Version 0.3.1 updated through the Home Assistant Marketplace from 0.3.0
+  (2026-12-14, reported by the maintainer): the editor shows v0.3.1, and the
+  Dashboard resource row shows the Marketplace note without a button. Devices:
+  desktop, laptop, tablet, and smartphone. Browsers: Brave, Safari, and Firefox.
 
 ## Not verified
-
-- An update of the card through the Home Assistant Marketplace (from one release
-  to the next). It can be checked with the next release.
 
 - Version 0.1.1 was not tested with a screen reader or voice control.
 - Version 0.1.2 was not tested with voice control or with screen readers other
@@ -145,7 +146,11 @@ Done:
 ## Open items
 
 - Submit the repository to the HACS catalog (`hacs/default`), which feeds the
-  Marketplace. The maintainer opens that pull request from a personal account.
+  Marketplace, with version 1.0.0 (see `ROADMAP.md`). The maintainer opens that
+  pull request from a personal account. Until then, users add the repository by
+  link.
+- `hacs.json` with `country` (`NL`) and `hide_default_branch` (#144) reaches
+  users with the first release after `v0.3.1`.
 - The README logo is hard to read in the Marketplace: it ignores the
   `prefers-color-scheme` source and shows the light logo on a dark background.
 - Decide later whether the Release Manager attaches `kairos_card.js` as a
