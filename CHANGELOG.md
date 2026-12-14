@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-14
+
 ### Changed
 
 - chore(hacs): set country and hide default branch [873e4e7](https://github.com/homelab-alpha/kairos/commit/873e4e77136b0e72b7589bdf3b842750b26e032c) by [@homelab-alpha](https://github.com/homelab-alpha)
