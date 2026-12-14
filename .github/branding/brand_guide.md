@@ -28,7 +28,6 @@ single accent color.
 | `mark_dark.svg`          | Mark on dark backgrounds               |
 | `logo_light.svg`         | Mark and wordmark on light backgrounds |
 | `logo_dark.svg`          | Mark and wordmark on dark backgrounds  |
-| `logo.svg`               | Logo that follows the color scheme     |
 | `logo_tagline_light.svg` | Logo with slogan on light backgrounds  |
 | `logo_tagline_dark.svg`  | Logo with slogan on dark backgrounds   |
 | `favicon.svg`            | Favicon, simplified, follows the theme |

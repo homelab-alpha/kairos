@@ -3,19 +3,6 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
-## 2026-12-14: README logo follows the color scheme of the page
-
-- The README shows `.github/branding/logo.svg` as a Markdown image with an
-  absolute URL, like the badges, because the Marketplace did not apply the color
-  scheme to the relative HTML image. The SVG is sized 315×100, the height the
-  README used before. It is one SVG with a `prefers-color-scheme: dark` rule
-  inside, like the badges. An SVG shown as an image follows the `color-scheme`
-  of the page around it, so the logo follows the theme of Home Assistant in the
-  Marketplace and the theme of GitHub.
-- `<picture>` with `media` sources follows the color scheme of the browser or
-  the system instead. In the Marketplace with a dark Home Assistant theme and a
-  light system, it showed the light logo on a dark background.
-
 ## 2026-12-14: Brand images in brand/
 
 - `brand/` in the root holds the brand images in the format of Home Assistant
