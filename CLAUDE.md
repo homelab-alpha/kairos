@@ -6,9 +6,10 @@ Instructions for Claude Code in this repository. Read this file and
 ## Project
 
 Kairos is a Home Assistant Lovelace custom card for day-ahead electricity
-prices. It is one JavaScript file, `kairos_card.js`, with no dependencies:
-vanilla JS, Shadow DOM, hand-written SVG, Apple HIG styling, English and Dutch
-translations, and a visual editor.
+prices, with no runtime dependencies: vanilla JS, Shadow DOM, hand-written SVG,
+Apple HIG styling, English and Dutch translations, and a visual editor. The
+source is in `src/`; `.github/scripts/build.py` joins it into
+`dist/kairos_card.js`, the one file that Home Assistant loads.
 
 - Price sensor: `sensor.nord_pool_the_netherlands_prices` with the attributes
   `today` and `tomorrow` (15-minute slots, EUR/kWh).
@@ -28,7 +29,9 @@ every UI change), `docs/architecture.md` (internals), `docs/decisions.md` (why),
 
 ```bash
 npm ci                          # install dev tooling
-npm run test:smoke              # browser smoke test; needs Chromium
+npm run build                   # build dist/kairos_card.js from src/
+npm run build:check             # fail when dist/ does not match src/
+npm run test:smoke              # browser smoke test of dist/; needs Chromium
 npm run lint                    # Prettier, textlint, conflict markers (all files)
 npm run lint -- origin/main     # the same, for the files changed since main
 npm run lint:fix                # repair formatting and terminology, then lint again
@@ -108,30 +111,57 @@ These come from the repository blueprint and are mandatory.
 - Names: root community files keep their GitHub names (`README.md`). Other files
   are lowercase with underscores, folders lowercase with hyphens.
 
+## Source layout
+
+- `src/` holds the card as plain scripts without `import` or `export`; they
+  share one scope. `src/build_order.txt` lists every file once, in load order.
+  `.github/scripts/build.py` (Python standard library only) joins them into
+  `dist/kairos_card.js`, after a marker comment per file. It fails on a missing
+  or unlisted file and on a top-level name declared twice.
+- `dist/kairos_card.js` is generated and committed. Never edit it by hand: edit
+  `src/`, run `npm run build`, and commit both. The lint check of a pull request
+  fails when they differ.
+- Folders: `core/` (version, constants, shared helpers), `api/` (dashboard
+  resource and price history), `i18n/<language>/` (`card.js`, `editor.js`) with
+  `i18n/card.js` and `i18n/editor.js` putting the languages together, `assets/`
+  (icons, marks), `styles/` (CSS), `card/` (the card), `editor/` (the visual
+  editor), and `register.js` (last).
+- The classes `KairosCard` and `KairosCardEditor` are split into mixin classes
+  (for example `KairosCardChart`), one per topic. `card/assemble.js` and
+  `editor/assemble.js` add them with `kairosMix`, which throws on a name that
+  already exists. A new method goes into the mixin of its topic; a new mixin
+  file needs a line in `build_order.txt` and in its `assemble.js`.
+- A file may use a top-level name of a later file inside a function, but not
+  while the file itself is loaded.
+
 ## Card rules
 
 - The card version started at 0.1.0 with this repository. Bump `KAIROS_VERSION`
-  in `kairos_card.js` on every code change. It shows in the editor footer and
+  in `src/core/base.js` on every code change. It shows in the editor footer and
   the console, and busts the browser cache.
 - On a `dev/v<major>.<minor>.<patch>/...` branch the version has a fourth
   number: `<major>.<minor>.<patch>.<build>`, starting at `.0` (for example
   `0.2.5.0`). Every update on the branch raises the build number (`0.2.5.1`,
   `0.2.5.2`). Before the pull request is merged, set `KAIROS_VERSION` to the
   final version (`0.2.5`) and say so in the pull request. The Release Manager
-  also sets `KAIROS_VERSION` to the release version in the release commit, so
-  the tag, the changelog, `package.json`, and the card have the same version.
-- After a finished change in a cloud session, send the complete card file to the
-  user with `SendUserFile`.
-- Keep the card a single dependency-free file. Do not add a build step.
+  also sets `KAIROS_VERSION` to the release version in the release commit and
+  builds `dist/` again, so the tag, the changelog, `package.json`, and the card
+  have the same version.
+- After a finished change in a cloud session, send the complete built card file,
+  `dist/kairos_card.js`, to the user with `SendUserFile`.
+- No runtime dependencies, and no bundler: the build only joins the files of
+  `src/`.
 - npm supply chain: install with `npm ci`, never add a dependency without exact
   version and a reason, keep `ignore-scripts=true` in `.npmrc`, and review every
   lockfile diff. See `docs/development.md` (Supply chain).
-- Every new option needs: a default in `KAIROS_DEFAULTS`, a row in
-  `KAIROS_FORM`, a label in `KAIROS_ED` (`label`, in English and Dutch), a hint
-  in `KAIROS_ED` (`hint`) when needed, validation in `setConfig`, a line in the
-  header comment, and a row in the `README.md` tables.
-- Format the card with Prettier at width 120
-  (`npx prettier@3 --write kairos_card.js`); CI checks it.
+- Every new option needs: a default in `KAIROS_DEFAULTS` (`src/core/shared.js`),
+  a row in `KAIROS_FORM` (`src/editor/form.js`), a label in
+  `src/i18n/en/editor.js` and `src/i18n/nl/editor.js` (`label`), a hint there
+  (`hint`) when needed, validation in `setConfig` (`src/card/kairos_card.js`), a
+  line in the header comment (`src/core/base.js`), and a row in the `README.md`
+  tables.
+- Format the source with Prettier at width 120 (`npx prettier@3 --write src`);
+  CI checks it. `dist/` is not formatted by Prettier.
 
 ## Project memory
 

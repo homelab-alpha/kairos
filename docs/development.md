@@ -28,8 +28,10 @@ Shared permissions are in `.claude/settings.json`. Personal overrides go in
 ## Work flow
 
 1. Branch from `main`: `git switch -c feat/short-description`.
-2. Change the card. Bump `KAIROS_VERSION` (on a `dev/` branch the fourth number,
-   for example `0.2.5.1`; the final version has three numbers).
+2. Change the card in `src/`. Bump `KAIROS_VERSION` in `src/core/base.js` (on a
+   `dev/` branch the fourth number, for example `0.2.5.1`; the final version has
+   three numbers). Run `npm run build` and commit `dist/kairos_card.js` with the
+   change in `src/`.
 3. Write the pull request title as a conventional commit. Update Changelog makes
    the `[Unreleased]` entry from it after the merge.
 4. Run `npm run test:smoke` and Super Linter (see below).
@@ -37,9 +39,9 @@ Shared permissions are in `.claude/settings.json`. Personal overrides go in
 
 ## Try the card in Home Assistant
 
-Copy `kairos_card.js` to `/config/www/` and add the resource
-`/local/kairos_card.js?v=<version>` as a JavaScript module. Change the `v`
-parameter after each change, or the browser keeps the old file. The card is
+Run `npm run build`, copy `dist/kairos_card.js` to `/config/www/`, and add the
+resource `/local/kairos_card.js?v=<version>` as a JavaScript module. Change the
+`v` parameter after each change, or the browser keeps the old file. The card is
 installed by hand.
 
 ## Linting
@@ -97,8 +99,9 @@ How it works:
    keeps an empty `[Unreleased]` above it, and uses that text as the release
    notes. When `[Unreleased]` is empty, it uses the commit list instead.
 4. For release type `release`, it makes one commit with the changelog, the
-   package version, and `KAIROS_VERSION` in `kairos_card.js` on
-   `chore/changelog-<tag>`, and opens a pull request for it.
+   package version, `KAIROS_VERSION` in `src/core/base.js`, and the built
+   `dist/kairos_card.js` on `chore/changelog-<tag>`, and opens a pull request
+   for it.
 5. It publishes the release, tagged on that commit (a prerelease for `alpha`,
    `beta`, and `rc` makes no commit), and posts an announcement.
 6. Merge the changelog pull request after the release is published.

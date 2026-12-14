@@ -62,8 +62,9 @@ tests/
 
 ## Test Types
 
-The card is one dependency-free JavaScript file with no build step, so the tests
-run the real file in a real browser instead of testing functions in isolation.
+The card has no runtime dependencies, and its build only joins the files of
+`src/` into `dist/kairos_card.js`. The tests run that built file in a real
+browser instead of testing functions in isolation.
 
 ### Browser Smoke Test
 
@@ -184,9 +185,10 @@ to catch test failures that could have been caught locally.
 
 There is no coverage tool. The guideline is to cover behavior, not lines:
 
-- **Card logic** (`kairos_card.js`): Every new option, validation rule, and
-  visible behavior gets a check. Price and time zone handling, including the
-  days when the clock changes, must be thoroughly tested.
+- **Card logic** (`src/`, tested through `dist/kairos_card.js`): Every new
+  option, validation rule, and visible behavior gets a check. Price and time
+  zone handling, including the days when the clock changes, must be thoroughly
+  tested.
 - **Editor**: Every new row has a label and a hint in English and Dutch; the
   translation test fails when one is missing.
 - **Scripts** (`scripts/`): They have no automated tests. Run a changed script
