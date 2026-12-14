@@ -715,6 +715,7 @@ async function testUpdateResource() {
         const state = () => ({
           steps: rows().map((b) => b.dataset.step + ":" + b.textContent),
           disabled: rows().map((b) => b.disabled),
+          hidden: rows().map((b) => b.hidden),
           notes: rows().map((b) => b.closest(".er").querySelector(".d").textContent),
           bad: rows().map((b) => b.closest(".er").classList.contains("bad")),
         });
@@ -872,12 +873,27 @@ async function testUpdateResource() {
     none.before.disabled.every((d) => !d) && none.before.bad[0] && /No dashboard resource/.test(none.before.notes[0]),
     JSON.stringify(none),
   );
+  const unknown = await page.evaluate(async () => {
+    const ed = document.createElement("kairos-card-editor");
+    ed.setConfig({ type: "custom:kairos-card", entity: "sensor.prices", update_menu: true });
+    document.getElementById("host").appendChild(ed);
+    await new Promise((r) => setTimeout(r, 100));
+    const rows = [...ed.shadowRoot.querySelectorAll('[data-do="update_resource"]')];
+    const out = { count: rows.length, hidden: rows.map((b) => b.hidden), shown: rows.map((b) => b.offsetWidth > 0) };
+    ed.remove();
+    return out;
+  });
+  check(
+    "the update button stays hidden until the first check, so it does not flash on a Marketplace install",
+    unknown.count > 0 && unknown.hidden.every((h) => h) && unknown.shown.every((v) => !v),
+    JSON.stringify(unknown),
+  );
   for (const url of ["/local/community/kairos/kairos_card.js?v=123-0.3.0", "/hacsfiles/kairos/kairos_card.js?v=1"]) {
     const managed = await run([{ id: "r1", type: "module", url }], "9.9.9", true);
     check(
-      `a resource that the Marketplace manages turns the button off and is not checked (${url.split("?")[0]})`,
-      managed.before.disabled.every((d) => d) &&
-        managed.after.disabled.every((d) => d) &&
+      `a resource that the Marketplace manages hides the button and is not checked (${url.split("?")[0]})`,
+      managed.before.hidden.every((h) => h) &&
+        managed.after.hidden.every((h) => h) &&
         !managed.before.bad[0] &&
         managed.before.notes.every((n) => /Installed through the Marketplace/.test(n)) &&
         managed.fetched.length === 0 &&
@@ -889,7 +905,8 @@ async function testUpdateResource() {
   const ownCall = own.calls.find((c) => c.type === "lovelace/resources/update");
   check(
     "update follows the path of the resource when the card is installed by hand in another folder",
-    own.fetched[0] &&
+    own.before.hidden.every((h) => !h) &&
+      own.fetched[0] &&
       own.fetched[0].startsWith("/local/cards/kairos_card.js?t=") &&
       ownCall &&
       ownCall.url === "/local/cards/kairos_card.js?v=9.9.9",

@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-13. Card version: 0.3.0.
+Last updated: 2026-12-14. Card version: 0.3.1.
 
 ## State
 
@@ -28,7 +28,7 @@ Done:
   `.github/branding/`.
 - Home Assistant Marketplace support (v0.3.0): `hacs.json` (minimum Home
   Assistant 2026.12.2), the HACS Validation workflow, the Dashboard resource
-  button that turns off for a Marketplace install, and the installation through
+  button that is hidden for a Marketplace install, and the installation through
   the Marketplace in `README.md`.
 
 ## Verified
