@@ -34,7 +34,9 @@ name: 📖 Update Changelog
 # Run by hand, the input base can name another branch, such as an integration
 # branch dev/v<version>/<topic>: the workflow then adds the pull requests merged
 # into that branch to the CHANGELOG.md of that branch, so a prerelease made from
-# it has them in its notes. Empty means the default branch (main).
+# it has them in its notes. Empty means the default branch (main). The pull
+# request that later merges such a branch into main gets no entry of its own,
+# because the pull requests merged into the branch already have one.
 
 on:
   schedule:
@@ -246,6 +248,23 @@ jobs:
           pulls = sorted(json.loads(out), key=lambda item: item["mergedAt"] or "")
           note("notice", "Pull requests", f"🔍 {len(pulls)} pull requests merged into '{base}' since {since}")
 
+          # The pull request that merges an integration branch (dev/<version>/<topic>, with pull requests merged into
+          # it) is left out: its step pull requests already have an entry, added with the input base. A dev/ branch
+          # without step pull requests keeps its own entry.
+          integration = {}
+
+
+          def is_integration(head):
+              if not head.startswith("dev/"):
+                  return False
+              if head not in integration:
+                  code, out, _ = gh(
+                      "pr", "list", "--repo", repo, "--state", "merged", "--base", head, "--limit", "1", "--json", "number"
+                  )
+                  integration[head] = code == 0 and bool(json.loads(out or "[]"))
+              return integration[head]
+
+
 
           def fetch(ref):
               code, out, err = gh("api", f"repos/{repo}/contents/{path}?ref={ref}")
@@ -262,6 +281,9 @@ jobs:
                   number = pr["number"]
                   login = (pr.get("author") or {}).get("login") or "ghost"
                   if (pr.get("author") or {}).get("is_bot") or login.endswith("[bot]"):
+                      continue
+                  if is_integration(pr.get("headRefName") or ""):
+                      note("notice", "Integration branch", f"⏭️ #{number} merges an integration branch: its pull requests are listed")
                       continue
                   sha = (pr.get("mergeCommit") or {}).get("oid") or ""
                   if not sha:
