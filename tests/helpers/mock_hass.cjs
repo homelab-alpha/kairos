@@ -8,7 +8,7 @@
  * sensor answers recorder statistics requests with a smooth synthetic curve.
  */
 
-const CARD_FILE = require("node:path").join(__dirname, "..", "..", "kairos_card.js");
+const CARD_FILE = require("node:path").join(__dirname, "..", "..", "dist", "kairos_card.js");
 
 /** Launches Chromium. Set CHROMIUM_PATH to use an installed browser instead of the Playwright one. */
 async function launch(viewport = { width: 1000, height: 800 }, contextOptions = {}) {

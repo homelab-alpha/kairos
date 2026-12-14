@@ -1,0 +1,5 @@
+# Source files of the card, in build order. .github/scripts/build.py joins them
+# into dist/kairos_card.js. Paths are relative to src/. Every *.js file in src/
+# must be listed exactly once.
+
+kairos_card.js
