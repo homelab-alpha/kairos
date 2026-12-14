@@ -1,7 +1,9 @@
 <!-- markdownlint-disable MD041 -->
 
 <p align="center">
-  <img src=".github/branding/logo.svg" alt="Kairos" height="100" />
+
+![Kairos](https://github.com/homelab-alpha/kairos/raw/main/.github/branding/logo.svg)
+
 </p>
 
 [![Super Linter](https://github.com/homelab-alpha/kairos/raw/badges/super_linter.svg)](https://github.com/homelab-alpha/kairos/actions/workflows/lint_repository.yml)
