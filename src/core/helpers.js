@@ -70,3 +70,20 @@ function kairosRadioTabs(btns, idx) {
   const stop = idx >= 0 ? idx : 0;
   btns.forEach((b, i) => (b.tabIndex = i === stop ? 0 : -1));
 }
+
+/**
+ * Copies the methods, getters, and setters of each mixin class onto the prototype of `target`, as if they were
+ * written in its class. Throws when a name already exists, so one source file cannot silently replace a method of
+ * another.
+ */
+function kairosMix(target, ...mixins) {
+  for (const mixin of mixins) {
+    for (const name of Object.getOwnPropertyNames(mixin.prototype)) {
+      if (name === "constructor") continue;
+      if (Object.prototype.hasOwnProperty.call(target.prototype, name)) {
+        throw new Error(`Kairos: ${mixin.name}.${name} already exists on ${target.name}`);
+      }
+      Object.defineProperty(target.prototype, name, Object.getOwnPropertyDescriptor(mixin.prototype, name));
+    }
+  }
+}

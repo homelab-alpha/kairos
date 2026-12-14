@@ -1,5 +1,7 @@
 // Texts of the visual editor in English and Dutch (KAIROS_ED).
 
+/* ---------------------------------------------------------------------------------------------------------- editor */
+
 /**
  * Text of the visual editor in English and Dutch: `label` and `hint` per option, `opt` per option value
  * (`day:<value>` for the start day), `section` per section title, and `ui` for buttons and messages.

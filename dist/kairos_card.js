@@ -104,7 +104,7 @@ const PERIOD_KEYS = {
   week: ["t_w", "n_w"],
   month: ["t_m", "n_m"],
 };
-const KAIROS_VERSION = "0.4.0.2";
+const KAIROS_VERSION = "0.4.0.3";
 /** A Home Assistant entity id: domain and object id, lowercase letters, digits, and underscores. */
 const KAIROS_ENTITY_ID = /^[a-z0-9_]+\.[a-z0-9_]+$/;
 
@@ -1066,6 +1066,23 @@ function kairosRadioTabs(btns, idx) {
   btns.forEach((b, i) => (b.tabIndex = i === stop ? 0 : -1));
 }
 
+/**
+ * Copies the methods, getters, and setters of each mixin class onto the prototype of `target`, as if they were
+ * written in its class. Throws when a name already exists, so one source file cannot silently replace a method of
+ * another.
+ */
+function kairosMix(target, ...mixins) {
+  for (const mixin of mixins) {
+    for (const name of Object.getOwnPropertyNames(mixin.prototype)) {
+      if (name === "constructor") continue;
+      if (Object.prototype.hasOwnProperty.call(target.prototype, name)) {
+        throw new Error(`Kairos: ${mixin.name}.${name} already exists on ${target.name}`);
+      }
+      Object.defineProperty(target.prototype, name, Object.getOwnPropertyDescriptor(mixin.prototype, name));
+    }
+  }
+}
+
 // --- src/styles/card_css.js ---
 
 // CSS of the card (KAIROS_CSS) and the control styles it shares with the editor (KAIROS_CSS_CTL).
@@ -1963,7 +1980,13 @@ class KairosCard extends HTMLElement {
     }
     this._cw = Math.max(240, Math.round(cw));
   }
+}
 
+// --- src/card/format.js ---
+
+// Locale, time zone, and the formatting of times, numbers, and prices. Mixed into KairosCard (see card/assemble.js).
+
+class KairosCardFormat {
   /* ------------------------------------------------------------------ locale and formatting */
 
   _loc() {
@@ -2212,7 +2235,14 @@ class KairosCard extends HTMLElement {
     if (!this._eff().vat) return base;
     return (base + this._n(c.energy_tax) + this._n(c.surcharge)) * this._vatMul();
   }
+}
 
+// --- src/card/settings.js ---
+
+// Settings and data access: VAT, the effective price, the entity, and the cheapest slots. Mixed into KairosCard (see
+// card/assemble.js).
+
+class KairosCardSettings {
   /* ------------------------------------------------------------------ settings and data access */
 
   _entityId() {
@@ -2286,7 +2316,13 @@ class KairosCard extends HTMLElement {
     const n = Math.round(Number(v));
     return Number.isFinite(n) && n > 0 ? n : 0;
   }
+}
 
+// --- src/card/update.js ---
+
+// The update cycle: render, head, status, and loading states. Mixed into KairosCard (see card/assemble.js).
+
+class KairosCardUpdate {
   /* ------------------------------------------------------------------ update cycle */
 
   /**
@@ -2489,7 +2525,14 @@ class KairosCard extends HTMLElement {
           "</button></div>"
         : ttl;
   }
+}
 
+// --- src/card/controls.js ---
+
+// The controls (view, resolution, chart style), patched instead of re-created. Mixed into KairosCard (see
+// card/assemble.js).
+
+class KairosCardControls {
   /* ------------------------------------------------------------------ controls (patched, not re-created) */
 
   _renderControls() {
@@ -2619,7 +2662,13 @@ class KairosCard extends HTMLElement {
       plus.disabled = val >= max;
     }
   }
+}
 
+// --- src/card/dates.js ---
+
+// Dates in the time zone of Home Assistant: keys, days, and names. Mixed into KairosCard (see card/assemble.js).
+
+class KairosCardDates {
   /* ---------------------------------------------------------------- dates (Home Assistant time zone) */
 
   /** Local date parts { y, m (0-based), d } of an instant in the Home Assistant time zone. */
@@ -2693,7 +2742,14 @@ class KairosCard extends HTMLElement {
   _lastDay() {
     return this._addDays(this._ymd(new Date()), this._hasTomorrow() ? 1 : 0);
   }
+}
 
+// --- src/api/history.js ---
+
+// Price history from Home Assistant: recorder statistics and the history WebSocket. Mixed into KairosCard (see
+// card/assemble.js).
+
+class KairosCardHistory {
   /* ---------------------------------------------------------------- price history (recorder statistics) */
 
   /** Average price per day (today, tomorrow, yesterday) from the sensor attributes, keyed by "YYYY-MM-DD". */
@@ -2852,7 +2908,13 @@ class KairosCard extends HTMLElement {
       this._hist.hours[key] = rows;
     });
   }
+}
 
+// --- src/card/ranges.js ---
+
+// Ranges (week, month, year, quarters) and their series. Mixed into KairosCard (see card/assemble.js).
+
+class KairosCardRanges {
   /* ---------------------------------------------------------------- ranges (week, month, year, quarters) */
 
   /** Local midnight (ms) of a date in the Home Assistant time zone. */
@@ -3236,7 +3298,13 @@ class KairosCard extends HTMLElement {
     const y = this._ymd(new Date()).y;
     this._loadMonths(y - 1, y);
   }
+}
 
+// --- src/card/calendar.js ---
+
+// The day stepper and the calendar. Mixed into KairosCard (see card/assemble.js).
+
+class KairosCardCalendar {
   /* ---------------------------------------------------------------- day stepper and calendar */
 
   _syncDayStepper() {
@@ -3505,7 +3573,14 @@ class KairosCard extends HTMLElement {
     const val = hourly ? (cq > 0 ? Math.max(1, Math.round(cq / 4)) : 0) : cq;
     return { val, max: Math.max(hourly ? 12 : 48, val), hourly };
   }
+}
 
+// --- src/card/model.js ---
+
+// The model of a view: rows, quarters, slots, layers, heatmap, bands, and the best window. Mixed into KairosCard (see
+// card/assemble.js).
+
+class KairosCardModel {
   /* ------------------------------------------------------------------ model */
 
   /**
@@ -3923,7 +3998,14 @@ class KairosCard extends HTMLElement {
       vatLabel: this._t(vatOn ? "incl" : "bare"),
     };
   }
+}
 
+// --- src/card/render.js ---
+
+// Rendering of the summary, the statistics, the cheapest blocks, the footer, and the data tables. Mixed into KairosCard
+// (see card/assemble.js).
+
+class KairosCardRender {
   /* ------------------------------------------------------------------ rendering */
 
   _renderOk(m, st) {
@@ -4318,7 +4400,14 @@ class KairosCard extends HTMLElement {
       now,
     });
   }
+}
 
+// --- src/card/chart.js ---
+
+// The chart: ticks, frame, bars, lines, marks, rules, the time axis, and zoom buttons. Mixed into KairosCard (see
+// card/assemble.js).
+
+class KairosCardChart {
   /** Nice-number tick algorithm in display units. */
   _niceTicks(lo, hi, maxN) {
     const rough = (hi - lo) / Math.max(1, maxN - 1);
@@ -4924,7 +5013,13 @@ class KairosCard extends HTMLElement {
       meta,
     };
   }
+}
 
+// --- src/card/selection.js ---
+
+// Selection of a slot: the callout, announcements, and picking. Mixed into KairosCard (see card/assemble.js).
+
+class KairosCardSelection {
   /* ------------------------------------------------------------------ selection */
 
   _info(i) {
@@ -5061,7 +5156,13 @@ class KairosCard extends HTMLElement {
     }
     return null;
   }
+}
 
+// --- src/card/input.js ---
+
+// Input handling: pointer, wheel, hover, keyboard, and clicks. Mixed into KairosCard (see card/assemble.js).
+
+class KairosCardInput {
   /* ------------------------------------------------------------------ input handling */
 
   _onPointerDown(e) {
@@ -5200,116 +5301,6 @@ class KairosCard extends HTMLElement {
 
   _onPointerLeave(e) {
     if (e.pointerType === "mouse" && this._pinned === null && this._hover !== null) this._clearSelection();
-  }
-
-  /* ------------------------------------------------------------------ zoom (time axis) */
-
-  /** Whether zoom is enabled for the device in use (touch screens use zoom_touch, others zoom_desktop). */
-  _zoomOn() {
-    const c = this._config;
-    return this._coarse() ? !!c.zoom_touch : !!c.zoom_desktop;
-  }
-
-  /** Whether the primary pointer is a touch screen. */
-  _coarse() {
-    try {
-      return !!(window.matchMedia && window.matchMedia("(pointer:coarse)").matches);
-    } catch (err) {
-      return false;
-    }
-  }
-
-  /** Smallest visible fraction of the span: about six slots. */
-  _minZoom() {
-    return Math.min(1, 6 / Math.max(1, this._m ? this._m.count : 1));
-  }
-
-  /** Horizontal position of a pointer inside the plot area, as a fraction 0..1. */
-  _plotFrac(clientX) {
-    const m = this._m;
-    const svgC = this._el.chart.querySelector("svg.c");
-    if (!m || !m.meta || !svgC) return 0.5;
-    const r = svgC.getBoundingClientRect();
-    if (!r.width) return 0.5;
-    const sx = ((clientX - r.left) * m.meta.W) / r.width;
-    return kairosClamp((sx - m.meta.ml) / m.meta.pw, 0, 1);
-  }
-
-  /** Sets the zoom window from a start fraction and a width; a full window clears the zoom. */
-  _applyZoom(a, w) {
-    const nw = kairosClamp(w, this._minZoom(), 1);
-    const na = kairosClamp(a, 0, 1 - nw);
-    const next = nw >= 0.999 ? null : { a: na, b: na + nw };
-    const same = (!next && !this._zoom) || (next && this._zoom && next.a === this._zoom.a && next.b === this._zoom.b);
-    if (same) return;
-    this._zoom = next;
-    if (this._zoomRaf) return;
-    this._zoomRaf = requestAnimationFrame(() => {
-      this._zoomRaf = 0;
-      this._redrawChart();
-    });
-  }
-
-  /** Zooms by a factor (below 1 zooms in) around a fraction of the visible window. */
-  _zoomBy(factor, focus = 0.5) {
-    const z = this._zoom || { a: 0, b: 1 };
-    const w = z.b - z.a;
-    const nw = kairosClamp(w * factor, this._minZoom(), 1);
-    this._applyZoom(z.a + focus * w - focus * nw, nw);
-  }
-
-  /**
-   * Zooms by a factor from a button or a key. With a selected slot, the new window is centered on that slot, so a
-   * zoomed chart can move to any part of the day without dragging: select a slot, then zoom.
-   */
-  _zoomStep(factor) {
-    const m = this._m;
-    const i = this._pinned;
-    if (!m || i === null || i === undefined || i < 0 || i >= m.count) {
-      this._zoomBy(factor);
-      return;
-    }
-    const z = this._zoom || { a: 0, b: 1 };
-    const nw = kairosClamp((z.b - z.a) * factor, this._minZoom(), 1);
-    const t0 = m.slots[0].ms0;
-    const span = m.slots[m.count - 1].ms1 - t0;
-    const f = (m.slots[i].ms0 + m.slots[i].ms1 - 2 * t0) / (2 * span);
-    this._applyZoom(f - nw / 2, nw);
-  }
-
-  /** Brings a slot into the zoom window. */
-  _reveal(i) {
-    const m = this._m;
-    if (!this._zoom || !m) return;
-    const t0 = m.slots[0].ms0;
-    const span = m.slots[m.count - 1].ms1 - t0;
-    const f = (m.slots[i].ms0 + m.slots[i].ms1 - 2 * t0) / (2 * span);
-    const { a, b } = this._zoom;
-    if (f < a || f > b) this._applyZoom(f - (b - a) / 2, b - a);
-  }
-
-  /** Redraws the chart graphic in place (the container stays, so pointer capture survives a gesture). */
-  _redrawChart() {
-    const m = this._m;
-    if (!m || !m.meta || !this._config.show_chart) return;
-    this._animate = false;
-    const chart = this._chart(m);
-    m.meta = chart.meta;
-    const old = this._el.chart.querySelector("svg.c");
-    if (old && chart.svg) old.outerHTML = chart.svg;
-    this._syncZoomUi();
-    this._show(this._hover);
-  }
-
-  _syncZoomUi() {
-    const q = (id) => this._el.chart.querySelector(`button[data-z="${id}"]`);
-    const out = q("out");
-    if (!out) return;
-    const z = this._zoom;
-    out.parentElement.classList.toggle("on", !!z);
-    out.disabled = !z;
-    q("reset").hidden = !z;
-    q("in").disabled = !!z && z.b - z.a <= this._minZoom() + 1e-6;
   }
 
   _onWheel(e) {
@@ -5551,11 +5542,149 @@ class KairosCard extends HTMLElement {
   }
 }
 
-/* ---------------------------------------------------------------------------------------------------------- editor */
+// --- src/card/zoom.js ---
+
+// Zoom of the time axis. Mixed into KairosCard (see card/assemble.js).
+
+class KairosCardZoom {
+  /* ------------------------------------------------------------------ zoom (time axis) */
+
+  /** Whether zoom is enabled for the device in use (touch screens use zoom_touch, others zoom_desktop). */
+  _zoomOn() {
+    const c = this._config;
+    return this._coarse() ? !!c.zoom_touch : !!c.zoom_desktop;
+  }
+
+  /** Whether the primary pointer is a touch screen. */
+  _coarse() {
+    try {
+      return !!(window.matchMedia && window.matchMedia("(pointer:coarse)").matches);
+    } catch (err) {
+      return false;
+    }
+  }
+
+  /** Smallest visible fraction of the span: about six slots. */
+  _minZoom() {
+    return Math.min(1, 6 / Math.max(1, this._m ? this._m.count : 1));
+  }
+
+  /** Horizontal position of a pointer inside the plot area, as a fraction 0..1. */
+  _plotFrac(clientX) {
+    const m = this._m;
+    const svgC = this._el.chart.querySelector("svg.c");
+    if (!m || !m.meta || !svgC) return 0.5;
+    const r = svgC.getBoundingClientRect();
+    if (!r.width) return 0.5;
+    const sx = ((clientX - r.left) * m.meta.W) / r.width;
+    return kairosClamp((sx - m.meta.ml) / m.meta.pw, 0, 1);
+  }
+
+  /** Sets the zoom window from a start fraction and a width; a full window clears the zoom. */
+  _applyZoom(a, w) {
+    const nw = kairosClamp(w, this._minZoom(), 1);
+    const na = kairosClamp(a, 0, 1 - nw);
+    const next = nw >= 0.999 ? null : { a: na, b: na + nw };
+    const same = (!next && !this._zoom) || (next && this._zoom && next.a === this._zoom.a && next.b === this._zoom.b);
+    if (same) return;
+    this._zoom = next;
+    if (this._zoomRaf) return;
+    this._zoomRaf = requestAnimationFrame(() => {
+      this._zoomRaf = 0;
+      this._redrawChart();
+    });
+  }
+
+  /** Zooms by a factor (below 1 zooms in) around a fraction of the visible window. */
+  _zoomBy(factor, focus = 0.5) {
+    const z = this._zoom || { a: 0, b: 1 };
+    const w = z.b - z.a;
+    const nw = kairosClamp(w * factor, this._minZoom(), 1);
+    this._applyZoom(z.a + focus * w - focus * nw, nw);
+  }
+
+  /**
+   * Zooms by a factor from a button or a key. With a selected slot, the new window is centered on that slot, so a
+   * zoomed chart can move to any part of the day without dragging: select a slot, then zoom.
+   */
+  _zoomStep(factor) {
+    const m = this._m;
+    const i = this._pinned;
+    if (!m || i === null || i === undefined || i < 0 || i >= m.count) {
+      this._zoomBy(factor);
+      return;
+    }
+    const z = this._zoom || { a: 0, b: 1 };
+    const nw = kairosClamp((z.b - z.a) * factor, this._minZoom(), 1);
+    const t0 = m.slots[0].ms0;
+    const span = m.slots[m.count - 1].ms1 - t0;
+    const f = (m.slots[i].ms0 + m.slots[i].ms1 - 2 * t0) / (2 * span);
+    this._applyZoom(f - nw / 2, nw);
+  }
+
+  /** Brings a slot into the zoom window. */
+  _reveal(i) {
+    const m = this._m;
+    if (!this._zoom || !m) return;
+    const t0 = m.slots[0].ms0;
+    const span = m.slots[m.count - 1].ms1 - t0;
+    const f = (m.slots[i].ms0 + m.slots[i].ms1 - 2 * t0) / (2 * span);
+    const { a, b } = this._zoom;
+    if (f < a || f > b) this._applyZoom(f - (b - a) / 2, b - a);
+  }
+
+  /** Redraws the chart graphic in place (the container stays, so pointer capture survives a gesture). */
+  _redrawChart() {
+    const m = this._m;
+    if (!m || !m.meta || !this._config.show_chart) return;
+    this._animate = false;
+    const chart = this._chart(m);
+    m.meta = chart.meta;
+    const old = this._el.chart.querySelector("svg.c");
+    if (old && chart.svg) old.outerHTML = chart.svg;
+    this._syncZoomUi();
+    this._show(this._hover);
+  }
+
+  _syncZoomUi() {
+    const q = (id) => this._el.chart.querySelector(`button[data-z="${id}"]`);
+    const out = q("out");
+    if (!out) return;
+    const z = this._zoom;
+    out.parentElement.classList.toggle("on", !!z);
+    out.disabled = !z;
+    q("reset").hidden = !z;
+    q("in").disabled = !!z && z.b - z.a <= this._minZoom() + 1e-6;
+  }
+}
+
+// --- src/card/assemble.js ---
+
+// Adds the methods of the mixin classes in src/card/ and src/api/history.js to KairosCard.
+
+kairosMix(
+  KairosCard,
+  KairosCardFormat,
+  KairosCardSettings,
+  KairosCardUpdate,
+  KairosCardControls,
+  KairosCardDates,
+  KairosCardHistory,
+  KairosCardRanges,
+  KairosCardCalendar,
+  KairosCardModel,
+  KairosCardRender,
+  KairosCardChart,
+  KairosCardSelection,
+  KairosCardInput,
+  KairosCardZoom,
+);
 
 // --- src/i18n/editor.js ---
 
 // Texts of the visual editor in English and Dutch (KAIROS_ED).
+
+/* ---------------------------------------------------------------------------------------------------------- editor */
 
 /**
  * Text of the visual editor in English and Dutch: `label` and `hint` per option, `opt` per option value
