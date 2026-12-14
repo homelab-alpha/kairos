@@ -104,7 +104,7 @@ const PERIOD_KEYS = {
   week: ["t_w", "n_w"],
   month: ["t_m", "n_m"],
 };
-const KAIROS_VERSION = "0.4.0.1";
+const KAIROS_VERSION = "0.4.0.2";
 /** A Home Assistant entity id: domain and object id, lowercase letters, digits, and underscores. */
 const KAIROS_ENTITY_ID = /^[a-z0-9_]+\.[a-z0-9_]+$/;
 
@@ -784,9 +784,9 @@ const KAIROS_I18N = {
   },
 };
 
-// --- src/card/kairos_card.js ---
+// --- src/assets/icons.js ---
 
-// The card: icons, source marks, CSS, and the class KairosCard.
+// Inline icons in the SF Symbols style (KAIROS_ICONS) and kairosIcon.
 
 /** Original inline icons in the SF Symbols style: 24 px grid, 1.75 stroke, round caps and joins. */
 const KAIROS_ICONS = {
@@ -839,6 +839,10 @@ function kairosIcon(name) {
  * A source shows a mark when KAIROS_MARKS has an entry for its key in KAIROS_SOURCES; otherwise it shows an `mdi` icon.
  * To add a mark: write a function that returns an inline SVG string (class "mark"), then add it to KAIROS_MARKS.
  * ================================================================================================== */
+
+// --- src/assets/marks.js ---
+
+// Source marks in the header: Nord Pool, ENTSO-E, and the Kairos brand mark (KAIROS_MARKS).
 
 /**
  * Nord Pool mark: the pixel-column mark, redrawn as inline SVG (no external image needed).
@@ -987,6 +991,10 @@ const KAIROS_MARKS = {
   entsoe: kairosEntsoEMark,
 };
 
+// --- src/core/helpers.js ---
+
+// Small helpers of the card and the editor: colors, hours, clamp, and keyboard handling of radio groups.
+
 /** Linearly interpolates between two hex colors. t is clamped to 0..1. */
 function kairosInterpolateColor(color1, color2, t) {
   const a = Math.max(0, Math.min(1, t));
@@ -1057,6 +1065,10 @@ function kairosRadioTabs(btns, idx) {
   const stop = idx >= 0 ? idx : 0;
   btns.forEach((b, i) => (b.tabIndex = i === stop ? 0 : -1));
 }
+
+// --- src/styles/card_css.js ---
+
+// CSS of the card (KAIROS_CSS) and the control styles it shares with the editor (KAIROS_CSS_CTL).
 
 /** Shared control styles (segmented control, switch, stepper); used by the card and its editor. */
 const KAIROS_CSS_CTL = `
@@ -1448,6 +1460,10 @@ ha-card{display:block;background:var(--surface);color:var(--label);border:0;bord
   .callout{border:1px solid CanvasText;background:Canvas}}
 ${KAIROS_CSS_CTL}
 `;
+
+// --- src/card/kairos_card.js ---
+
+// The class KairosCard.
 
 class KairosCard extends HTMLElement {
   constructor() {
@@ -5945,9 +5961,9 @@ const KAIROS_ED = {
 
 /** Visual editor rows, in the same logical order as the options in KAIROS_DEFAULTS. */
 
-// --- src/editor/kairos_card_editor.js ---
+// --- src/editor/form.js ---
 
-// The visual editor: the form (KAIROS_FORM), its CSS, and the class KairosCardEditor.
+// The form of the visual editor (KAIROS_FORM): sections and rows.
 
 /**
  * Editor form. Row types: entity, list, text, num (u = unit, min, max, int), bool, select, seg, bands.
@@ -6147,6 +6163,10 @@ const KAIROS_FORM = [
   },
 ];
 
+// --- src/styles/editor_css.js ---
+
+// CSS of the visual editor (KAIROS_EDITOR_CSS).
+
 const KAIROS_EDITOR_CSS = `
 :host{display:block}
 *,*::before,*::after{box-sizing:border-box}
@@ -6205,6 +6225,10 @@ const KAIROS_EDITOR_CSS = `
 @media (prefers-contrast:more){.er+.er{border-top-color:var(--label2)}.list{box-shadow:inset 0 0 0 1px var(--label2)}}
 ${KAIROS_CSS_CTL}
 `;
+
+// --- src/editor/kairos_card_editor.js ---
+
+// The class KairosCardEditor.
 
 /** Visual editor: collapsible inset-grouped sections with iOS-style rows. */
 class KairosCardEditor extends HTMLElement {

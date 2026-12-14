@@ -7,7 +7,13 @@ core/base.js
 api/resources.js
 core/shared.js
 i18n/card.js
+assets/icons.js
+assets/marks.js
+core/helpers.js
+styles/card_css.js
 card/kairos_card.js
 i18n/editor.js
+editor/form.js
+styles/editor_css.js
 editor/kairos_card_editor.js
 register.js
