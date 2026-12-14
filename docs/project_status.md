@@ -167,6 +167,9 @@ Done:
   users with the first release after `v0.3.1`.
 - The README logo is hard to read in the Marketplace: it ignores the
   `prefers-color-scheme` source and shows the light logo on a dark background.
+- `brand/` has the Home Assistant brand images, but the Marketplace does not
+  show them for a dashboard card. Move them to
+  `custom_components/<domain>/brand/` when the native sensor is built.
 - Decide later whether the Release Manager attaches `dist/kairos_card.js` as a
   release asset (see `docs/decisions.md`, 2026-12-13).
 

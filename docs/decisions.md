@@ -3,6 +3,19 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-14: Brand images in brand/
+
+- `brand/` holds the brand images in the format of Home Assistant 2026.3 and
+  later: `icon.png` (256×256), `logo.png` (shortest side 256 px), their `@2x`
+  versions, and `dark_` versions. They are rendered from the SVG files in
+  `.github/branding/`, trimmed, with a transparent background.
+- Home Assistant and the Marketplace read `brand/` only for custom
+  integrations, in `custom_components/<domain>/brand/`. For a dashboard card the
+  Marketplace shows its own category icon, and `hacs.json` has no icon key. The
+  folder is ready for the planned native sensor, which is an integration.
+- The `@2x` filenames break the lowercase-with-underscores rule, because Home
+  Assistant requires those names.
+
 ## 2026-12-14: Only releases are offered
 
 - `hacs.json` sets `hide_default_branch` to `true`. The Marketplace and HACS
