@@ -165,8 +165,8 @@ Done:
   link.
 - `hacs.json` with `country` (`NL`) and `hide_default_branch` (#144) reaches
   users with the first release after `v0.3.1`.
-- The README logo is hard to read in the Marketplace: it ignores the
-  `prefers-color-scheme` source and shows the light logo on a dark background.
+- Verify the README logo (`logo_dark.svg` fallback) in the Marketplace after the
+  next release.
 - `brand/` has the Home Assistant brand images. Check whether the Marketplace
   shows them for the card; it does not yet (home-assistant/core#193324).
 - Decide later whether the Release Manager attaches `dist/kairos_card.js` as a

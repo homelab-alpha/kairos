@@ -3,6 +3,14 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-14: README logo falls back to the dark logo
+
+- The README logo uses `<picture>` with a source for dark and one for light. The
+  Marketplace ignores the sources and shows the `<img>`, so the light logo was
+  hard to read on its dark background. The `<img>` now shows `logo_dark.svg`.
+  GitHub still shows the light or dark logo; the Marketplace in a light theme
+  shows the dark logo on a light background.
+
 ## 2026-12-14: Brand images in brand/
 
 - `brand/` in the root holds the brand images in the format of Home Assistant
