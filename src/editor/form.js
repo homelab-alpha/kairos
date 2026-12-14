@@ -1,9 +1,9 @@
 // The form of the visual editor (KAIROS_FORM): sections and rows.
 
 /**
- * Editor form. Row types: entity, list, text, num (u = unit, min, max, int), bool, select, seg, bands.
- * `dep` greys a row out while that option is off; `only: [option, value]` hides a row unless the option has that
- * value; `open` sections start expanded.
+ * Visual editor rows, in the same logical order as the options in KAIROS_DEFAULTS. Row types: entity, list, text,
+ * num (u = unit, min, max, int), bool, select, seg, bands. `dep` greys a row out while that option is off;
+ * `only: [option, value]` hides a row unless the option has that value; `open` sections start expanded.
  */
 const KAIROS_FORM = [
   {

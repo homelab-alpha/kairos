@@ -6,6 +6,8 @@
 core/base.js
 api/resources.js
 core/shared.js
+i18n/en/card.js
+i18n/nl/card.js
 i18n/card.js
 assets/icons.js
 assets/marks.js
@@ -27,6 +29,8 @@ card/selection.js
 card/input.js
 card/zoom.js
 card/assemble.js
+i18n/en/editor.js
+i18n/nl/editor.js
 i18n/editor.js
 editor/form.js
 styles/editor_css.js
