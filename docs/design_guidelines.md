@@ -4,8 +4,9 @@ The fixed standard for how the Kairos looks, behaves, and uses its resources.
 Every UI change follows this document. When a rule changes, change it here in
 the same pull request.
 
-The values below are taken from `kairos_card.js`. If the code and this document
-disagree, fix whichever is wrong.
+The values below are taken from the source in `src/` (most of them from
+`src/core/shared.js` and `src/styles/`). If the code and this document disagree,
+fix whichever is wrong.
 
 ## Reference sources
 
@@ -27,8 +28,9 @@ Popovers, Tooltips), and Inputs (Touch, Pointer, Keyboard, Gestures).
    semantic colors, 44 pt touch targets, and motion that explains a change.
 2. **Readable at a glance.** The current price and the cheapest moments are
    visible without interaction, also on a wall display.
-3. **One file, no dependencies.** Vanilla JavaScript, Shadow DOM, hand-written
-   SVG. No build step, no external fonts, icons, or scripts.
+3. **One file to load, no dependencies.** Vanilla JavaScript, Shadow DOM,
+   hand-written SVG. The build only joins `src/` into `dist/kairos_card.js`; no
+   bundler, no external fonts, icons, or scripts.
 4. **Works everywhere.** Phone, tablet, desktop, and wall display; light and
    dark; touch and mouse; keyboard and screen reader.
 5. **Everything configurable, nothing required.** Every option has a sensible
@@ -296,8 +298,8 @@ What the card depends on, and what it must never depend on.
 - New sources (for example ENTSO-E) must deliver the same slot structure, so the
   views and ranges work unchanged. The default header is the Kairos logo and
   title; a source shows its own title and logo only when `source` is set.
-- No external fonts, images, icon sets, or scripts. Everything ships in the
-  single file.
+- No external fonts, images, icon sets, or scripts. Everything ships in the one
+  built file, `dist/kairos_card.js`.
 
 ## Checklist for a UI change
 

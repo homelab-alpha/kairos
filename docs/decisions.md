@@ -222,7 +222,9 @@ code. The sections under "Foundations" describe how the project works today.
 
 ### Card
 
-- Single file, no dependencies, no build step. Shadow DOM and hand-written SVG.
+- No runtime dependencies. Shadow DOM and hand-written SVG. The source is split
+  in `src/` and joined into one file, `dist/kairos_card.js`, without a bundler
+  (see 2026-12-14).
 - No backward compatibility and no migration code before 1.0.0.
 - Brand: the name **Kairos** (Greek καιρός, the right moment), the slogan
   "Charge at the right moment.", and a logo of a price line with quarter-hour
@@ -232,10 +234,10 @@ code. The sections under "Foundations" describe how the project works today.
   (Now marker, links), purple (cheapest slots), and the green to red heat
   colors, so teal is never mistaken for a data color. Brand colors are for brand
   assets only; the card keeps its own tokens.
-- The card type is `custom:kairos-card` and the file is `kairos_card.js`. The
-  resource path is `/local/kairos_card.js` for a card installed by hand, and
-  `/local/community/kairos/kairos_card.js` for a card from the Marketplace. The
-  code prefix is `KAIROS_`.
+- The card type is `custom:kairos-card` and the file is `kairos_card.js` (in
+  `dist/`). The resource path is `/local/kairos_card.js` for a card installed by
+  hand, and `/local/community/kairos/kairos_card.js` for a card from the
+  Marketplace. The code prefix is `KAIROS_`.
 - The default header (`source: custom`) shows the Kairos logo on a neutral tile
   and the title `Kairos`. `title` and `icon` belong to the custom source and
   override them; the other sources show their own title and logo and ignore both
