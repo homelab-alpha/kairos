@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- feat(editor): hide update button for Marketplace [36a1831](https://github.com/homelab-alpha/kairos/commit/36a1831e050b0c6c8744ca0eb6738c305fab6d8a) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ### Changed
 
 - docs(status): record the Marketplace install [ee410ad](https://github.com/homelab-alpha/kairos/commit/ee410adf080cac3116390239471cc6cc2725ffca) by [@homelab-alpha](https://github.com/homelab-alpha)
