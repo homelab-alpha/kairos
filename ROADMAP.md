@@ -50,7 +50,7 @@ follows the Apple Human Interface Guidelines.
 | Visual editor              | ✅ Complete    |
 | Repository and CI          | ✅ Complete    |
 | Automated tests            | 🔄 In progress |
-| Home Assistant Marketplace | 🔄 In progress |
+| Home Assistant Marketplace | ✅ Complete    |
 | More price sources         | ⏳ Planned     |
 | First stable release       | ⏳ Planned     |
 
@@ -78,7 +78,7 @@ computer.
 
 - [x] Validate the repository with the HACS action.
 - [x] Add `hacs.json` with the filename and the minimum Home Assistant version.
-- [x] Turn the Dashboard resource button off for a Marketplace install.
+- [x] Hide the Dashboard resource button for a Marketplace install.
 - [x] Document the installation through the Marketplace.
 - [x] Verify an install through the Marketplace in Home Assistant.
 - [x] Verify an update through the Marketplace in Home Assistant.
