@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- feat(changelog): skip integration branch merges [54e8f80](https://github.com/homelab-alpha/kairos/commit/54e8f80f1cf78b46de129d1731c071f655cc0d88) by [@homelab-alpha](https://github.com/homelab-alpha)
+- feat(brand): add Home Assistant brand images [aac1892](https://github.com/homelab-alpha/kairos/commit/aac18923f26f60f4c608d446fc9e056a6f8cb0f7) by [@homelab-alpha](https://github.com/homelab-alpha)
+
+### Changed
+
+- docs(claude): add the bump to release a prerelease [10f5329](https://github.com/homelab-alpha/kairos/commit/10f53293437d0de3fd0eb7fe018ab83768a12c77) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(readme): fall back to the dark logo [c67f905](https://github.com/homelab-alpha/kairos/commit/c67f905c1c9880737fc68ffece6c72b98c0a4420) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(readme): show a logo that follows the theme [8e418aa](https://github.com/homelab-alpha/kairos/commit/8e418aaabc4226a8b42b30dae045dedc4960c2e2) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(readme): show the logo as a Markdown image [aff7652](https://github.com/homelab-alpha/kairos/commit/aff7652bbb13c4a0b1068070991b886d17edeaab) by [@homelab-alpha](https://github.com/homelab-alpha)
+- revert(readme): restore the picture logo [bd5749a](https://github.com/homelab-alpha/kairos/commit/bd5749ae2733be275b0afa33b428d0b7ea9ade6b) by [@homelab-alpha](https://github.com/homelab-alpha)
+
+### Fixed
+
+- fix(release): compare a release with the last one [535d36a](https://github.com/homelab-alpha/kairos/commit/535d36a625e73b8f119033653b8f71aa69407b59) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [0.4.0] - 2026-12-14
 
 ### Changed
