@@ -3,6 +3,13 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-14: Kairos is for the Netherlands
+
+- `hacs.json` sets `country` to `NL`. Kairos stays a card for the Netherlands,
+  also when ENTSO-E is added. The Marketplace and HACS use the country to filter
+  by the country of the user, so users in other countries do not see the card in
+  the catalog.
+
 ## 2026-12-14: Hide the Dashboard resource button for the Marketplace
 
 - For a card that the Marketplace manages, the Dashboard resource button is
