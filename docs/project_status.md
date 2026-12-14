@@ -146,7 +146,9 @@ Done:
 ## Open items
 
 - Submit the repository to the HACS catalog (`hacs/default`), which feeds the
-  Marketplace. The maintainer opens that pull request from a personal account.
+  Marketplace, with version 1.0.0 (see `ROADMAP.md`). The maintainer opens that
+  pull request from a personal account. Until then, users add the repository by
+  link.
 - `hacs.json` with `country` (`NL`) and `hide_default_branch` (#144) reaches
   users with the first release after `v0.3.1`.
 - The README logo is hard to read in the Marketplace: it ignores the
