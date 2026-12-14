@@ -3,7 +3,8 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/branding/logo_dark.svg" />
-    <img src=".github/branding/logo_light.svg" alt="Kairos" height="100" />
+    <source media="(prefers-color-scheme: light)" srcset=".github/branding/logo_light.svg" />
+    <img src=".github/branding/logo_tile.svg" alt="Kairos" height="100" />
   </picture>
 </p>
 
