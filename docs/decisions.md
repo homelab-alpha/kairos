@@ -3,13 +3,15 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
-## 2026-12-14: README logo falls back to the dark logo
+## 2026-12-14: README logo follows the color scheme of the page
 
-- The README logo uses `<picture>` with a source for dark and one for light. The
-  Marketplace ignores the sources and shows the `<img>`, so the light logo was
-  hard to read on its dark background. The `<img>` now shows `logo_dark.svg`.
-  GitHub still shows the light or dark logo; the Marketplace in a light theme
-  shows the dark logo on a light background.
+- The README shows `.github/branding/logo.svg`, one SVG with a
+  `prefers-color-scheme: dark` rule inside, like the badges. An SVG shown as an
+  image follows the `color-scheme` of the page around it, so the logo follows
+  the theme of Home Assistant in the Marketplace and the theme of GitHub.
+- `<picture>` with `media` sources follows the color scheme of the browser or
+  the system instead. In the Marketplace with a dark Home Assistant theme and a
+  light system, it showed the light logo on a dark background.
 
 ## 2026-12-14: Brand images in brand/
 
