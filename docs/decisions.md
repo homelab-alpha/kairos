@@ -9,10 +9,10 @@ code. The sections under "Foundations" describe how the project works today.
   later: `icon.png` (256×256), `logo.png` (shortest side 256 px), their `@2x`
   versions, and `dark_` versions. They are rendered from the SVG files in
   `.github/branding/`, trimmed, with a transparent background.
-- Home Assistant and the Marketplace read `brand/` only for custom
-  integrations, in `custom_components/<domain>/brand/`. For a dashboard card the
-  Marketplace shows its own category icon, and `hacs.json` has no icon key. The
-  folder is ready for the planned native sensor, which is an integration.
+- Home Assistant and the Marketplace read `brand/` only for custom integrations,
+  in `custom_components/<domain>/brand/`. For a dashboard card the Marketplace
+  shows its own category icon, and `hacs.json` has no icon key. The folder is
+  ready for the planned native sensor, which is an integration.
 - The `@2x` filenames break the lowercase-with-underscores rule, because Home
   Assistant requires those names.
 
