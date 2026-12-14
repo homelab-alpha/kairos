@@ -3,6 +3,16 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-14: Hide the Dashboard resource button for the Marketplace
+
+- For a card that the Marketplace manages, the Dashboard resource button is
+  hidden instead of disabled: a disabled Check button looked broken. The row
+  keeps its title and the note "Installed through the Marketplace, which updates
+  this card."
+- The button stays hidden until the first check knows how the card was
+  installed, so it does not show for a moment on a Marketplace install. An error
+  in the check shows the button, so the user can try again.
+
 ## 2026-12-13: No release asset for now
 
 - The Release Manager does not attach `kairos_card.js` to a release. Without an

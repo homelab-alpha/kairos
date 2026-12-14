@@ -88,7 +88,7 @@
  *     (button) Dashboard resource  One smart button, also at the top of the editor (see update_menu): Check (is
  *                              there a newer file?), then Update when there is one (sets the Dashboard Resource to
  *                              <path of the file>?v=<version of that file>), then Reload (saves the card, leaves
- *                              the dashboard edit mode, and reloads the page). Off for a card that the Home
+ *                              the dashboard edit mode, and reloads the page). Hidden for a card that the Home
  *                              Assistant Marketplace installed: the Marketplace updates it.
  */
 
@@ -99,7 +99,7 @@ const PERIOD_KEYS = {
   week: ["t_w", "n_w"],
   month: ["t_m", "n_m"],
 };
-const KAIROS_VERSION = "0.3.0";
+const KAIROS_VERSION = "0.3.1.0";
 /** A Home Assistant entity id: domain and object id, lowercase letters, digits, and underscores. */
 const KAIROS_ENTITY_ID = /^[a-z0-9_]+\.[a-z0-9_]+$/;
 
@@ -5707,7 +5707,7 @@ const KAIROS_ED = {
       cannot_read: "Cannot read {path} (HTTP {status}).",
       no_version: "No card version found in {path}.",
       no_resource: "No dashboard resource for {path}. Add it in Settings > Dashboards > Resources.",
-      managed: "Installed through the Marketplace, which updates this card. This button is not needed.",
+      managed: "Installed through the Marketplace, which updates this card.",
       enter_bands: "Enter auto, or two numbers such as 10, 25.",
       enter_int: "Enter a whole number{range}.",
       enter_num: "Enter a number{range}.",
@@ -5906,7 +5906,7 @@ const KAIROS_ED = {
       cannot_read: "Kan {path} niet lezen (HTTP {status}).",
       no_version: "Geen kaartversie gevonden in {path}.",
       no_resource: "Geen dashboardresource voor {path}. Voeg die toe via Instellingen > Dashboards > Resources.",
-      managed: "Geïnstalleerd via de Marketplace, die deze kaart bijwerkt. Deze knop is niet nodig.",
+      managed: "Geïnstalleerd via de Marketplace, die deze kaart bijwerkt.",
       enter_bands: "Vul auto in, of twee getallen zoals 10, 25.",
       enter_int: "Vul een geheel getal in{range}.",
       enter_num: "Vul een getal in{range}.",
@@ -6149,6 +6149,7 @@ const KAIROS_EDITOR_CSS = `
 .er .abtn{flex:none;min-height:36px;padding:0 16px;border:0;border-radius:18px;background:var(--accent);color:var(--onaccent);
   font:inherit;font-size:var(--t-foot);font-weight:600;cursor:pointer}
 .er .abtn:disabled{opacity:.5;cursor:default}
+.er .abtn[hidden]{display:none}
 .er .abtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .er input::placeholder{color:var(--label2);opacity:.8}
 .er input:focus-visible,.er select:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
@@ -6324,7 +6325,8 @@ class KairosCardEditor extends HTMLElement {
           `aria-describedby="d-${r.k}"><span class="u" aria-hidden="true">${r.u ? esc(r.u) : ""}</span></div>`;
       } else if (r.t === "action") {
         ctl =
-          `<button type="button" class="abtn" data-do="${r.act || r.k}" data-step="check">` +
+          `<button type="button" class="abtn" data-do="${r.act || r.k}" data-step="check"` +
+          `${this._resManaged === false ? "" : " hidden"}>` +
           `${this._u("check")}</button>`;
       } else if (r.t === "list") {
         ctl = `<input type="text" class="wide" data-l="${r.k}" aria-label="${label}" placeholder="sensor.a, sensor.b">`;
@@ -6571,10 +6573,13 @@ class KairosCardEditor extends HTMLElement {
     this._reloadPage(url);
   }
 
-  /** Tells whether the resource is behind the file on the server; the buttons stay usable either way. */
+  /**
+   * Tells whether the resource is behind the file on the server; the buttons stay usable either way. The button stays
+   * hidden until the first check tells that the card was installed by hand (`_resManaged` is then `false`), so it does
+   * not show for a moment on a card that the Marketplace manages.
+   */
   async _checkResource() {
     this._resNote(this._u("checking"));
-    this._resManaged = false;
     try {
       const st = await kairosCheckResource(this._hass);
       this._resManaged = st.managed;
@@ -6587,15 +6592,17 @@ class KairosCardEditor extends HTMLElement {
       this._setStep(st.available ? "update" : "check");
       this._resNote(this._u(st.available ? "update_available" : "up_to_date", { version: st.version }));
     } catch (err) {
-      this._resNote(this._errText(err), true);
+      // An error shows the button, so the user can try again.
+      this._resManaged = false;
       this._syncManaged();
+      this._resNote(this._errText(err), true);
     }
   }
 
-  /** Turns the smart button off when the Marketplace manages the resource (it updates the card itself), else on. */
+  /** Hides the smart button while it is unknown whether the Marketplace manages the resource, and when it does. */
   _syncManaged() {
-    const off = !!this._resManaged;
-    this.shadowRoot.querySelectorAll('[data-do="update_resource"]').forEach((b) => (b.disabled = off));
+    const hide = this._resManaged !== false;
+    this.shadowRoot.querySelectorAll('[data-do="update_resource"]').forEach((b) => (b.hidden = hide));
   }
 
   /** Sets the step of the smart button on every row: `check`, then `update`, then `reload` (like a revolving door). */
