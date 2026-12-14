@@ -3,6 +3,13 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-14: Only releases are offered
+
+- `hacs.json` sets `hide_default_branch` to `true`. The Marketplace and HACS
+  then offer only releases, not a download of `main`. `main` can hold changes
+  that are not released yet, and its `KAIROS_VERSION` does not always match a
+  release.
+
 ## 2026-12-14: Kairos is for the Netherlands
 
 - `hacs.json` sets `country` to `NL`. Kairos stays a card for the Netherlands,
