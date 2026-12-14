@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs: document the source layout and build [a7481ff](https://github.com/homelab-alpha/kairos/commit/a7481ffb75197b0d6401e83417250fea7fc4ab6a) by [@homelab-alpha](https://github.com/homelab-alpha)
 - ci(release): commit the version for prereleases [dbacaef](https://github.com/homelab-alpha/kairos/commit/dbacaefd86acf4e272ec77c7583b8ba1375634e4) by [@homelab-alpha](https://github.com/homelab-alpha)
 - ci(changelog): add a base branch input [b8d0a3a](https://github.com/homelab-alpha/kairos/commit/b8d0a3a17285d79375a09d13b3b94aadff53bc76) by [@homelab-alpha](https://github.com/homelab-alpha)
+- refactor: split the card source into files [40dce84](https://github.com/homelab-alpha/kairos/commit/40dce849abe5c42f727bca9388181de394b7c66d) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(readme): update description and status [ad32c34](https://github.com/homelab-alpha/kairos/commit/ad32c3465b9473c36c66a740719b75baab7d2bf6) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ## [0.3.1] - 2026-12-14
 
