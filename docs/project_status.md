@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-14. Card version: 0.4.0.5.
+Last updated: 2026-12-14. Card version: 0.4.0.
 
 ## State
 
@@ -133,11 +133,16 @@ Done:
   Dashboard resource row shows the Marketplace note without a button. Devices:
   desktop, laptop, tablet, and smartphone. Browsers: Brave, Safari, and Firefox.
 
-## Not verified
+- Version 0.4.0-rc.2 (source split into `src/`, built `dist/kairos_card.js`)
+  installed through the Home Assistant Marketplace as a prerelease (2026-12-14,
+  reported by the maintainer): the Marketplace finds the file in `dist/`, the
+  card and the editor work, and the editor shows v0.4.0-rc.2. Devices: desktop,
+  laptop, tablet, and smartphone. Browsers: Brave, Safari, and Firefox.
+- The Release Manager on GitHub: a prerelease commits its version on
+  `chore/prerelease-<tag>`, tags it, and deletes the branch; Update Changelog
+  with `base` adds the pull requests of an integration branch.
 
-- The built card of v0.4.0 (`dist/kairos_card.js`) in Home Assistant. The split
-  was checked in Chromium: the same code lines, the same prototypes of the card
-  and the editor, the same texts, and the smoke test.
+## Not verified
 
 - Version 0.1.1 was not tested with a screen reader or voice control.
 - Version 0.1.2 was not tested with voice control or with screen readers other
@@ -174,6 +179,6 @@ Done:
 
 ## Next step
 
-Finish v0.4.0: test the built card from `dev/v0.4.0/split-source` in Home
-Assistant, set `KAIROS_VERSION` to `0.4.0`, merge to `main`, and release. After
+Merge `dev/v0.4.0/split-source` to `main` and release v0.4.0. Then bring the
+Release Manager and Update Changelog changes to `homelab-alpha/blueprint`. After
 that, continue with ENTSO-E and additional endpoints.

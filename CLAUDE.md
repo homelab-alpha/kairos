@@ -100,6 +100,10 @@ These come from the repository blueprint and are mandatory.
   to that branch (for example `dev/v0.4.0/split-source`), so the pull requests
   merged into it are in the notes. The Release Manager commits the version of a
   prerelease too, so the card shows it (for example `0.4.0-rc.1`).
+- Release Manager bump: the first prerelease of a version uses the bump of that
+  version (`minor` for `v0.4.0-rc.1`); the next prerelease of the same version
+  uses `testing` (`v0.4.0-rc.2`). `minor` after an open prerelease counts from
+  that prerelease and gives the next version (`v0.5.0-rc.1`).
 - The Update Copyright Year workflow (`copyright_year.yml`) sets the copyright
   year of the owner (NOTICE, LICENSE, README) to the current year on 1 January.
   Do not update that year by hand.

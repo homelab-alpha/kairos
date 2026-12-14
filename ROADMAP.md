@@ -96,7 +96,7 @@ Home Assistant still loads one file.
 - [x] Split the card and editor classes into mixins by topic.
 - [x] Set the version in `src/` and build again in the Release Manager.
 - [x] Document the source layout and the build.
-- [ ] Verify the built card in Home Assistant.
+- [x] Verify the built card in Home Assistant.
 - [ ] Publish release `v0.4.0`.
 
 ### v0.x.0 — Sources and Stabilization
