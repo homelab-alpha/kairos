@@ -3,8 +3,9 @@ name: 🧹 Lint Pull Request
 
 # Runs npm run lint on the files that a pull request to main or to a dev/** integration branch changes:
 # Prettier, textlint terminology, and merge conflict markers, with the same configuration as Super Linter.
-# First it installs the dev tooling with npm ci and checks it with npm audit and npm audit signatures. The
-# full Super Linter runs on main after the merge (lint_repository.yml).
+# First it installs the dev tooling with npm ci and checks it with npm audit and npm audit signatures, and
+# checks that dist/kairos_card.js matches src/ (.github/scripts/build.py --check). The full Super Linter runs
+# on main after the merge (lint_repository.yml).
 
 on:
   pull_request:
@@ -71,6 +72,14 @@ jobs:
           echo "::group::🔏 npm audit signatures"
           npm audit signatures
           echo "::endgroup::"
+
+      - name: 🏗️ Check that dist is up to date
+        run: |
+          set -Eeuo pipefail
+          if ! python3 .github/scripts/build.py --check; then
+            echo "::error title=Build::❌ dist/kairos_card.js does not match src/. Run 'npm run build' and commit the result."
+            exit 1
+          fi
 
       - name: 🧹 Run lint
         id: lint

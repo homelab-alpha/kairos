@@ -28,8 +28,10 @@ Shared permissions are in `.claude/settings.json`. Personal overrides go in
 ## Work flow
 
 1. Branch from `main`: `git switch -c feat/short-description`.
-2. Change the card. Bump `KAIROS_VERSION` (on a `dev/` branch the fourth number,
-   for example `0.2.5.1`; the final version has three numbers).
+2. Change the card in `src/`. Bump `KAIROS_VERSION` in `src/core/base.js` (on a
+   `dev/` branch the fourth number, for example `0.2.5.1`; the final version has
+   three numbers). Run `npm run build` and commit `dist/kairos_card.js` with the
+   change in `src/`.
 3. Write the pull request title as a conventional commit. Update Changelog makes
    the `[Unreleased]` entry from it after the merge.
 4. Run `npm run test:smoke` and Super Linter (see below).
@@ -37,9 +39,9 @@ Shared permissions are in `.claude/settings.json`. Personal overrides go in
 
 ## Try the card in Home Assistant
 
-Copy `kairos_card.js` to `/config/www/` and add the resource
-`/local/kairos_card.js?v=<version>` as a JavaScript module. Change the `v`
-parameter after each change, or the browser keeps the old file. The card is
+Run `npm run build`, copy `dist/kairos_card.js` to `/config/www/`, and add the
+resource `/local/kairos_card.js?v=<version>` as a JavaScript module. Change the
+`v` parameter after each change, or the browser keeps the old file. The card is
 installed by hand.
 
 ## Linting
@@ -85,7 +87,10 @@ Manager, Run workflow). Before the first run:
   Settings, Actions, General, Workflow permissions. It is off by default, and
   without it the workflow cannot open the changelog pull request.
 - Check that `[Unreleased]` in `CHANGELOG.md` has the changes of the release.
-  Update Changelog adds them every 8 hours; start it by hand first when needed.
+  Update Changelog adds them every 8 hours. Start it by hand before every
+  release and prerelease. For a prerelease from an integration branch, set its
+  input `base` to that branch: it then reads the pull requests merged into that
+  branch and writes to its `CHANGELOG.md`.
 
 How it works:
 
@@ -97,10 +102,13 @@ How it works:
    keeps an empty `[Unreleased]` above it, and uses that text as the release
    notes. When `[Unreleased]` is empty, it uses the commit list instead.
 4. For release type `release`, it makes one commit with the changelog, the
-   package version, and `KAIROS_VERSION` in `kairos_card.js` on
-   `chore/changelog-<tag>`, and opens a pull request for it.
-5. It publishes the release, tagged on that commit (a prerelease for `alpha`,
-   `beta`, and `rc` makes no commit), and posts an announcement.
+   package version, `KAIROS_VERSION` in `src/core/base.js`, and the built
+   `dist/kairos_card.js` on `chore/changelog-<tag>`, and opens a pull request
+   for it. A prerelease (`alpha`, `beta`, or `rc`) makes a commit with only the
+   version files on the temporary branch `chore/prerelease-<tag>`, so the card
+   shows the version of the prerelease (for example `0.4.0-rc.1`). The changelog
+   does not change, and the branch is deleted after the release.
+5. It publishes the release, tagged on that commit, and posts an announcement.
 6. Merge the changelog pull request after the release is published.
 
 If the changelog pull request cannot be created, the release is still published.

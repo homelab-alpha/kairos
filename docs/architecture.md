@@ -1,12 +1,37 @@
 # Architecture
 
-How `kairos_card.js` works. Names are the ones used in the code.
+How the card works. Names are the ones used in the code.
 
 ## Overview
 
-One file defines two custom elements: `kairos-card` and `kairos-card-editor`.
+The card defines two custom elements: `kairos-card` and `kairos-card-editor`.
 Both render into a Shadow DOM. The chart is hand-written SVG. There are no
-dependencies.
+runtime dependencies.
+
+## Source and build
+
+- The source is in `src/`: plain scripts without `import` or `export` that share
+  one scope. `.github/scripts/build.py` joins them in the order of
+  `src/build_order.txt` into `dist/kairos_card.js`, the file that Home Assistant
+  loads. Each part starts with a comment `// --- src/<path> ---`, so a line in
+  the built file leads back to its source file.
+- Load order: `core/` (version, constants, helpers), `api/resources.js`,
+  `core/shared.js`, `i18n/<language>/card.js` and `i18n/card.js`, `assets/`,
+  `core/helpers.js`, `styles/card_css.js`, `card/` with `card/assemble.js`, the
+  editor texts, `editor/` with `editor/assemble.js`, and `register.js` last. A
+  file may use a name of a later file inside a function, but not while it is
+  loaded.
+- `KairosCard` is defined in `card/kairos_card.js` (constructor, card API,
+  timers, shell). Its other methods are in mixin classes, one per topic:
+  `format`, `settings`, `update`, `controls`, `dates`, `api/history`, `ranges`,
+  `calendar`, `model`, `render`, `chart`, `selection`, `input`, and `zoom`.
+  `card/assemble.js` copies them onto `KairosCard.prototype` with `kairosMix`
+  (`core/helpers.js`), which throws when a name already exists.
+- `KairosCardEditor` is split the same way: `editor/kairos_card_editor.js`,
+  `form_build.js`, `form_sync.js`, and `resource_update.js`, added in
+  `editor/assemble.js`.
+- Texts: `KAIROS_I18N` (card) and `KAIROS_ED` (editor) are put together from
+  `src/i18n/en/` and `src/i18n/nl/`.
 
 ## Data
 

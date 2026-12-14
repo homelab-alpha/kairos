@@ -10,6 +10,8 @@
     "url": "git+https://github.com/homelab-alpha/kairos.git"
   },
   "scripts": {
+    "build": "python3 .github/scripts/build.py",
+    "build:check": "python3 .github/scripts/build.py --check",
     "lint": "bash .github/scripts/lint.sh",
     "lint:fix": "bash .github/scripts/lint.sh --fix",
     "test:smoke": "node tests/smoke.cjs"

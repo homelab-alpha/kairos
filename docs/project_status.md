@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-14. Card version: 0.3.1.
+Last updated: 2026-12-14. Card version: 0.4.0.
 
 ## State
 
@@ -30,6 +30,11 @@ Done:
   Assistant 2026.12.2), the HACS Validation workflow, the Dashboard resource
   button that is hidden for a Marketplace install, and the installation through
   the Marketplace in `README.md`.
+- Source in files (v0.4.0, on the integration branch `dev/v0.4.0/split-source`):
+  `src/` with core, api, i18n per language, assets, styles, the card and editor
+  split into mixins, and `.github/scripts/build.py`, which builds the committed
+  `dist/kairos_card.js`. CI checks that `dist/` matches `src/`; the Release
+  Manager sets the version in `src/` and builds.
 
 ## Verified
 
@@ -128,6 +133,15 @@ Done:
   Dashboard resource row shows the Marketplace note without a button. Devices:
   desktop, laptop, tablet, and smartphone. Browsers: Brave, Safari, and Firefox.
 
+- Version 0.4.0-rc.2 (source split into `src/`, built `dist/kairos_card.js`)
+  installed through the Home Assistant Marketplace as a prerelease (2026-12-14,
+  reported by the maintainer): the Marketplace finds the file in `dist/`, the
+  card and the editor work, and the editor shows v0.4.0-rc.2. Devices: desktop,
+  laptop, tablet, and smartphone. Browsers: Brave, Safari, and Firefox.
+- The Release Manager on GitHub: a prerelease commits its version on
+  `chore/prerelease-<tag>`, tags it, and deletes the branch; Update Changelog
+  with `base` adds the pull requests of an integration branch.
+
 ## Not verified
 
 - Version 0.1.1 was not tested with a screen reader or voice control.
@@ -153,7 +167,7 @@ Done:
   users with the first release after `v0.3.1`.
 - The README logo is hard to read in the Marketplace: it ignores the
   `prefers-color-scheme` source and shows the light logo on a dark background.
-- Decide later whether the Release Manager attaches `kairos_card.js` as a
+- Decide later whether the Release Manager attaches `dist/kairos_card.js` as a
   release asset (see `docs/decisions.md`, 2026-12-13).
 
 - Read ENTSO-E data (and its credentials) in the card; `source` only brands the
@@ -165,5 +179,6 @@ Done:
 
 ## Next step
 
-Submit Kairos to the HACS catalog. After that, continue with ENTSO-E and
-additional endpoints.
+Merge `dev/v0.4.0/split-source` to `main` and release v0.4.0. Then bring the
+Release Manager and Update Changelog changes to `homelab-alpha/blueprint`. After
+that, continue with ENTSO-E and additional endpoints.

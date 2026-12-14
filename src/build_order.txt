@@ -1,0 +1,42 @@
+# Source files of the card, in build order. .github/scripts/build.py joins them
+# into dist/kairos_card.js. Paths are relative to src/. Every *.js file in src/
+# must be listed exactly once. A file may use a top-level name from a later file
+# inside a function, but not while the file itself is loaded.
+
+core/base.js
+api/resources.js
+core/shared.js
+i18n/en/card.js
+i18n/nl/card.js
+i18n/card.js
+assets/icons.js
+assets/marks.js
+core/helpers.js
+styles/card_css.js
+card/kairos_card.js
+card/format.js
+card/settings.js
+card/update.js
+card/controls.js
+card/dates.js
+api/history.js
+card/ranges.js
+card/calendar.js
+card/model.js
+card/render.js
+card/chart.js
+card/selection.js
+card/input.js
+card/zoom.js
+card/assemble.js
+i18n/en/editor.js
+i18n/nl/editor.js
+i18n/editor.js
+editor/form.js
+styles/editor_css.js
+editor/kairos_card_editor.js
+editor/form_build.js
+editor/form_sync.js
+editor/resource_update.js
+editor/assemble.js
+register.js
