@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-15. Card version: 0.5.0-rc.1.
+Last updated: 2026-12-15. Card version: 0.5.0.
 
 ## State
 
@@ -9,8 +9,8 @@ below 1.0.0 may change options and behavior without a migration path. This
 repository starts with a clean history. The first release, `v0.1.0`, was
 published on 2026-10-27 with the Release Manager. Release `v0.3.0` (2026-12-13)
 is the first that installs through the Home Assistant Marketplace. Release
-`v0.4.0` has the source in files. The latest prerelease, `v0.5.0-rc.1`, was
-published on 2026-12-15.
+`v0.4.0` has the source in files. The latest release, `v0.5.0`, was published on
+2026-12-15, after the prerelease `v0.5.0-rc.1`.
 
 Done:
 
@@ -36,8 +36,8 @@ Done:
   split into mixins, and `.github/scripts/build.py`, which builds the committed
   `dist/kairos_card.js`. CI checks that `dist/` matches `src/`; the Release
   Manager sets the version in `src/` and builds.
-- ENTSO-E removed (v0.5.0-rc.1): out of scope, and the `entsoe` header source is
-  gone (see `docs/decisions.md`, 2026-12-15).
+- ENTSO-E removed (v0.5.0): out of scope, and the `entsoe` header source is gone
+  (see `docs/decisions.md`, 2026-12-15).
 
 ## Verified
 
@@ -169,12 +169,13 @@ Done:
   Marketplace, with version 1.0.0 (see `ROADMAP.md`). The maintainer opens that
   pull request from a personal account. Until then, users add the repository by
   link.
-- `hacs.json` with `country` (`NL`) and `hide_default_branch` (#144) reaches
-  users with the first release after `v0.3.1`.
 - The README logo is hard to read in the Marketplace: it ignores the
   `prefers-color-scheme` source and shows the light logo on a dark background.
 - `brand/` has the Home Assistant brand images. Check whether the Marketplace
   shows them for the card; it does not yet (home-assistant/core#193324).
+- The release announcement that the Release Manager posts in GitHub Discussions
+  does not follow `.github/DISCUSSION_TEMPLATE/announcements.yml` (fields and
+  labels). The announcement of `v0.5.0` was posted by hand with the form.
 - Decide later whether the Release Manager attaches `dist/kairos_card.js` as a
   release asset (see `docs/decisions.md`, 2026-12-13).
 
@@ -185,7 +186,6 @@ Done:
 
 ## Next step
 
-Publish `v0.5.0` with the Release Manager (bump `testing`, release type
-`release`). Bring the Release Manager and Update Changelog changes to
+Bring the Release Manager and Update Changelog changes to
 `homelab-alpha/blueprint`. Then continue with additional endpoints. ENTSO-E is
 out of scope (see `docs/decisions.md`, 2026-12-15).

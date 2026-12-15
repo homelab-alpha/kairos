@@ -23,8 +23,9 @@ or new milestones are defined.
       2. [v0.2.0 — Verification](#v020--verification)
       3. [v0.3.0 — Home Assistant Marketplace](#v030--home-assistant-marketplace)
       4. [v0.4.0 — Source in Files](#v040--source-in-files)
-      5. [v0.x.0 — Sources and Stabilization](#v0x0--sources-and-stabilization)
-      6. [v1.0.0 — First Stable Release](#v100--first-stable-release)
+      5. [v0.5.0 — ENTSO-E Out of Scope](#v050--entso-e-out-of-scope)
+      6. [v0.x.0 — Sources and Stabilization](#v0x0--sources-and-stabilization)
+      7. [v1.0.0 — First Stable Release](#v100--first-stable-release)
    4. [Backlog](#backlog)
    5. [Out of Scope](#out-of-scope)
    6. [Contributing to the Roadmap](#contributing-to-the-roadmap)
@@ -52,7 +53,7 @@ follows the Apple Human Interface Guidelines.
 | Repository and CI          | ✅ Complete    |
 | Automated tests            | 🔄 In progress |
 | Home Assistant Marketplace | ✅ Complete    |
-| Source in files            | 🔄 In progress |
+| Source in files            | ✅ Complete    |
 | More price sources         | ⏳ Planned     |
 | First stable release       | ⏳ Planned     |
 
@@ -97,7 +98,17 @@ Home Assistant still loads one file.
 - [x] Set the version in `src/` and build again in the Release Manager.
 - [x] Document the source layout and the build.
 - [x] Verify the built card in Home Assistant.
-- [ ] Publish release `v0.4.0`.
+- [x] Publish release `v0.4.0`.
+
+### v0.5.0 — ENTSO-E Out of Scope
+
+**Goal:** Decide on ENTSO-E as a source.
+
+- [x] Review the ENTSO-E Transparency Platform rules: tokens, rate limits, and
+      re-use of the data.
+- [x] Mark ENTSO-E as out of scope and remove the `entsoe` header source.
+- [x] Verify the release candidate in Home Assistant.
+- [x] Publish release `v0.5.0`.
 
 ### v0.x.0 — Sources and Stabilization
 

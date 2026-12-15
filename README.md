@@ -218,7 +218,7 @@ Period and calendar menu:
 > contributions are very welcome.
 
 Verified so far: the card in Chromium with a mocked Home Assistant, and version
-0.4.0-rc.2 installed through the Home Assistant Marketplace on a desktop, a
+0.5.0-rc.1 installed through the Home Assistant Marketplace on a desktop, a
 laptop, a tablet, and a smartphone, in Brave, Safari, and Firefox, reported by
 the maintainer. See [`docs/project_status.md`](./docs/project_status.md) for the
 current state and open items.
