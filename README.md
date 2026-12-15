@@ -631,6 +631,7 @@ kairos/
 │   │   ├── security.md                          # Security policy
 │   │   └── tests.md                             # Testing policy
 │   ├── scripts/                                 # Repository tooling (not project code)
+│   │   ├── announcement_body.py                 # Builds a release announcement from the form
 │   │   ├── build.py                             # Builds dist/kairos_card.js from src/
 │   │   ├── copyright_year.py                    # Sets the copyright year of the owner to this year
 │   │   ├── generate_badges.py                   # Renders the README badges as SVG files
