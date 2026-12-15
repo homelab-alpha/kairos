@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(readme): show a logo that follows the theme [8e418aa](https://github.com/homelab-alpha/kairos/commit/8e418aaabc4226a8b42b30dae045dedc4960c2e2) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs(readme): show the logo as a Markdown image [aff7652](https://github.com/homelab-alpha/kairos/commit/aff7652bbb13c4a0b1068070991b886d17edeaab) by [@homelab-alpha](https://github.com/homelab-alpha)
 - revert(readme): restore the picture logo [bd5749a](https://github.com/homelab-alpha/kairos/commit/bd5749ae2733be275b0afa33b428d0b7ea9ade6b) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs(status): add v0.5.0-rc.1 [b698f6e](https://github.com/homelab-alpha/kairos/commit/b698f6e0b9546b8d2911ac965f73f0538824d69e) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Fixed
 
