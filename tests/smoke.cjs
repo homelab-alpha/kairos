@@ -484,12 +484,6 @@ async function testSource() {
     np.title === "Nord Pool \u00B7 Day-Ahead Market" && np.mark && !np.custom,
     JSON.stringify(np),
   );
-  const en = await header({ source: "entsoe" });
-  check(
-    "source entsoe: title and mark",
-    en.title === "ENTSO-E \u00B7 Day-Ahead Market" && en.mark && !en.custom,
-    JSON.stringify(en),
-  );
   const own = await header({ title: "My prices", icon: false });
   check(
     "custom: own title wins and icon false hides the logo",
@@ -523,7 +517,9 @@ async function testSource() {
     }, config);
   check(
     "source must be a known source",
-    (await rejects({ source: "other" })) && !(await rejects({ source: "entsoe" })),
+    (await rejects({ source: "other" })) &&
+      (await rejects({ source: "entsoe" })) &&
+      !(await rejects({ source: "nord_pool" })),
   );
   await c.browser.close();
 }
@@ -534,8 +530,6 @@ async function testSourceFields() {
   const shown = (k) =>
     page.evaluate((k) => window.ed.shadowRoot.querySelector(`[data-row="${k}"]`).style.display !== "none", k);
   check("title and icon are hidden for nord_pool", !(await shown("title")) && !(await shown("icon")));
-  await page.evaluate(() => window.ed._set("source", "entsoe"));
-  check("title and icon are hidden for entsoe", !(await shown("title")) && !(await shown("icon")));
   await page.evaluate(() => window.ed._set("source", "custom"));
   check("title and icon are shown for custom", (await shown("title")) && (await shown("icon")));
   check("source is still shown", await shown("source"));

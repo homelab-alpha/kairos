@@ -150,7 +150,7 @@ The following are explicitly **not** planned for this project:
 - ENTSO-E as a data source. The Transparency Platform needs a personal API token
   for every user, its day-ahead prices may not be shared again, and reading them
   safely needs a separate Home Assistant integration that this project does not
-  build. The `source: entsoe` option only sets the title and logo of the header.
+  build.
 
 ## Contributing to the Roadmap
 
