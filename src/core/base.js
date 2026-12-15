@@ -20,7 +20,7 @@
  *     history_quarter_days     Days back (0-10) that show quarter-hour prices from the recorded states of the history
  *                              entity (needs the recorder to keep that many days); older days show hourly averages.
  *   Header
- *     source                   custom (default) | nord_pool | entsoe. The last two show their own title and logo.
+ *     source                   custom (default) | nord_pool. nord_pool shows its own title and logo.
  *     show_header, title, icon Card title ({day} placeholder, default `Kairos`) and an `ha-icon` (default the Kairos
  *                              logo; false for none). Only the custom source uses them; the other sources ignore
  *                              them. The editor hides them for those.
@@ -99,7 +99,7 @@ const PERIOD_KEYS = {
   week: ["t_w", "n_w"],
   month: ["t_m", "n_m"],
 };
-const KAIROS_VERSION = "0.4.0";
+const KAIROS_VERSION = "0.4.1";
 /** A Home Assistant entity id: domain and object id, lowercase letters, digits, and underscores. */
 const KAIROS_ENTITY_ID = /^[a-z0-9_]+\.[a-z0-9_]+$/;
 

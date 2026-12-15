@@ -295,9 +295,9 @@ What the card depends on, and what it must never depend on.
   fetch from the internet.
 - A missing or unavailable sensor shows a clear status message, not a broken
   chart.
-- New sources (for example ENTSO-E) must deliver the same slot structure, so the
-  views and ranges work unchanged. The default header is the Kairos logo and
-  title; a source shows its own title and logo only when `source` is set.
+- New sources must deliver the same slot structure, so the views and ranges work
+  unchanged. The default header is the Kairos logo and title; a source shows its
+  own title and logo only when `source` is set.
 - No external fonts, images, icon sets, or scripts. Everything ships in the one
   built file, `dist/kairos_card.js`.
 

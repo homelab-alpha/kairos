@@ -149,7 +149,6 @@ const KAIROS_ED_NL = {
     kiosk: "Kiosk",
     custom: "Aangepast",
     nord_pool: "Nord Pool",
-    entsoe: "ENTSO-E",
     sliders: "Schuifregelaars",
     gear: "Tandwiel",
     pencil: "Potlood",

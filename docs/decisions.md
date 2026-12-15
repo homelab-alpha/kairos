@@ -3,6 +3,19 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-15: ENTSO-E is out of scope
+
+- Kairos does not read data from the ENTSO-E Transparency Platform. It is
+  removed from the roadmap and listed under Out of Scope.
+- Reasons: every user needs a personal API token, requested by email. Day-ahead
+  prices (article 12.1.D) are not on the list of data available for free re-use,
+  so Kairos may not host, cache, or share them. A token in the card
+  configuration is visible to every dashboard user. Reading the data safely
+  needs a Home Assistant integration, and this project does not build or
+  maintain one.
+- The `entsoe` source, its title, and its mark are removed from the card. A
+  configuration with `source: entsoe` is no longer valid.
+
 ## 2026-12-14: Brand images in brand/
 
 - `brand/` in the root holds the brand images in the format of Home Assistant
@@ -256,13 +269,12 @@ code. The sections under "Foundations" describe how the project works today.
   and the title `Kairos`. `title` and `icon` belong to the custom source and
   override them; the other sources show their own title and logo and ignore both
   options (the editor hides the rows).
-- `source` (`custom`, `nord_pool`, `entsoe`) picks the title and logo. The marks
-  of Nord Pool and ENTSO-E are drawn as inline SVG. `KAIROS_SOURCES` is the
-  place for source specific settings. When a source needs a username, password,
-  or API key, list those fields there and show them in the editor for the
-  selected source. Keys in a dashboard configuration are visible to everyone who
-  can edit the dashboard, so prefer a Home Assistant secret or the integration
-  itself.
+- `source` (`custom`, `nord_pool`) picks the title and logo. The mark of Nord
+  Pool is drawn as inline SVG. `KAIROS_SOURCES` is the place for source specific
+  settings. When a source needs a username, password, or API key, list those
+  fields there and show them in the editor for the selected source. Keys in a
+  dashboard configuration are visible to everyone who can edit the dashboard, so
+  prefer a Home Assistant secret or the integration itself.
 - Display mode per device type: `display_mode_desktop` (mouse),
   `display_mode_touch` (tablet and smartphone), and `display_mode_kiosk`. The
   first two offer `auto`, `compact`, and `regular`; the kiosk offers all five

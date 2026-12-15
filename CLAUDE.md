@@ -15,8 +15,8 @@ source is in `src/`; `.github/scripts/build.py` joins it into
   `today` and `tomorrow` (15-minute slots, EUR/kWh).
 - History sensor: `sensor.nord_pool_the_netherlands_current_price` (recorder
   statistics and the history WebSocket).
-- Planned: more endpoints and ENTSO-E. The default header (source `custom`)
-  shows the Kairos logo and the title `Kairos`.
+- Planned: more endpoints; ENTSO-E is out of scope. The default header (source
+  `custom`) shows the Kairos logo and the title `Kairos`.
 
 The brand (name, slogan, logo, colors) is in `.github/branding/brand_guide.md`.
 

@@ -76,7 +76,6 @@ function kairosPeriodsFor(day) {
 const KAIROS_SOURCES = {
   custom: { title: "Kairos" },
   nord_pool: { title: "Nord Pool \u00B7 Day-Ahead Market" },
-  entsoe: { title: "ENTSO-E \u00B7 Day-Ahead Market" },
 };
 
 /** Default configuration, in the order of the visual editor; the header comment describes every option. */

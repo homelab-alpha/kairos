@@ -145,7 +145,6 @@ const KAIROS_ED_EN = {
     kiosk: "Kiosk",
     custom: "Custom",
     nord_pool: "Nord Pool",
-    entsoe: "ENTSO-E",
     sliders: "Sliders",
     gear: "Gear",
     pencil: "Pencil",

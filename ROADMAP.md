@@ -104,7 +104,7 @@ Home Assistant still loads one file.
 **Goal:** More price sources and a stable option set.
 
 - [x] A logo per source.
-- [ ] Support more endpoints and ENTSO-E.
+- [ ] Support more endpoints.
 - [ ] Add a changelog entry and a test for every fixed bug.
 
 ### v1.0.0 — First Stable Release
@@ -133,9 +133,6 @@ milestone. Community feedback on priority is welcome via
   exposes the blocks and whether the current quarter is in one; switching
   devices stays in the user's own automations (see
   [Out of Scope](#out-of-scope)).
-- ENTSO-E as a source: reading ENTSO-E data with a username, password, or API
-  key. The card only reads sensors today (see [Out of Scope](#out-of-scope)), so
-  reading data needs a decision first.
 - Attach `dist/kairos_card.js` as an asset to every release with the Release
   Manager. The Marketplace then installs the asset instead of the file in
   `dist/` at the tag, and a manual install no longer needs the source code
@@ -150,6 +147,10 @@ The following are explicitly **not** planned for this project:
 
 - A backend or integration that fetches prices; the card only reads sensors.
 - Controlling devices or automations based on prices.
+- ENTSO-E as a data source. The Transparency Platform needs a personal API token
+  for every user, its day-ahead prices may not be shared again, and reading them
+  safely needs a separate Home Assistant integration that this project does not
+  build.
 
 ## Contributing to the Roadmap
 
