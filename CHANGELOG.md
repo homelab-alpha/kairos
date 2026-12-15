@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking Changes
+
+- refactor!: remove the ENTSO-E source [1f15d88](https://github.com/homelab-alpha/kairos/commit/1f15d88e3f320c4b03f66db00ea2380853aeffaf) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ### Added
 
 - feat(changelog): skip integration branch merges [54e8f80](https://github.com/homelab-alpha/kairos/commit/54e8f80f1cf78b46de129d1731c071f655cc0d88) by [@homelab-alpha](https://github.com/homelab-alpha)
