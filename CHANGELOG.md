@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-15
+
 ### Breaking Changes
 
 - refactor!: remove the ENTSO-E source [1f15d88](https://github.com/homelab-alpha/kairos/commit/1f15d88e3f320c4b03f66db00ea2380853aeffaf) by [@homelab-alpha](https://github.com/homelab-alpha)
