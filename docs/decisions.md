@@ -3,6 +3,19 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-15: ENTSO-E is out of scope
+
+- Kairos does not read data from the ENTSO-E Transparency Platform. It is
+  removed from the roadmap and listed under Out of Scope.
+- Reasons: every user needs a personal API token, requested by email. Day-ahead
+  prices (article 12.1.D) are not on the list of data available for free re-use,
+  so Kairos may not host, cache, or share them. A token in the card
+  configuration is visible to every dashboard user. Reading the data safely
+  needs a Home Assistant integration, and this project does not build or
+  maintain one.
+- The `source: entsoe` option stays. It only sets the title and logo of the
+  header, for users who read ENTSO-E prices through another integration.
+
 ## 2026-12-14: Brand images in brand/
 
 - `brand/` in the root holds the brand images in the format of Home Assistant

@@ -88,8 +88,7 @@ shows when electricity is cheapest, so you can charge your EV or your home
 battery at the right moment, for a better price.
 
 The card reads the Nord Pool integration (Netherlands) with 15-minute prices.
-Kairos is made for the Netherlands; ENTSO-E is planned as a second source for
-the Dutch prices.
+Kairos is made for the Netherlands.
 
 ## Features
 
@@ -445,9 +444,9 @@ Booleans are `true` or `false`. A wrong value shows a configuration error.
 The default titles are `Kairos` (`custom`, with the Kairos logo),
 `Nord Pool · Day-Ahead Market`, and `ENTSO-E · Day-Ahead Market`. Only the
 `custom` source uses your own `title` and `icon`; the other sources ignore them,
-and the editor hides those two options. For now `source` only sets the title and
-the logo; the card still reads the sensors you configure. Reading ENTSO-E data
-is planned.
+and the editor hides those two options. `source` only sets the title and the
+logo; the card reads the sensors you configure. Reading ENTSO-E data is out of
+scope (see `ROADMAP.md`).
 
 #### Data and view
 

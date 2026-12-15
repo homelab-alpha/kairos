@@ -172,8 +172,6 @@ Done:
 - Decide later whether the Release Manager attaches `dist/kairos_card.js` as a
   release asset (see `docs/decisions.md`, 2026-12-13).
 
-- Read ENTSO-E data (and its credentials) in the card; `source` only brands the
-  header today.
 - Native Home Assistant sensor with the cheapest time blocks, for automations
   such as charging a home battery (see `ROADMAP.md` backlog). The card cannot do
   this itself: it only runs while a dashboard is open.
@@ -183,4 +181,5 @@ Done:
 
 Merge `dev/v0.4.0/split-source` to `main` and release v0.4.0. Then bring the
 Release Manager and Update Changelog changes to `homelab-alpha/blueprint`. After
-that, continue with ENTSO-E and additional endpoints.
+that, continue with additional endpoints. ENTSO-E is out of scope (see
+`docs/decisions.md`, 2026-12-15).
