@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-14. Card version: 0.4.0.
+Last updated: 2026-12-15. Card version: 0.5.0-rc.1.
 
 ## State
 
@@ -8,8 +8,9 @@ The card is feature complete for the Nord Pool Netherlands source. Versions
 below 1.0.0 may change options and behavior without a migration path. This
 repository starts with a clean history. The first release, `v0.1.0`, was
 published on 2026-10-27 with the Release Manager. Release `v0.3.0` (2026-12-13)
-is the first that installs through the Home Assistant Marketplace. The latest
-release, `v0.3.1`, was published on 2026-12-14.
+is the first that installs through the Home Assistant Marketplace. Release
+`v0.4.0` has the source in files. The latest prerelease, `v0.5.0-rc.1`, was
+published on 2026-12-15.
 
 Done:
 
@@ -35,6 +36,8 @@ Done:
   split into mixins, and `.github/scripts/build.py`, which builds the committed
   `dist/kairos_card.js`. CI checks that `dist/` matches `src/`; the Release
   Manager sets the version in `src/` and builds.
+- ENTSO-E removed (v0.5.0-rc.1): out of scope, and the `entsoe` header source is
+  gone (see `docs/decisions.md`, 2026-12-15).
 
 ## Verified
 
@@ -138,6 +141,9 @@ Done:
   reported by the maintainer): the Marketplace finds the file in `dist/`, the
   card and the editor work, and the editor shows v0.4.0-rc.2. Devices: desktop,
   laptop, tablet, and smartphone. Browsers: Brave, Safari, and Firefox.
+- `v0.5.0-rc.1` in Home Assistant, reported by the maintainer: the editor shows
+  the version, and the source list has only Custom and Nord Pool. Devices:
+  desktop, laptop, tablet, and smartphone. Browsers: Brave, Safari, and Firefox.
 - The Release Manager on GitHub: a prerelease commits its version on
   `chore/prerelease-<tag>`, tags it, and deletes the branch; Update Changelog
   with `base` adds the pull requests of an integration branch.
@@ -179,7 +185,7 @@ Done:
 
 ## Next step
 
-Merge `dev/v0.4.0/split-source` to `main` and release v0.4.0. Then bring the
-Release Manager and Update Changelog changes to `homelab-alpha/blueprint`. After
-that, continue with additional endpoints. ENTSO-E is out of scope (see
-`docs/decisions.md`, 2026-12-15).
+Publish `v0.5.0` with the Release Manager (bump `testing`, release type
+`release`). Bring the Release Manager and Update Changelog changes to
+`homelab-alpha/blueprint`. Then continue with additional endpoints. ENTSO-E is
+out of scope (see `docs/decisions.md`, 2026-12-15).
