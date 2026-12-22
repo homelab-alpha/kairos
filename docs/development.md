@@ -12,7 +12,7 @@ npx playwright install chromium
 npm run test:smoke
 ```
 
-Requirements: Git, Node.js 24 (LTS).
+Requirements: Git, Node.js 26 (LTS).
 
 ## Continue with Claude Code
 
@@ -128,7 +128,7 @@ The dev tooling comes from npm, so the install is locked down:
   `package-lock.json` holds the integrity hash of each package. Always install
   with `npm ci`, which fails when the lockfile and `package.json` disagree. Use
   `npm install` only to add or update a package, and review the lockfile diff.
-- `engine-strict=true` and `engines` keep installs on Node.js 24.
+- `engine-strict=true` and `engines` keep installs on Node.js 26.
 - The pull request lint runs `npm audit --audit-level=high` and
   `npm audit signatures`, which checks the registry signatures.
 - Renovate opens a pull request for a new release at once, but its check stays
