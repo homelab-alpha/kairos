@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - docs: update the status for v0.5.0 [e1c0331](https://github.com/homelab-alpha/kairos/commit/e1c033127402908a0216c24e0be9b74e20cad35f) by [@homelab-alpha](https://github.com/homelab-alpha)
+- build(node): move dev tooling to Node.js 26 LTS [d628354](https://github.com/homelab-alpha/kairos/commit/d6283542de9e90fe1b061b75be32388eb6161735) by [@homelab-alpha](https://github.com/homelab-alpha)
+
+### Fixed
+
+- fix(renovate): prevent broken npm lockfiles [6c01deb](https://github.com/homelab-alpha/kairos/commit/6c01debedb4d71934a09a0e114dbabf6e845316f) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ## [0.5.0] - 2026-12-15
 
