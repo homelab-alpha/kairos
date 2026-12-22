@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-22
+
 ### Added
 
 - feat(release): post the announcement as a form [9111143](https://github.com/homelab-alpha/kairos/commit/9111143d83b174b62d8374ca5159cb61526c4cfb) by [@homelab-alpha](https://github.com/homelab-alpha)
