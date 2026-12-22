@@ -3,6 +3,17 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-22: Renovate waits for the release age and installs twice
+
+- `internalChecksFilter` is `strict`: Renovate proposes the newest version that
+  is at least 3 days old and opens no pull request before that. This replaces
+  `none` of 2026-11-17. With `none`, Renovate proposed younger releases while it
+  asked npm for older ones only, so the first lockfile update failed. Security
+  updates do not wait.
+- `postUpdateOptions` has `npmInstallTwice`: a Renovate pull request missed
+  packages of the npm `overrides` in `package-lock.json`, and `npm ci` failed. A
+  second `npm install` completed the lockfile.
+
 ## 2026-12-15: ENTSO-E is out of scope
 
 - Kairos does not read data from the ENTSO-E Transparency Platform. It is
