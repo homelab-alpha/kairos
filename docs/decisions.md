@@ -402,8 +402,8 @@ code. The sections under "Foundations" describe how the project works today.
 
 ### Dependencies
 
-- Node.js 24 LTS (`engines` is `^24.22.1`, and CI reads it). Renovate keeps
-  Node.js on major version 24; the project moves to 26 when it becomes LTS.
+- Node.js 26 LTS (`engines` is `^26.15.1`, and CI reads it). Renovate keeps
+  Node.js on major version 26.
 - `ignore-scripts=true` in `.npmrc`, and CI uses `npm ci --ignore-scripts`. All
   dependencies are exact. Renovate pins npm ranges and waits 7 days
   (`minimumReleaseAge`) before a non-security update; security updates skip the
