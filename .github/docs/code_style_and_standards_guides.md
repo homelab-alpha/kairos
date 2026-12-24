@@ -271,7 +271,8 @@ JSON is used for Renovate configuration and linter configurations such as
 ### Shell Scripts
 
 Shell scripts are used both inside GitHub Actions workflows and as repository
-tooling (for example, `init.sh`). The same conventions apply in both contexts.
+tooling (for example, `.github/scripts/lint.sh`). The same conventions apply in
+both contexts.
 
 - Use `set -Eeuo pipefail` at the top of every script or script block to ensure
   strict error handling.
@@ -287,10 +288,10 @@ tooling (for example, `init.sh`). The same conventions apply in both contexts.
   annotations.
 - Use `::group::` and `::endgroup::` to group related log output in workflow
   runs.
-- **Portability**: scripts intended to run on contributor machines (such as
-  `init.sh`) must work on both Linux (GNU userland) and macOS (BSD userland).
-  Detect the environment where necessary — for example, GNU `sed` accepts
-  `sed -i 'expr'` while BSD `sed` requires `sed -i '' 'expr'`.
+- **Portability**: scripts intended to run on contributor machines must work on
+  both Linux (GNU userland) and macOS (BSD userland). Detect the environment
+  where necessary — for example, GNU `sed` accepts `sed -i 'expr'` while BSD
+  `sed` requires `sed -i '' 'expr'`.
 - Do not rely on features that require Bash 4+ (for example, `mapfile`,
   associative arrays) in contributor-facing scripts, because macOS still ships
   Bash 3.2 by default. Workflows running on Ubuntu runners may use Bash 4+
@@ -521,18 +522,26 @@ The pull request list is only used when `[Unreleased]` has no entries. Text that
 you write under `[Unreleased]` replaces it, so add every change by hand in that
 case. Because Update Changelog runs every 8 hours, start it by hand before you
 run Release Manager; a pull request that was merged a few hours earlier is
-otherwise missing from the release. **Squash and merge** is the standard (see
+otherwise missing from the release. For a prerelease from an integration branch
+(for example `dev/v1.2.0/new-parser`), set the input `base` of Update Changelog
+to that branch: it then adds the pull requests merged into that branch to the
+`CHANGELOG.md` of that branch, so they are in the notes of the prerelease. The
+pull request that merges that branch into `main` gets no entry of its own.
+**Squash and merge** is the standard (see
 [the review process](../policies/review_process.md#merge-strategy)); **Create a
 merge commit** works too. **Rebase and merge** leaves no pull request in the
 history, so the pull request is not listed.
 
 **Version:** for a release (release type `release`), Release Manager first makes
 one commit that moves `[Unreleased]` to the section of the release and sets the
-version in `package.json` and `package-lock.json`, on the branch
+version in `package.json`, `package-lock.json`, and `KAIROS_VERSION` in
+`src/core/base.js`, with the built `dist/kairos_card.js`, on the branch
 `chore/changelog-<tag>`. The tag and the GitHub release point to that commit, so
 they have the new version everywhere. A pull request brings the commit to
-`main`: merge it after the release. Prereleases (`alpha`, `beta`, and `rc`) make
-no commit and keep the version.
+`main`: merge it after the release. A prerelease (`alpha`, `beta`, or `rc`)
+commits only the version files, on the temporary branch
+`chore/prerelease-<tag>`, and tags that commit; `[Unreleased]` stays as it is.
+No pull request is opened, and the branch is deleted after the release.
 
 A bare `@name` in a title or under `[Unreleased]` (for example `use @use`) is
 put in a code span by Update Changelog and Release Manager, so GitHub does not

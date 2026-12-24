@@ -1,7 +1,7 @@
 # Tests
 
 - **Policy ID:** ENG-TEST-001
-- **Version:** 1.1.0
+- **Version:** 1.2.1
 - **Status:** Active
 - **Effective Date:** 2026-10-22
 - **Owner:** Homelab-Alpha
@@ -191,8 +191,8 @@ There is no coverage tool. The guideline is to cover behavior, not lines:
   tested.
 - **Editor**: Every new row has a label and a hint in English and Dutch; the
   translation test fails when one is missing.
-- **Scripts** (`scripts/`): They have no automated tests. Run a changed script
-  and say in the pull request how you checked it.
+- **Scripts** (`.github/scripts/`): They have no automated tests. Run a changed
+  script and say in the pull request how you checked it.
 
 > [!IMPORTANT]
 >
@@ -247,6 +247,7 @@ For more details on the linting setup, see
 
 | Version | Date       | Author        | Changes                                                                                    |
 | :------ | :--------- | :------------ | :----------------------------------------------------------------------------------------- |
+| 1.2.1   | 2026-12-24 | Homelab-Alpha | Correct the version and the path of the scripts.                                           |
 | 1.2.0   | 2026-11-13 | Homelab-Alpha | Add zizmor to the linting checks.                                                          |
 | 1.1.0   | 2026-10-25 | Homelab-Alpha | Describe the smoke test, the mocked Home Assistant, and the two-part linting of this card. |
 | 1.0.0   | 2026-10-22 | Homelab-Alpha | Initial release.                                                                           |

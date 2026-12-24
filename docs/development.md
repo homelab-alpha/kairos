@@ -8,7 +8,7 @@ How to set up and continue on any computer, without a previous session.
 git clone https://github.com/homelab-alpha/kairos.git
 cd kairos
 npm ci
-npx playwright install chromium
+npx playwright-core install chromium
 npm run test:smoke
 ```
 
@@ -48,15 +48,16 @@ installed by hand.
 
 Linting has two parts, to save Actions minutes.
 
-- **Pull requests** run `npm run lint -- origin/main` (workflow
-  `lint_pull_request.yml`, script `.github/scripts/lint.sh`). It checks the
-  changed files with Prettier (JS, JSON, Markdown, YAML), textlint terminology
-  (`.github/linters/.textlintrc`), and merge conflict markers. Run
-  `npm run lint` to check every file. It uses the same configuration as Super
-  Linter, so the results match for these checks. Every problem is shown with its
-  file and line, as an annotation on the pull request, and in the job summary.
-  `npm run lint:fix` repairs formatting, wrapping, and the terminology that
-  textlint can fix; check `git diff` before you commit.
+- **Pull requests** to `main` or a `dev/**` branch run `npm run lint` against
+  their base branch (workflow `lint_pull_request.yml`, script
+  `.github/scripts/lint.sh`). It checks the changed files with Prettier (JS,
+  JSON, Markdown, YAML), textlint terminology (`.github/linters/.textlintrc`),
+  and merge conflict markers. Run `npm run lint` to check every file. It uses
+  the same configuration as Super Linter, so the results match for these checks.
+  Every problem is shown with its file and line, as an annotation on the pull
+  request, and in the job summary. `npm run lint:fix` repairs formatting,
+  wrapping, and the terminology that textlint can fix; check `git diff` before
+  you commit.
 - **Pushes to `main`** run the full Super Linter, configured in
   `.github/super_linter.env`. It adds actionlint, Gitleaks, Checkov, the ENV
   linter, and the others. A problem in a workflow file or a secret is only found
@@ -66,7 +67,7 @@ Linting has two parts, to save Actions minutes.
 ```bash
 docker run --rm -e RUN_LOCAL=true -e USE_FIND_ALGORITHM=true \
   -e VALIDATE_ALL_CODEBASE=true --env-file .github/super_linter.env \
-  -v "$PWD":/tmp/lint ghcr.io/super-linter/super-linter:v8.7.0
+  -v "$PWD":/tmp/lint ghcr.io/super-linter/super-linter:v9.0.0
 ```
 
 For one file, `npx prettier --write <file>` uses the same `.prettierrc`.
@@ -131,11 +132,11 @@ The dev tooling comes from npm, so the install is locked down:
 - `engine-strict=true` and `engines` keep installs on Node.js 26.
 - The pull request lint runs `npm audit --audit-level=high` and
   `npm audit signatures`, which checks the registry signatures.
-- Renovate opens a pull request for a new release at once, but its check stays
-  pending until the release is 3 days old, so a hijacked release is usually
-  found and pulled first. Security updates are not delayed.
-- The workflows have read-only permissions, do not keep credentials after
-  checkout, and use actions pinned to a commit SHA.
+- Renovate opens a pull request for a new release only when the release is 3
+  days old, so a hijacked release is usually found and pulled first. Security
+  updates are not delayed.
+- Every workflow job gets only the permissions that it needs. The workflows do
+  not keep credentials after checkout, and use actions pinned to a commit SHA.
 - Browsers: Playwright downloads Chromium with
-  `npx playwright install chromium`, from its own host. That is the only
+  `npx playwright-core install chromium`, from its own host. That is the only
   download outside npm.
