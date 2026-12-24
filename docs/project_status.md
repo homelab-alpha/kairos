@@ -1,6 +1,6 @@
 # Project Status
 
-Last updated: 2026-12-15. Card version: 0.5.0.
+Last updated: 2026-12-24. Card version: 0.5.1.
 
 ## State
 
@@ -9,8 +9,9 @@ below 1.0.0 may change options and behavior without a migration path. This
 repository starts with a clean history. The first release, `v0.1.0`, was
 published on 2026-10-27 with the Release Manager. Release `v0.3.0` (2026-12-13)
 is the first that installs through the Home Assistant Marketplace. Release
-`v0.4.0` has the source in files. The latest release, `v0.5.0`, was published on
-2026-12-15, after the prerelease `v0.5.0-rc.1`.
+`v0.4.0` has the source in files. Release `v0.5.0` was published on 2026-12-15,
+after the prerelease `v0.5.0-rc.1`. The latest release, `v0.5.1`, was published
+on 2026-12-22.
 
 Done:
 
