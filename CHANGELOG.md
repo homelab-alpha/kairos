@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- docs: sync documentation with the code [901bc7c](https://github.com/homelab-alpha/kairos/commit/901bc7c7314044c2e888a13c8095476674c5f9b4) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: correct the build comment and the status [e7eff10](https://github.com/homelab-alpha/kairos/commit/e7eff109d9357782dc2ca7268a47cfa4edb729e1) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [0.5.1] - 2026-12-22
 
 ### Added
