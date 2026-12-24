@@ -5,7 +5,8 @@
  * attributes `today` and `tomorrow` (lists of { start, end, energy_price }). Yesterday and older come from the
  * recorder history of `history_entity`.
  *
- * Rendering: hand-written SVG inside a Shadow DOM. No dependencies, no build step, no web fonts.
+ * Rendering: hand-written SVG inside a Shadow DOM. No runtime dependencies, no web fonts. `.github/scripts/build.py`
+ * joins the files of `src/` into `dist/kairos_card.js`.
  * Layout: a ResizeObserver measures the host (display mode) and the chart cell (SVG pixel width); the host is also a
  * CSS size container (`container-type: inline-size`), and the fluid price size uses container units (`cqi`).
  *

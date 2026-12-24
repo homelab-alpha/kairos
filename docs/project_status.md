@@ -145,6 +145,9 @@ Done:
 - `v0.5.0-rc.1` in Home Assistant, reported by the maintainer: the editor shows
   the version, and the source list has only Custom and Nord Pool. Devices:
   desktop, laptop, tablet, and smartphone. Browsers: Brave, Safari, and Firefox.
+- Version 0.5.1 in Home Assistant (reported by the maintainer on 2026-12-24):
+  works as expected. Devices: desktop, laptop, tablet, and smartphone. Browsers:
+  Brave, Safari, and Firefox.
 - The Release Manager on GitHub: a prerelease commits its version on
   `chore/prerelease-<tag>`, tags it, and deletes the branch; Update Changelog
   with `base` adds the pull requests of an integration branch.
