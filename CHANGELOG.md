@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- fix(workflows): keep PRs open, check dev branches [46d214e](https://github.com/homelab-alpha/kairos/commit/46d214ef801c8bd7405049766f6449aa2f9e91b3) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(workflows): repair workflows and docs [bca0ba9](https://github.com/homelab-alpha/kairos/commit/bca0ba94d2f8a40f8ac453a7f96230d682b0176d) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [0.5.2] - 2026-12-24
 
 ### Changed
