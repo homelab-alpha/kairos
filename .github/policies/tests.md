@@ -1,7 +1,7 @@
 # Tests
 
 - **Policy ID:** ENG-TEST-001
-- **Version:** 1.2.1
+- **Version:** 1.2.2
 - **Status:** Active
 - **Effective Date:** 2026-10-22
 - **Owner:** Homelab-Alpha
@@ -220,7 +220,7 @@ request and on every push to `main`.
 | Check                     | Tool                                       | Runs on               |
 | :------------------------ | :----------------------------------------- | :-------------------- |
 | Code style and formatting | Prettier (`npm run lint`)                  | Pull requests, `main` |
-| Grammar and terminology   | textlint (`npm run lint`)                  | Pull requests, `main` |
+| Terminology               | textlint (`npm run lint`)                  | Pull requests, `main` |
 | Merge conflict markers    | `.github/scripts/lint.sh` (`npm run lint`) | Pull requests, `main` |
 | Workflow syntax           | actionlint (Super Linter)                  | `main`                |
 | Workflow security         | zizmor (Super Linter)                      | `main`                |
@@ -247,6 +247,7 @@ For more details on the linting setup, see
 
 | Version | Date       | Author        | Changes                                                                                    |
 | :------ | :--------- | :------------ | :----------------------------------------------------------------------------------------- |
+| 1.2.2   | 2026-12-25 | Homelab-Alpha | Correct the scope of textlint: terminology only.                                           |
 | 1.2.1   | 2026-12-24 | Homelab-Alpha | Correct the version and the path of the scripts.                                           |
 | 1.2.0   | 2026-11-13 | Homelab-Alpha | Add zizmor to the linting checks.                                                          |
 | 1.1.0   | 2026-10-25 | Homelab-Alpha | Describe the smoke test, the mocked Home Assistant, and the two-part linting of this card. |
