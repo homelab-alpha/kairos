@@ -7,10 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- ci(workflows): use shell variables in smoke test [352050c](https://github.com/homelab-alpha/kairos/commit/352050c14009e89c331c0fe69af808c08a7b0b72) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: correct outdated documentation [cbbeeae](https://github.com/homelab-alpha/kairos/commit/cbbeeae6f385e014f96a0fdf6b1835d12a7250f0) by [@homelab-alpha](https://github.com/homelab-alpha)
+- docs: correct the remaining references [d173844](https://github.com/homelab-alpha/kairos/commit/d17384426f962c817cbb5cbaebb433d82975c9ef) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ### Fixed
 
 - fix(workflows): keep PRs open, check dev branches [46d214e](https://github.com/homelab-alpha/kairos/commit/46d214ef801c8bd7405049766f6449aa2f9e91b3) by [@homelab-alpha](https://github.com/homelab-alpha)
 - fix(workflows): repair workflows and docs [bca0ba9](https://github.com/homelab-alpha/kairos/commit/bca0ba94d2f8a40f8ac453a7f96230d682b0176d) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(workflows): add HACS Validation to the switch [9a59245](https://github.com/homelab-alpha/kairos/commit/9a592456e147ae0b40102b4ae0b839d2fc152911) by [@homelab-alpha](https://github.com/homelab-alpha)
+- fix(workflows): support pull requests from forks [d2f0f2d](https://github.com/homelab-alpha/kairos/commit/d2f0f2d4ed55bcaa07c239684b285d9fbb717e73) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ## [0.5.2] - 2026-12-24
 
