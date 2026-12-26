@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-26
+
 ### Changed
 
 - ci(workflows): use shell variables in smoke test [352050c](https://github.com/homelab-alpha/kairos/commit/352050c14009e89c331c0fe69af808c08a7b0b72) by [@homelab-alpha](https://github.com/homelab-alpha)
