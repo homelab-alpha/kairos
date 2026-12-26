@@ -730,29 +730,29 @@ automatically on push, pull request, and scheduled triggers.
 
 ### Workflows
 
-| Workflow                             | Trigger                      | Purpose                                                                  |
-| :----------------------------------- | :--------------------------- | :----------------------------------------------------------------------- |
-| `badges.yml`                         | Workflow run, daily, manual  | Renders the README badges to the `badges` branch                         |
-| `cleanup_actions.yml`                | Weekly schedule, manual      | Cleans up old workflow runs and Actions caches                           |
-| `codeql.yml`                         | Push, PR, weekly, manual     | CodeQL static analysis for security vulnerabilities                      |
-| `contributors.yml`                   | Push to `main`, manual       | Auto-generates `CONTRIBUTORS.md`                                         |
-| `copyright_year.yml`                 | Yearly (1 January), manual   | Sets the copyright year of the holder to the current year                |
-| `dependency_review.yml`              | PR, manual                   | Reviews dependency changes for known vulnerabilities                     |
-| `hacs_validation.yml`                | Push, PR, daily, manual      | Checks the HACS and Home Assistant Marketplace requirements              |
-| `issues.yml`                         | Issue events, manual         | Automates issue labeling and triage                                      |
-| `lint_pull_request.yml`              | PR, manual                   | Runs `npm run lint` on the changed files                                 |
-| `lint_repository.yml`                | Push to `main`, manual       | Runs Super Linter across the codebase                                    |
-| `manage_workflows.yml`               | Manual                       | Switches the other workflows on or off, one checkbox each                |
-| `merge_conflicts.yml`                | Push, PR                     | Detects merge conflicts in open pull requests                            |
-| `milestone_manager.yml`              | Manual                       | Automates milestone creation and lifecycle                               |
-| `pull_request.yml`                   | PR events, reviews, manual   | Pull request automation and validation                                   |
-| `release_manager.yml`                | Manual                       | Automates GitHub Releases                                                |
-| `signing_test.yml`                   | Manual                       | Tests API-based commit and tag signing                                   |
-| `smoke_test.yml`                     | Push, PR, manual             | Runs the browser smoke test of the card and the editor                   |
-| `stale_issues_and_pull_requests.yml` | Daily schedule, manual       | Marks and closes stale issues and pull requests                          |
-| `sync_labels.yml`                    | Push, manual                 | Synchronizes repository labels from `.github/labels.yml`                 |
-| `unreproducible_issues.yml`          | Issue events, weekly, manual | Manages issues that cannot be reproduced                                 |
-| `update_changelog.yml`               | Every 8 hours, manual        | Adds an entry to `CHANGELOG.md` for merged pull requests, except of bots |
+| Workflow                             | Trigger                                | Purpose                                                                  |
+| :----------------------------------- | :------------------------------------- | :----------------------------------------------------------------------- |
+| `badges.yml`                         | Workflow run, daily, manual            | Renders the README badges to the `badges` branch                         |
+| `cleanup_actions.yml`                | Weekly schedule, manual                | Cleans up old workflow runs and Actions caches                           |
+| `codeql.yml`                         | Push, PR, weekly, manual               | CodeQL static analysis for security vulnerabilities                      |
+| `contributors.yml`                   | Push to `main`, manual                 | Auto-generates `CONTRIBUTORS.md`                                         |
+| `copyright_year.yml`                 | Yearly (1 January), manual             | Sets the copyright year of the holder to the current year                |
+| `dependency_review.yml`              | PR, manual                             | Reviews dependency changes for known vulnerabilities                     |
+| `hacs_validation.yml`                | Push, PR, daily, manual                | Checks the HACS and Home Assistant Marketplace requirements              |
+| `issues.yml`                         | Issue events, manual                   | Automates issue labeling and triage                                      |
+| `lint_pull_request.yml`              | PR, manual                             | Runs `npm run lint` on the changed files                                 |
+| `lint_repository.yml`                | Push to `main`, manual                 | Runs Super Linter across the codebase                                    |
+| `manage_workflows.yml`               | Manual                                 | Switches the other workflows on or off, one checkbox each                |
+| `merge_conflicts.yml`                | Push, PR                               | Detects merge conflicts in open pull requests                            |
+| `milestone_manager.yml`              | Manual                                 | Automates milestone creation and lifecycle                               |
+| `pull_request.yml`                   | PR events, reviews, manual             | Pull request automation and validation                                   |
+| `release_manager.yml`                | Manual                                 | Automates GitHub Releases                                                |
+| `signing_test.yml`                   | Manual                                 | Tests API-based commit and tag signing                                   |
+| `smoke_test.yml`                     | Push, PR, manual                       | Runs the browser smoke test of the card and the editor                   |
+| `stale_issues_and_pull_requests.yml` | Daily schedule, manual                 | Marks and closes stale issues and pull requests                          |
+| `sync_labels.yml`                    | Push, manual                           | Synchronizes repository labels from `.github/labels.yml`                 |
+| `unreproducible_issues.yml`          | Issue events, comments, weekly, manual | Manages issues that cannot be reproduced                                 |
+| `update_changelog.yml`               | Every 8 hours, manual                  | Adds an entry to `CHANGELOG.md` for merged pull requests, except of bots |
 
 All workflows follow the standards documented in
 [`.github/policies/github_actions.md`](./.github/policies/github_actions.md),
@@ -761,13 +761,15 @@ structured job summaries.
 
 #### Approved Exceptions
 
-The policy allows an external action that is not on its list only with the
-written approval of the owner, documented here. Each exception is pinned to a
-full commit SHA, like every other action.
+The policy allows an external action or tool that is not on its list only with
+the written approval of the owner, documented here. An action is pinned to a
+full commit SHA, like every other action. The version of `playwright-core` comes
+from `package-lock.json`.
 
-| Action        | Workflow              | Approved                  | Reason                                                            |
-| :------------ | :-------------------- | :------------------------ | :---------------------------------------------------------------- |
-| `hacs/action` | `hacs_validation.yml` | Homelab-Alpha, 2026-12-13 | Required by the HACS catalog (`hacs/default`) for the Marketplace |
+| Action or tool        | Workflow              | Approved                  | Reason                                                             |
+| :-------------------- | :-------------------- | :------------------------ | :----------------------------------------------------------------- |
+| `hacs/action`         | `hacs_validation.yml` | Homelab-Alpha, 2026-12-13 | Required by the HACS catalog (`hacs/default`) for the Marketplace  |
+| `npx playwright-core` | `smoke_test.yml`      | Homelab-Alpha, 2026-12-26 | Installs the Chromium that belongs to the locked `playwright-core` |
 
 The repository setting **Actions permissions** must also allow `hacs/action@*`.
 
