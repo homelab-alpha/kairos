@@ -106,6 +106,10 @@ on:
         description: "🧪 Smoke Test"
         type: boolean
         default: false
+      hacs_validation:
+        description: "🏪 HACS Validation: checks the requirements of HACS"
+        type: boolean
+        default: false
       dry_run:
         description: "Simulation (do not change any workflow)"
         type: boolean
