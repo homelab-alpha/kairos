@@ -3,6 +3,14 @@
 Newest first. Add a dated entry for every decision that is not obvious from the
 code. The sections under "Foundations" describe how the project works today.
 
+## 2026-12-26: The smoke test may use npx
+
+- The workflow policy does not allow `npx`. `smoke_test.yml` needs it to install
+  the Chromium that belongs to the locked version of `playwright-core`, so it is
+  an approved exception in `README.md`.
+- `--no-install` makes `npx` use only the package from `package-lock.json`; it
+  downloads no other package.
+
 ## 2026-12-22: Renovate waits for the release age and installs twice
 
 - `internalChecksFilter` is `strict`: Renovate proposes the newest version that
