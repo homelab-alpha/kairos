@@ -141,8 +141,8 @@ code. The sections under "Foundations" describe how the project works today.
   and the package version. The tag, `CHANGELOG.md`, `package.json`, and the card
   then always have the same version. A prerelease changes no file.
 - This step exists only in this repository, so it is a deliberate difference
-  from the `release_manager.yml` of the blueprint. The run stops when the file
-  does not have exactly one `KAIROS_VERSION` line.
+  from the `release_manager.yml` of the other repositories. The run stops when
+  the file does not have exactly one `KAIROS_VERSION` line.
 
 ## 2026-12-01: Accessibility audit of the card (WCAG 2.2 AA)
 
@@ -163,20 +163,19 @@ code. The sections under "Foundations" describe how the project works today.
 
 ## 2026-11-28: The release is tagged on the version commit
 
-- The workflows are synced with the repository blueprint. For release type
-  `release`, the Release Manager first makes the commit with `CHANGELOG.md` and
-  the package version on `chore/changelog-<tag>`, and tags that commit. The tag
-  and the release then have the new version. A pull request brings the commit to
-  `main`.
+- The workflows are synced with the shared standard. For release type `release`,
+  the Release Manager first makes the commit with `CHANGELOG.md` and the package
+  version on `chore/changelog-<tag>`, and tags that commit. The tag and the
+  release then have the new version. A pull request brings the commit to `main`.
 - Release Manager and Update Changelog put a bare `@name` in a code span, so a
   title does not mention an account.
 
 ## 2026-11-17: Renovate groups npm updates and no longer automerges
 
 - Renovate opened several npm pull requests and stepped through older releases
-  (1.2.3, 1.2.4, and so on) before the newest one. The configuration from the
-  blueprint now puts all non-major npm updates in one `npm (non-major)` pull
-  request. Major updates stay separate.
+  (1.2.3, 1.2.4, and so on) before the newest one. The shared configuration now
+  puts all non-major npm updates in one `npm (non-major)` pull request. Major
+  updates stay separate.
 - `internalChecksFilter` is `none`: Renovate opens the pull request for the
   newest version at once, and its check stays pending until the release is old
   enough. `minimumReleaseAge` is 3 days instead of 7, which still covers the
@@ -186,12 +185,12 @@ code. The sections under "Foundations" describe how the project works today.
 
 ## 2026-11-13: Workflows are checked by zizmor and managed in one place
 
-- The workflows are synced with the repository blueprint. Super Linter now runs
+- The workflows are synced with the shared standard. Super Linter now runs
   zizmor on `.github/workflows/` (configuration in
   `.github/linters/zizmor.yml`), so a workflow must pass it before it is merged.
   Values from `github` and `matrix` go through `env`, not into the script, and
   every job asks for its own permissions.
-- `codeql.yml` follows the blueprint, with the language list of this card
+- `codeql.yml` follows the shared standard, with the language list of this card
   (`actions` and `javascript-typescript`).
 - The Manage Workflows workflow (`manage_workflows.yml`) switches the other
   workflows on or off. It has one checkbox for each workflow in this repository,
@@ -208,8 +207,8 @@ code. The sections under "Foundations" describe how the project works today.
 
 ## 2026-11-12: Renovate groups updates and automerges the small ones
 
-- Renovate opened too many separate pull requests. The configuration from the
-  blueprint now groups updates per ecosystem and update type, for example
+- Renovate opened too many separate pull requests. The shared configuration now
+  groups updates per ecosystem and update type, for example
   `github actions (minor)`. Major updates stay separate.
 - Patch, pin, and digest updates of GitHub Actions, pre-commit hooks, and npm
   dev dependencies are grouped and automerged (squash) once the required checks
@@ -222,9 +221,9 @@ code. The sections under "Foundations" describe how the project works today.
 - The repository tooling (`lint.sh`, `generate_badges.py`, `setup_gpg.sh`, and
   `verify_signatures.sh`), the brand files, and the code style guide moved from
   `scripts/`, `assets/branding/`, and `docs/` to `.github/scripts/`,
-  `.github/branding/`, and `.github/docs/`, as in the blueprint. The root stays
-  for the card (`kairos_card.js`), `docs/` (the project documentation), and
-  `tests/`.
+  `.github/branding/`, and `.github/docs/`, as in the other repositories. The
+  root stays for the card (`kairos_card.js`), `docs/` (the project
+  documentation), and `tests/`.
 - `docs/` stays in the root on purpose: it holds the project memory (status,
   decisions, architecture, design guidelines), not only the style guide.
 - The logo SVGs have a 20 px protective border and the README shows the logo at
@@ -416,8 +415,9 @@ code. The sections under "Foundations" describe how the project works today.
 - The author and owner name is Homelab-Alpha, and the license is Apache-2.0. The
   public contact address is the one already used in the other public
   repositories of the maintainer.
-- The blueprint rules apply: Conventional Commits, branches with pull requests,
-  `[Unreleased]` in the changelog, releases through the release workflow.
+- The shared repository rules apply: Conventional Commits, branches with pull
+  requests, `[Unreleased]` in the changelog, releases through the release
+  workflow.
 - Contributions are not accepted until release v1.0.0 is published; from then on
   they are very welcome.
 - `docs/design_guidelines.md` is the fixed design standard. Every UI change

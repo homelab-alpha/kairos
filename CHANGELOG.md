@@ -105,7 +105,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - docs(status): record the v0.2.0 release [31a7805](https://github.com/homelab-alpha/kairos/commit/31a7805561b4587e3ddaaf36817955f273f9c433) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs(tests): fix a comment in the mock [5486245](https://github.com/homelab-alpha/kairos/commit/54862450b49dacb6b18256e5da3c41dc8424db05) by [@homelab-alpha](https://github.com/homelab-alpha)
-- chore: sync code comments from blueprint [05be84b](https://github.com/homelab-alpha/kairos/commit/05be84b525f5b9c0f72f3c8eac2cfa39085a616e) by [@homelab-alpha](https://github.com/homelab-alpha)
+- chore: sync code comments [05be84b](https://github.com/homelab-alpha/kairos/commit/05be84b525f5b9c0f72f3c8eac2cfa39085a616e) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs(card): review code comments [9dfcaa0](https://github.com/homelab-alpha/kairos/commit/9dfcaa0ab90ce61294d18e0d1b5e4a724377f3b9) by [@homelab-alpha](https://github.com/homelab-alpha)
 
 ### Fixed
@@ -141,7 +141,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Replace the third-party README badges with self-hosted SVG badges, rendered
   by the new `badges.yml` workflow and `.github/scripts/generate_badges.py` to the
   `badges` branch.
-- Sync the repository with the Blueprint template: the label sync retries and
+- Sync the repository with the shared template: the label sync retries and
   skips unchanged labels, the dependency review comments on a pull request only
   on failure, Prettier and the lint script also check `.mjs` files, and the
   Terms of Service, the policies, and the style guide describe the current
@@ -165,10 +165,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(branding): update social preview text [49e7945](https://github.com/homelab-alpha/kairos/commit/49e794536afaa9e2c185fb90a4de5b92847f1a20) by [@homelab-alpha](https://github.com/homelab-alpha)
 - test(smoke): fix the clock in the scroll test [a81c2d5](https://github.com/homelab-alpha/kairos/commit/a81c2d5111b61e6ff4672be76b12f6923977f5b1) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs(status): record the fixed smoke test clock [c8b7b86](https://github.com/homelab-alpha/kairos/commit/c8b7b866665882e20ab6cfd6a94263ad351cb122) by [@homelab-alpha](https://github.com/homelab-alpha)
-- chore: adopt the blueprint template updates [31c404d](https://github.com/homelab-alpha/kairos/commit/31c404dc024efef9125722471e27e26be443918a) by [@homelab-alpha](https://github.com/homelab-alpha)
-- chore(repo): sync the latest blueprint updates [1ad0d13](https://github.com/homelab-alpha/kairos/commit/1ad0d1300bd0048c698e81ea987027a19b245dcd) by [@homelab-alpha](https://github.com/homelab-alpha)
+- chore: adopt the shared template updates [31c404d](https://github.com/homelab-alpha/kairos/commit/31c404dc024efef9125722471e27e26be443918a) by [@homelab-alpha](https://github.com/homelab-alpha)
+- chore(repo): sync the latest shared updates [1ad0d13](https://github.com/homelab-alpha/kairos/commit/1ad0d1300bd0048c698e81ea987027a19b245dcd) by [@homelab-alpha](https://github.com/homelab-alpha)
 - chore(workflows): replace deny-licenses with allow-licenses [2e594e5](https://github.com/homelab-alpha/kairos/commit/2e594e51c8fc67db9d5d11f8cd0dd5a7d29057c2) by [@homelab-alpha](https://github.com/homelab-alpha)
-- chore(blueprint): sync with the blueprint [404a89c](https://github.com/homelab-alpha/kairos/commit/404a89cb690b0cfe6bd738532885fa75e43eb59a) by [@homelab-alpha](https://github.com/homelab-alpha)
+- chore(repo): sync with the shared standard [404a89c](https://github.com/homelab-alpha/kairos/commit/404a89cb690b0cfe6bd738532885fa75e43eb59a) by [@homelab-alpha](https://github.com/homelab-alpha)
 - ci(workflows): request a reviewer on bot PRs [02bfacc](https://github.com/homelab-alpha/kairos/commit/02bfacc7c0e18c3d1ea978a94c12f09e2e3b5e13) by [@homelab-alpha](https://github.com/homelab-alpha)
 - chore(github): sync Hugo and Dart Sass rules [44598b7](https://github.com/homelab-alpha/kairos/commit/44598b7dbfd9a0e0a53731bbba460198b05ec2b9) by [@homelab-alpha](https://github.com/homelab-alpha)
 - chore(github): sync runners, Renovate, and linters [d4c42ac](https://github.com/homelab-alpha/kairos/commit/d4c42ac64f46746b330837e4286bdd3300ebe06c) by [@homelab-alpha](https://github.com/homelab-alpha)
@@ -178,11 +178,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore(renovate): remove default assignees [d5acd48](https://github.com/homelab-alpha/kairos/commit/d5acd48c103f3a61f0a5fa3874cc49f826c9abe6) by [@homelab-alpha](https://github.com/homelab-alpha)
 - chore(renovate): group and automerge updates [fcea743](https://github.com/homelab-alpha/kairos/commit/fcea7434611ff433b6bed78011771624cc37068f) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs(roadmap): update status and milestones [65b7420](https://github.com/homelab-alpha/kairos/commit/65b7420da18811c02e64790a049fc6399367b8f1) by [@homelab-alpha](https://github.com/homelab-alpha)
-- chore(sync): sync shared files with blueprint [c11e856](https://github.com/homelab-alpha/kairos/commit/c11e85611328e2267df93a4284da06300980a178) by [@homelab-alpha](https://github.com/homelab-alpha)
+- chore(sync): sync shared files [c11e856](https://github.com/homelab-alpha/kairos/commit/c11e85611328e2267df93a4284da06300980a178) by [@homelab-alpha](https://github.com/homelab-alpha)
 - test(smoke): fix the clock in the summary test [9719c2d](https://github.com/homelab-alpha/kairos/commit/9719c2d63fb7aada2ea2b72fa80fae43ecda4cb2) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs: add AI contribution policy [99f333f](https://github.com/homelab-alpha/kairos/commit/99f333f7340309002503951f58f0bddb3fc505d8) by [@homelab-alpha](https://github.com/homelab-alpha)
 - docs(readme): link AI contribution policy [246abda](https://github.com/homelab-alpha/kairos/commit/246abdac6368286e2d5e447665348cef409740f6) by [@homelab-alpha](https://github.com/homelab-alpha)
-- chore: sync files with the blueprint [f0c1827](https://github.com/homelab-alpha/kairos/commit/f0c1827b4c2678a3f23e3fd6622ea6ec72c7b5dd) by [@homelab-alpha](https://github.com/homelab-alpha)
+- chore: sync files with the shared standard [f0c1827](https://github.com/homelab-alpha/kairos/commit/f0c1827b4c2678a3f23e3fd6622ea6ec72c7b5dd) by [@homelab-alpha](https://github.com/homelab-alpha)
 - chore(workflows): allow the PSF-2.0 license [e8b9d61](https://github.com/homelab-alpha/kairos/commit/e8b9d61895909640e78f68813badba7a7b1e53a7) by [@homelab-alpha](https://github.com/homelab-alpha)
 - chore(workflows): allow more MIT-like licenses [b3f611f](https://github.com/homelab-alpha/kairos/commit/b3f611f6f9cc4a75ec57fe5cc2c73d2a984d6e02) by [@homelab-alpha](https://github.com/homelab-alpha)
 - chore(renovate): group npm updates in one pr [0eee888](https://github.com/homelab-alpha/kairos/commit/0eee888158982fd80259132c05622c251f5b9c7a) by [@homelab-alpha](https://github.com/homelab-alpha)
