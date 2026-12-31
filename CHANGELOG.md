@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- fix(deps): update js-yaml and Renovate config [1182fa0](https://github.com/homelab-alpha/kairos/commit/1182fa09409248c26614e1a50f815aaea3742b88) by [@homelab-alpha](https://github.com/homelab-alpha)
+
 ## [0.5.3] - 2026-12-26
 
 ### Changed
